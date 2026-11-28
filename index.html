@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eee4">
+<title>Oficina</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oficina">
+<style>
+:root{
+  --papel:#f3eee4; --cartao:#fbf8f2; --madeira:#e7dcc7; --grafite:#2b2b2b; --suave:#6b665e;
+  --azul:#2f5d8a; --azul-claro:#e3ebf3; --ocre:#c9a24a; --ocre-fundo:#efe2bf; --linha:#d9cfbd;
+  --ok:#4f7a4a; --raio:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papel:#1f1f1e; --cartao:#2a2927; --madeira:#3a352c; --grafite:#ece6da; --suave:#a8a195;
+    --azul:#86b0d8; --azul-claro:#24313d; --ocre:#d8b45e; --ocre-fundo:#3d3420; --linha:#45403a; --ok:#8fbf87;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#1f1f1e; --cartao:#2a2927; --madeira:#3a352c; --grafite:#ece6da; --suave:#a8a195;
+  --azul:#86b0d8; --azul-claro:#24313d; --ocre:#d8b45e; --ocre-fundo:#3d3420; --linha:#45403a; --ok:#8fbf87;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--papel);color:var(--grafite);
+  font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+body.grande{font-size:20px}
+button{font:inherit;color:inherit}
+.tit{font-family:"Roboto Slab","Rockwell","Zilla Slab",Georgia,serif;font-weight:700;letter-spacing:.01em}
+.etq{font-size:.72em;text-transform:uppercase;letter-spacing:.12em;color:var(--suave);font-weight:600}
+#app{max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+#faixa{position:sticky;top:0;z-index:5;background:var(--ocre-fundo);border-bottom:1px solid var(--ocre);
+  padding:10px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+#faixa b{font-weight:700}
+#faixa span{font-size:.85em;color:var(--suave)}
+main{flex:1;padding:16px 16px 96px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--cartao);border-top:1px solid var(--linha);
+  display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav div{display:flex;max-width:640px;width:100%}
+nav button{flex:1;background:none;border:0;padding:12px 2px;font-size:.78em;color:var(--suave);cursor:pointer}
+nav button.on{color:var(--azul);font-weight:700}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;margin:0 0 14px}
+.cartao.madeira{background:var(--madeira)}
+.cartao h2{margin:.1em 0 .3em;font-size:1.25em}
+.cartao p{margin:.3em 0}
+.bt{display:inline-block;background:var(--azul);color:#fff;border:0;border-radius:10px;padding:12px 18px;
+  font-weight:600;cursor:pointer;margin:6px 6px 0 0}
+:root[data-theme="dark"] .bt{color:#111}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bt{color:#111}}
+.bt.sec{background:transparent;color:var(--azul);border:1.5px solid var(--azul)}
+.bt.grande{display:block;width:100%;padding:16px;font-size:1.05em;margin:14px 0 0}
+.lnk{background:none;border:0;color:var(--azul);text-decoration:underline;cursor:pointer;padding:4px 0;font-size:.9em}
+.discreto{color:var(--suave);font-size:.88em}
+.peq{font-size:.85em}
+textarea,input[type=text],input[type=time],select{width:100%;font:inherit;color:var(--grafite);background:var(--papel);
+  border:1px solid var(--linha);border-radius:10px;padding:10px 12px;margin:4px 0 10px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:600;margin-top:6px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{border-bottom:1px solid var(--linha);padding:10px 0}
+.lista li:last-child{border-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{border:1px solid var(--linha);background:var(--cartao);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:.88em}
+.chip.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.porta{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.casa{aspect-ratio:1;border:1.5px solid var(--linha);border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;cursor:pointer;background:var(--cartao);font-size:.9em}
+.casa.feita{background:var(--azul-claro);border-color:var(--azul);color:var(--azul)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trilha{opacity:.55}
+#flow{position:fixed;inset:0;background:var(--papel);z-index:20;display:none;overflow:auto}
+#flow.on{display:block}
+#flow .topo{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;max-width:640px;margin:0 auto}
+#flow .corpo{max-width:640px;margin:0 auto;padding:8px 16px 40px}
+#flow h1{font-size:1.5em;margin:.2em 0 .5em}
+.prog{height:4px;background:var(--linha);border-radius:2px;max-width:608px;margin:0 auto}
+.prog i{display:block;height:100%;background:var(--azul);border-radius:2px}
+.numero{font-size:3.4em;font-weight:700;text-align:center;margin:.2em 0;font-variant-numeric:tabular-nums}
+.cron{font-size:3em;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:.3em 0}
+input[type=range]{width:100%;accent-color:var(--azul)}
+.item-tri{border:1px solid var(--linha);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--cartao)}
+.item-tri .chips{margin:6px 0 0}
+.fonte{border-left:3px solid var(--ocre);padding:4px 0 4px 14px;margin:14px 0;cursor:pointer}
+.fonte .orig{font-style:italic;color:var(--suave);margin-top:8px;display:none}
+.fonte.ver .orig{display:block}
+.rodape-ajuda{margin-top:26px;text-align:center}
+.trancado{background:var(--madeira);border-radius:10px;padding:14px;color:var(--suave);text-align:center}
+.feito{color:var(--ok);font-weight:700}
+.marca{display:flex;align-items:center;gap:10px;cursor:pointer;margin:6px 0}
+.marca input{width:22px;height:22px;accent-color:var(--azul);flex:none}
+.respira{width:150px;height:150px;border-radius:50%;background:var(--azul-claro);border:2px solid var(--azul);margin:20px auto;
+  transition:transform 4s ease-in-out;display:flex;align-items:center;justify-content:center;font-weight:700}
+.respira.solta{transition-duration:6s}
+hr{border:0;border-top:1px solid var(--linha);margin:16px 0}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="faixa" role="button" aria-label="Abrir o Plantão"><b>Plantão</b><span>hora difícil? toque aqui</span></div>
+  <main id="main"></main>
+</div>
+<nav><div id="nav"></div></nav>
+<div id="flow"></div>
+
+<script>
+/* ================= CONTEÚDO ================= */
+const TEXTOS = {
+  aristoteles:{ref:"Aristóteles, Ética a Nicômaco II.1, 1103a31–b2",
+    tr:"O que precisamos aprender para fazer, aprendemos fazendo. Construindo, a pessoa se torna construtora; tocando cítara, citarista. Assim também, fazendo coisas justas nos tornamos justos.",
+    or:"ἃ γὰρ δεῖ μαθόντας ποιεῖν, ταῦτα ποιοῦντες μανθάνομεν, οἷον οἰκοδομοῦντες οἰκοδόμοι γίνονται καὶ κιθαρίζοντες κιθαρισταί· οὕτω δὴ καὶ τὰ μὲν δίκαια πράττοντες δίκαιοι γινόμεθα."},
+  xenofonte:{ref:"Xenofonte, Econômico 8.10",
+    tr:"Assim saberemos o que está inteiro e o que não está: o próprio lugar sentirá falta do que não está nele, e saber onde fica cada coisa a põe logo à mão.",
+    or:"καὶ οὕτως εἰσόμεθα τά τε σῶα ὄντα καὶ τὰ μή· ἡ γὰρ χώρα αὐτὴ τὸ μὴ ὂν ποθήσει […] καὶ τὸ εἰδέναι ὅπου ἕκαστόν ἐστι ταχὺ ἐγχειριεῖ."},
+  plinio:{ref:"Plínio, História Natural XXXV.84",
+    tr:"Apeles tinha o costume de nunca passar um dia, por mais ocupado que fosse, sem exercitar a arte traçando uma linha, e daí veio o provérbio.",
+    or:"Apelli fuit alioqui perpetua consuetudo numquam tam occupatum diem agendi, ut non lineam ducendo exerceret artem, quod ab eo in proverbium venit."},
+  morris:{ref:"William Morris, “Trabalho útil versus labuta inútil” (1884)",
+    tr:"Qual é a esperança que, quando está presente no trabalho, faz que ele valha a pena? É tríplice, penso: esperança de descanso, esperança de produto, esperança de prazer no próprio trabalho.",
+    or:"What is the nature of the hope which, when it is present in work, makes it worth doing? It is threefold, I think — hope of rest, hope of product, hope of pleasure in the work itself."},
+  rb35:{ref:"Regra de São Bento, cap. 35",
+    tr:"Quem termina a sua semana devolve, limpos e inteiros, os utensílios do seu serviço, e eles são entregues a quem começa, para saber o que dá e o que recebe.",
+    or:"Vasa ministerii sui munda et sana cellarario reconsignet; qui cellararius item intranti consignet, ut sciat quod dat aut quod recipit."},
+  verba:{ref:"Provérbio latino",
+    tr:"As palavras voam; o escrito permanece.", or:"Verba volant, scripta manent."},
+  epicteto4:{ref:"Epicteto, Manual 4",
+    tr:"Quando estiveres para começar uma tarefa, lembra-te de que tipo de tarefa ela é. Se vais ao banho público, imagina o que acontece lá: gente que espirra água, que empurra, que xinga. Assim começarás com mais firmeza. E o mesmo em cada tarefa.",
+    or:"ὅταν ἅπτεσθαί τινος ἔργου μέλλῃς, ὑπομίμνῃσκε σεαυτόν, ὁποῖόν ἐστι τὸ ἔργον. […] καὶ ὡσαύτως ἐφʼ ἑκάστου ἔργου."},
+  ira:{ref:"Sêneca, Sobre a ira III.12.4",
+    tr:"O maior remédio da ira é o adiamento: que o primeiro fervor esmoreça e a névoa que pesa na mente baixe. Algumas coisas, uma hora amansa; outras desaparecem por completo.",
+    or:"maximum remedium irae dilatio est, ut primus eius feruor relanguescat et caligo quae premit mentem aut residat aut minus densa sit."},
+  avot:{ref:"Pirkei Avot 2:16 (Rabi Tarfon)",
+    tr:"Não cabe a ti terminar a obra, e não és livre para te dispensar dela.",
+    or:"לֹא עָלֶיךָ הַמְּלָאכָה לִגְמֹר, וְלֹא אַתָּה בֶן חוֹרִין לִבָּטֵל מִמֶּנָּה."},
+  horacio:{ref:"Horácio, Arte poética 389–390",
+    tr:"O que não publicaste, podes apagar; a palavra que saiu não sabe voltar.",
+    or:"delere licebit quod non edideris; nescit uox missa reuerti."},
+  epicteto20:{ref:"Epicteto, Manual 20",
+    tr:"Tenta não ser arrastado pela primeira impressão: se ganhares tempo e um intervalo, mais facilmente te dominarás.",
+    or:"ἐν πρώτοις πειρῶ ὑπὸ τῆς φαντασίας μὴ συναρπασθῆναι· ἂν γὰρ ἅπαξ χρόνου καὶ διατριβῆς τύχῃς, ῥᾷον κρατήσεις σεαυτοῦ."},
+  analectos:{ref:"Confúcio, Analectos 15.29",
+    tr:"O Mestre disse: errar e não corrigir, isso sim é errar.", or:"子曰：「過而不改，是謂過矣。」"},
+  deut:{ref:"Deuteronômio 5:14–15",
+    tr:"Para que teu servo e tua serva descansem como tu. Lembra-te de que foste servo.",
+    or:"לְמַעַן יָנוּחַ עַבְדְּךָ וַאֲמָתְךָ כָּמוֹךָ׃ וְזָכַרְתָּ כִּי־עֶבֶד הָיִיתָ"},
+  tranq:{ref:"Sêneca, Sobre a tranquilidade da alma 17.5",
+    tr:"É preciso dar descanso ao espírito: descansado, ele se levanta melhor e mais vivo.",
+    or:"Danda est animis remissio: meliores acrioresque requieti surgent."}
+};
+
+const AJUDA = [
+  {nome:"CVV — Centro de Valorização da Vida", contato:"Ligue 188 (gratuito, 24 horas, todo o Brasil). Também há chat em cvv.org.br.", quando:"Para conversar quando a coisa pesa demais.", conf:"2026-11-28"},
+  {nome:"Ligue 180 — Central de Atendimento à Mulher", contato:"Ligue 180 (gratuito, 24 horas, todos os dias).", quando:"Violência contra mulheres; orientação sobre direitos e serviços da rede.", conf:"2026-11-28"},
+  {nome:"Disque 100 — Disque Direitos Humanos", contato:"Ligue 100. Ouvidoria Nacional de Direitos Humanos (gov.br/mdh).", quando:"Denúncia de violações de direitos humanos.", conf:"2026-11-28"},
+  {nome:"Ministério Público do Trabalho", contato:"Denúncias pelo site mpt.mp.br, na seção “Denuncie”, escolhendo o estado.", quando:"Irregularidades e abusos no trabalho.", conf:"2026-11-28"},
+  {nome:"Ministério do Trabalho e Emprego", contato:"Página “Canais de Atendimento” em gov.br/trabalho-e-emprego.", quando:"Informações e atendimento sobre trabalho.", conf:"2026-11-28"},
+  {nome:"Sindicato da sua categoria", contato:"Procure o sindicato do seu ofício e da sua cidade.", quando:"Apoio, orientação e defesa coletiva.", conf:null},
+  {nome:"Saúde", contato:"Unidade Básica de Saúde ou CAPS do seu bairro (SUS). Em emergência: 192 (SAMU).", quando:"Esgotamento, sofrimento que não passa, risco à saúde.", conf:null}
+];
+
+const PORTA = [
+ {id:"P1", nome:"Chegar na oficina", resumo:"O que você faz, para quem, com quê.",
+  telas:[
+   {t:"texto", titulo:"Chegar na oficina", corpo:"Antes de aprender ferramentas novas, olhe para o ofício que você já tem. Três linhas bastam."},
+   {t:"campos", titulo:"Meu ofício", campos:[
+     {k:"oque", r:"O que eu faço", ex:"Ex.: dou aulas de filosofia para o ensino médio"},
+     {k:"paraquem", r:"Para quem", ex:"Ex.: estudantes, a escola, as famílias"},
+     {k:"comque", r:"Com quê", ex:"Ex.: voz, quadro, textos, provas, paciência"}]}],
+  dia:"Notar uma coisa que você faz bem e nunca tinha reparado.",
+  noite:["O que foi?"], peca:{tipo:"mapa", nome:"Meu ofício"}, texto:"aristoteles"},
+ {id:"P2", nome:"Arrumar a bancada", resumo:"Tirar o que não é deste trabalho; deixar à mão o que se usa.",
+  telas:[
+   {t:"texto", titulo:"Arrumar a bancada", corpo:"Escolha uma bancada: física (mesa, armário, caixa de ferramentas) ou digital (área de trabalho, pasta, caixa de entrada)."},
+   {t:"texto", titulo:"Tirar cinco", corpo:"Tire dela cinco coisas que não são deste trabalho. Agora, se der; ou anote quais são."},
+   {t:"campos", titulo:"Deixar à mão", campos:[{k:"tres", r:"As três coisas que você mais usa", ex:"Uma por linha", linhas:3}]}],
+  dia:"Devolver cada coisa ao lugar depois de usar.",
+  noite:["O lugar sentiu falta de alguma coisa?"], peca:null, texto:"xenofonte"},
+ {id:"P3", nome:"Nenhum dia sem linha", resumo:"A menor ação do seu ofício, todo dia.",
+  telas:[
+   {t:"texto", titulo:"Nenhum dia sem linha", corpo:"Escolha a menor ação do seu ofício que dá para fazer todo dia em até 5 minutos: uma frase escrita, uma peça conferida, uma página lida, um contato retomado."},
+   {t:"campos", titulo:"Minha linha", campos:[{k:"linha", r:"Minha linha diária", ex:"Ex.: escrever uma frase do relatório"}]}],
+  dia:"Fazer a linha.", noite:["Fez? Ela estava pequena o bastante?"], peca:{tipo:"linha", nome:"Minha linha"}, texto:"plinio"},
+ {id:"P4", nome:"O que é meu", resumo:"É meu, não é meu, não sei.",
+  telas:[
+   {t:"triagem", k:"mapa", titulo:"O que é meu", intro:"Liste tudo o que te pedem no trabalho, um item por linha.", cols:["É meu","Não é meu","Não sei"]}],
+  dia:"Para um item de “não sei”, perguntar a quem pode responder: “isso é comigo?”",
+  noite:["A resposta mudou o mapa?"], peca:{tipo:"mapa", nome:"O que é meu"}, texto:null},
+ {id:"P5", nome:"Combinado se escreve", resumo:"Confirmar por escrito um combinado de boca.",
+  telas:[
+   {t:"campos", titulo:"Um combinado de boca", intro:"Lembre de um combinado recente feito só falando.", campos:[
+     {k:"oque", r:"O que foi combinado", ex:""},{k:"quem", r:"Quem faz", ex:""},{k:"ate", r:"Até quando", ex:""}]},
+   {t:"modelo", titulo:"A mensagem", molde:"Só para confirmar o que combinamos: {oque}, com {quem}, até {ate}. Está certo?"}],
+  dia:"Mandar a mensagem para a outra pessoa.",
+  noite:["A pessoa confirmou, corrigiu, ou o combinado era outro?"], peca:{tipo:"modelo", nome:"Confirmar combinado"}, texto:"verba"},
+ {id:"P6", nome:"Uma peça do começo ao fim", resumo:"Uma tarefa pequena, inteira, com acabamento e entrega.",
+  telas:[
+   {t:"campos", titulo:"Uma peça inteira", intro:"Escolha uma tarefa pequena que dá para terminar hoje, com acabamento e entrega.", campos:[{k:"peca", r:"A tarefa", ex:""}]}],
+  dia:"Fazer a tarefa inteira, incluindo a revisão final e a entrega.",
+  noite:["Houve descanso no meio?","O que você fez valeu?","Houve algum prazer em fazer?"], peca:null, texto:"morris"},
+ {id:"P7", nome:"Fechar a oficina", resumo:"O rito do fim do dia.",
+  telas:[
+   {t:"texto", titulo:"Fechar a oficina", corpo:"Hoje você vai montar o seu fechamento: quatro passos para fazer antes de sair do trabalho. À noite, o botão “Fechar a oficina” vai usar a sua lista."},
+   {t:"campos", titulo:"Meu fechamento", intro:"Ajuste os passos, se quiser.", campos:[
+     {k:"passos", r:"Passos", linhas:5, val:"Anotar onde parei\nEscrever o primeiro passo de amanhã\nGuardar as ferramentas\nDizer a frase de saída"},
+     {k:"frase", r:"Minha frase de saída", val:"Por hoje, chega."}]}],
+  dia:"Antes de sair, fazer o fechamento pelo botão da Bancada.",
+  noite:["Como foi sair do trabalho hoje?"], peca:{tipo:"lista", nome:"Meu fechamento"}, texto:"rb35"}
+];
+
+const PLANTAO = [
+ {id:"PL1", nome:"Antes de conversa difícil", min:5, texto:"epicteto4", telas:[
+   {t:"campos", titulo:"Que tipo de conversa é?", intro:"Imagine com honestidade como costuma ser: quem interrompe, quem se irrita, o que costuma dar errado.", campos:[{k:"tipo", r:"Como costuma ser", ex:""}]},
+   {t:"campos", titulo:"Em uma frase", campos:[{k:"frase", r:"O que eu quero pedir ou dizer", ex:"Uma frase só"}]},
+   {t:"campos", titulo:"O que depende de mim", campos:[{k:"meu", r:"Depende de mim", ex:"O que eu digo e como"},{k:"naomeu", r:"Não depende de mim", ex:"A resposta do outro"}]},
+   {t:"campos", titulo:"A resposta difícil", campos:[{k:"pior", r:"A resposta mais difícil que pode vir", ex:""},{k:"minha", r:"Minha resposta curta para ela", ex:""}]},
+   {t:"respira", ciclos:6}],
+  ato:"Escreva a primeira frase que você vai dizer."},
+ {id:"PL2", nome:"Depois de bronca", min:8, texto:"ira", telas:[
+   {t:"texto", titulo:"Saia do lugar, se der", corpo:"Água, banheiro, um corredor. Não precisa resolver nada agora."},
+   {t:"respira", ciclos:6},
+   {t:"campos", titulo:"Só os fatos", intro:"Fica no seu Caderno, na parte privada.", campos:[
+     {k:"quando", r:"Quando e onde", ex:""},{k:"quem", r:"Quem", ex:""},{k:"dito", r:"O que foi dito ou feito", ex:"Só fatos", linhas:3},{k:"viu", r:"Quem viu", ex:""}]},
+   {t:"campos", titulo:"Separar", campos:[{k:"corrigir", r:"Tem algo do trabalho para corrigir?", ex:""},{k:"limite", r:"O que passou do limite do trabalho?", ex:""}]},
+   {t:"texto", titulo:"Não responda agora", corpo:"Se precisar pôr para fora, use “Raiva de alguém”: o rascunho fica trancado e não sai do aparelho."},
+   {t:"marca", k:"repete", r:"Isso já aconteceu antes"}],
+  ato:"Com quem você vai falar sobre isso, e quando?"},
+ {id:"PL3", nome:"Coisa demais", min:5, texto:"avot", telas:[
+   {t:"triagem", k:"tri", titulo:"Despeje tudo", intro:"Tudo o que está na sua cabeça, um item por linha, sem ordem.", cols:["Hoje sem falta","Alguém espera","Pode esperar","Não é meu"]},
+   {t:"campos", titulo:"Uma coisa", campos:[{k:"uma", r:"A única coisa que você vai começar agora", ex:""}]},
+   {t:"modelo", titulo:"Para quem vai esperar", molde:"Não vou conseguir [isto] até hoje; entrego até [tal dia]. Tudo bem?"},
+   {t:"bloco", min:10, titulo:"Dez minutos na coisa escolhida"}],
+  ato:"Você começou? O que sobrou para depois?"},
+ {id:"PL4", nome:"Travado", min:5, texto:"plinio", telas:[
+   {t:"campos", titulo:"O menor passo", campos:[{k:"passo", r:"O menor passo físico possível", ex:"Abrir o arquivo, escrever o título, pegar a ferramenta"}]},
+   {t:"texto", titulo:"Combinado", corpo:"Só 5 minutos. Pode sair malfeito."},
+   {t:"bloco", min:5, titulo:"Cinco minutos"},
+   {t:"texto", titulo:"Agora escolha", corpo:"Continuar ou parar, de propósito. As duas valem."}],
+  ato:"O que você escolheu?"},
+ {id:"PL5", nome:"Raiva de alguém", min:10, texto:"horacio", telas:[
+   {t:"rascunho", titulo:"Rascunho que não se envia"},
+   {t:"texto", titulo:"Enquanto espera", corpo:"Caminhe 5 minutos. Beba água. O rascunho está guardado e trancado; você o encontra na Bancada quando a espera acabar."}],
+  ato:"Escreva, se quiser, o que você vai fazer enquanto espera."},
+ {id:"PL6", nome:"Errei feio", min:10, texto:"analectos", telas:[
+   {t:"campos", titulo:"Parar de piorar", campos:[{k:"conter", r:"O que precisa ser contido agora?", ex:""}]},
+   {t:"campos", titulo:"Fatos", campos:[{k:"oque", r:"O que aconteceu", ex:""},{k:"afetou", r:"O que e quem foi afetado", ex:""}]},
+   {t:"campos", titulo:"Avisar cedo", campos:[{k:"x", r:"Aconteceu…", ex:""},{k:"y", r:"Já fiz…", ex:""},{k:"z", r:"Proponho…", ex:""}]},
+   {t:"modelo", titulo:"O aviso", molde:"Aconteceu {x}. Já fiz {y}. Proponho {z}."},
+   {t:"campos", titulo:"Para não repetir", intro:"Uma mudança no jeito de fazer, não um julgamento sobre você.", campos:[{k:"processo", r:"O que muda no processo", ex:"Ex.: conferir a lista antes de enviar"}], semJulgar:"processo"}],
+  ato:"Você mandou o aviso?"},
+ {id:"PL7", nome:"Perdi o emprego", min:10, texto:null, telas:[
+   {t:"texto", titulo:"Hoje não", corpo:"Hoje não se decide nada grande."},
+   {t:"texto", titulo:"Uma pessoa", corpo:"Conte para uma pessoa. Não precisa ser uma conversa longa."},
+   {t:"texto", titulo:"Guardar", corpo:"Guarde documentos, registros e contatos do trabalho que ainda estão ao seu alcance."},
+   {t:"oficio", titulo:"O que eu sei fazer"},
+   {t:"texto", titulo:"Seus direitos", corpo:"Procure informação sobre seus direitos no sindicato ou num canal oficial (veja Ajuda). O app não dá orientação legal."},
+   {t:"campos", titulo:"Amanhã", campos:[{k:"acordar", r:"Hora de acordar", ex:""},{k:"caminhada", r:"Uma caminhada (onde, quando)", ex:""},{k:"tarefa", r:"Uma tarefa", ex:""}]}],
+  ato:"Com quem você vai falar hoje?"},
+ {id:"PL8", nome:"Assédio", min:10, texto:null, telas:[
+   {t:"marcas", k:"sinais", titulo:"Sinais comuns", itens:["Humilhação que se repete","Isolamento proposital","Ameaças","Tarefas impossíveis de propósito","Investidas ou comentários sexuais não desejados"]},
+   {t:"texto", titulo:"Não é culpa sua.", corpo:""},
+   {t:"campos", titulo:"Registro", intro:"Fica no Caderno, na parte privada, e pode ser exportado. Guarde também mensagens e e-mails.", campos:[
+     {k:"data", r:"Data e hora", ex:""},{k:"oque", r:"O que aconteceu", ex:"", linhas:4},{k:"quem", r:"Quem fez", ex:""},{k:"viu", r:"Quem viu", ex:""}]},
+   {t:"texto", titulo:"Apoio", corpo:"Conte a alguém de confiança. Procure os canais da empresa, o sindicato ou os órgãos públicos (veja Ajuda). Se houver risco à sua segurança, ela vem antes de tudo."}],
+  ato:"A quem você vai contar?"},
+ {id:"PL9", nome:"Domingo à noite", min:5, texto:"deut", telas:[
+   {t:"triagem", k:"tri", titulo:"O que pesa", intro:"O que está pesando para a semana, um item por linha.", cols:["Primeiro passo na segunda","Não é para agora"]},
+   {t:"campos", titulo:"Segunda", campos:[{k:"passo", r:"O primeiro passo de segunda", ex:""}]},
+   {t:"texto", titulo:"Feche a lista", corpo:"O resto da noite é descanso."}],
+  ato:"Uma coisa boa para o resto da noite."},
+ {id:"PL10", nome:"Esgotamento", min:5, texto:"tranq", telas:[
+   {t:"marcas", k:"sinais", titulo:"Nas últimas semanas", itens:["Um cansaço que não passa com descanso","Distância ou cinismo em relação ao trabalho","A sensação de que nada do que faço adianta","O corpo reclamando: sono, dores, apetite"]},
+   {t:"texto", titulo:"Não é fraqueza", corpo:"É sinal de carga demais por tempo demais."},
+   {t:"campos", titulo:"Esta semana", campos:[{k:"tirar", r:"Uma coisa para tirar ou adiar", ex:""},{k:"alguem", r:"Com quem conversar", ex:""}]},
+   {t:"texto", titulo:"Cuidado", corpo:"Procure um profissional de saúde (veja Ajuda)."}],
+  ato:"Quando vai ser a conversa ou a consulta?"}
+];
+
+const TIPOS = {roteiro:"Roteiros", modelo:"Modelos", lista:"Listas", mapa:"Mapas", acordo:"Acordos", linha:"Linha"};
+
+/* ================= ESTADO ================= */
+const KEY = "oficina-v1";
+const VAZIO = () => ({ajustes:{inicio:"08:00", fecho:"17:00", dias:[1,2,3,4,5], variam:false, letra:"normal", tema:"auto", som:true},
+  boasVindas:false, dias:{}, progresso:{}, pecas:[], casos:[], plantao:[], rascunhos:[]});
+let S;
+try{ S = Object.assign(VAZIO(), JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ S = VAZIO(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ================= UTILIDADES ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const hoje = (d=new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const ontem = () => { const d=new Date(); d.setDate(d.getDate()-1); return hoje(d); };
+const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const minutos = s => { const [h,m]=(s||"0:0").split(":").map(Number); return h*60+m; };
+const agoraMin = () => { const d=new Date(); return d.getHours()*60+d.getMinutes(); };
+const dataBR = k => { const [y,m,d]=k.split("-"); return `${d}/${m}/${y}`; };
+function quando(ts){
+  const d=new Date(ts), k=hoje(d), am=new Date(); am.setDate(am.getDate()+1);
+  if(k===hoje()) return "hoje às "+hm(d);
+  if(k===hoje(am)) return "amanhã às "+hm(d);
+  return d.toLocaleDateString("pt-BR",{weekday:"long"})+" às "+hm(d);
+}
+const uid = () =>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function dia(k=hoje()){ return S.dias[k] || (S.dias[k] = {}); }
+function diasBancada(){ return Object.keys(S.dias).filter(k => { const d=S.dias[k]; return d.manha||d.fechado||d.linha; }).length; }
+function feitas(id){ return (S.progresso[id]||{}).vezes||0; }
+function portaFeitas(){ return PORTA.filter(p=>feitas(p.id)>0).length; }
+function pecaPor(nome){ return S.pecas.find(p=>p.nome===nome); }
+function baixar(nome, texto){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([texto],{type:"text/plain;charset=utf-8"}));
+  a.download=nome; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+}
+async function copiar(txt){
+  try{ await navigator.clipboard.writeText(txt); toast("Copiado."); }
+  catch(e){ const t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t); t.select();
+    try{ document.execCommand("copy"); toast("Copiado."); }catch(_){ toast("Não deu para copiar aqui."); } t.remove(); }
+}
+function toast(msg){
+  let el=$("#toast"); if(!el){ el=document.createElement("div"); el.id="toast";
+    el.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--grafite);color:var(--papel);padding:10px 16px;border-radius:10px;z-index:50;font-size:.9em;max-width:90vw";
+    document.body.appendChild(el); }
+  el.textContent=msg; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",2200);
+}
+let ctxAudio=null;
+function sino(){
+  if(!S.ajustes.som) return;
+  try{ ctxAudio = ctxAudio || new (window.AudioContext||window.webkitAudioContext)();
+    const o=ctxAudio.createOscillator(), g=ctxAudio.createGain(), t=ctxAudio.currentTime;
+    o.type="sine"; o.frequency.value=660; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.25,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+2.2); o.connect(g).connect(ctxAudio.destination); o.start(t); o.stop(t+2.3);
+  }catch(e){}
+}
+function aplicarAjustes(){
+  if(S.ajustes.tema==="auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.dataset.theme = S.ajustes.tema;
+  document.body.classList.toggle("grande", S.ajustes.letra==="grande");
+}
+function fonteHTML(id){
+  const t=TEXTOS[id]; if(!t) return "";
+  return `<div class="fonte" onclick="this.classList.toggle('ver')"><div>${esc(t.tr)}</div>
+    <div class="discreto peq" style="margin-top:6px">${esc(t.ref)} · <span style="text-decoration:underline">original</span></div>
+    <div class="orig">${esc(t.or)}</div></div>`;
+}
+
+/* ================= NAVEGAÇÃO ================= */
+let ABA = "bancada";
+const ABAS = [["bancada","Bancada"],["ferramentas","Ferramentas"],["caixa","Caixa"],["caderno","Caderno"],["estante","Estante"]];
+function render(){
+  aplicarAjustes();
+  $("#nav").innerHTML = ABAS.map(([k,n])=>`<button class="${ABA===k?"on":""}" onclick="irAba('${k}')">${n}</button>`).join("");
+  const f = {bancada:telaBancada, ferramentas:telaFerramentas, caixa:telaCaixa, caderno:telaCaderno, estante:telaEstante, ajustes:telaAjustes, ajuda:telaAjuda}[ABA];
+  $("#main").innerHTML = f();
+  window.scrollTo(0,0);
+}
+function irAba(k){ ABA=k; render(); }
+$("#faixa").onclick = abrirPlantao;
+
+/* ================= BANCADA ================= */
+function sugestao(){
+  const nao = PORTA.find(p=>feitas(p.id)===0);
+  if(nao) return {p:nao, porta:true};
+  const menos = [...PORTA].sort((a,b)=>feitas(a.id)-feitas(b.id))[0];
+  return {p:menos, porta:false};
+}
+function praticaPorId(id){ return PORTA.find(p=>p.id===id); }
+function telaBancada(){
+  if(!S.boasVindas){ setTimeout(boasVindas,0); return ""; }
+  const d=dia(), a=S.ajustes, noite = agoraMin() >= minutos(a.fecho)-30;
+  let h = `<div class="etq" style="margin-bottom:8px">${new Date().toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long"})}</div>`;
+  const dOntem = S.dias[ontem()];
+  if(dOntem && dOntem.amanha && !d.manha && !d.fechado) h += `<div class="cartao madeira"><div class="etq">Ontem você deixou</div><p><b>${esc(dOntem.amanha)}</b></p>${dOntem.parei?`<p class="discreto">Parou em: ${esc(dOntem.parei)}</p>`:""}</div>`;
+  const prontos = S.rascunhos.filter(r=>r.estado==="trancado" && Date.now()>=r.ate);
+  if(prontos.length) h += `<div class="cartao"><div class="etq">Rascunho</div><p>Um rascunho seu já pode ser relido.</p><button class="bt" onclick="abrirRascunho('${prontos[0].id}')">Reler agora</button></div>`;
+  if(d.fechado){
+    h += `<div class="cartao" style="text-align:center;padding:30px 16px"><h2 class="tit">${esc(d.frase||"Por hoje, chega.")}</h2><p class="discreto">A oficina está fechada. Até amanhã.</p></div>`;
+  } else {
+    if(!d.manha){
+      const sg=sugestao(), p=sg.p;
+      h += `<div class="cartao"><div class="etq">Hoje · ${sg.porta?"Primeira semana":"Porta (repetir)"}</div>
+        <h2 class="tit">${esc(p.nome)}</h2><p class="discreto">${esc(p.resumo)}</p>
+        ${!sg.porta?`<p class="peq discreto">A Porta está concluída. As trilhas chegam na próxima versão; por enquanto, repita uma prática da Porta.</p>`:""}
+        <button class="bt" onclick="comecarPratica('${p.id}')">Começar · 5 min</button>
+        <button class="lnk" onclick="irAba('ferramentas')">escolher outra</button></div>`;
+    } else if(!d.tarefa || d.tarefa.estado==null){
+      const p=praticaPorId(d.manha), pk=p&&p.peca?pecaPor(p.peca.nome):null;
+      h += `<div class="cartao"><div class="etq">Tarefa do dia · ${esc(p?p.nome:"")}</div><p style="font-size:1.1em"><b>${esc(d.tarefa?d.tarefa.texto:"")}</b></p>
+        <button class="bt" onclick="tarefa('feita')">Feito</button><button class="bt sec" onclick="tarefa('naodeu')">Hoje não deu</button>
+        ${pk?`<div><button class="lnk" onclick="verPeca('${pk.id}')">abrir “${esc(pk.nome)}” na Caixa</button></div>`:""}</div>`;
+    } else {
+      h += `<div class="cartao"><div class="etq">Tarefa do dia</div><p>${esc(d.tarefa.texto)}</p><p class="${d.tarefa.estado==="feita"?"feito":"discreto"}">${d.tarefa.estado==="feita"?"Feito.":"Hoje não deu. Tudo bem."}</p></div>`;
+    }
+    const linha = S.pecas.find(p=>p.tipo==="linha");
+    if(linha) h += `<div class="cartao"><label class="marca" style="margin:0;font-weight:400"><input type="checkbox" ${d.linha?"checked":""} onchange="marcarLinha(this.checked)"><span><span class="etq">Linha</span><br>${esc(linha.conteudo.split("\n").pop().replace(/^.*?:\s*/,""))}</span></label></div>`;
+    if(d.manha && (noite || (d.tarefa&&d.tarefa.estado))){
+      const p=praticaPorId(d.manha); const qs=(p?p.noite:[]); const resp=d.noite||{};
+      h += `<div class="cartao"><div class="etq">Noite</div>${qs.map((q,i)=>`<label>${esc(q)}</label><textarea rows="2" onchange="salvarNoite(${i},this.value)">${esc(resp[i]||"")}</textarea>`).join("")}
+        <button class="lnk" onclick="virarCaso()">virar caso no Caderno</button></div>`;
+    }
+    h += `<button class="bt grande" onclick="fecharOficina()">Fechar a oficina</button>`;
+  }
+  h += `<hr><div style="display:flex;justify-content:space-between;align-items:center"><span class="discreto">Dias de bancada: <b>${diasBancada()}</b></span><button class="lnk" onclick="irAba('ajustes')">ajustes</button></div>`;
+  return h;
+}
+function tarefa(estado){ const d=dia(); d.tarefa=d.tarefa||{}; d.tarefa.estado=estado;
+  if(estado==="feita"&&d.manha){ const pr=S.progresso[d.manha]=S.progresso[d.manha]||{}; pr.tarefas=(pr.tarefas||0)+1; }
+  save(); render(); }
+function marcarLinha(v){ dia().linha=v; save(); }
+function salvarNoite(i,v){ const d=dia(); d.noite=d.noite||{}; d.noite[i]=v; save(); }
+function virarCaso(){
+  const d=dia(), p=praticaPorId(d.manha); const r=Object.values(d.noite||{}).filter(Boolean).join("\n");
+  ABA="caderno"; subCaderno="casos"; render(); novoCaso({aconteceu:(p?p.nome+": ":"")+r});
+}
+
+/* ================= MOTOR DAS PRÁTICAS ================= */
+let F=null, TIMER=null;
+function comecarPratica(id){
+  const p = praticaPorId(id); if(!p) return;
+  const telas = [...p.telas, {t:"tarefa"}];
+  if(p.texto) telas.push({t:"fonte", id:p.texto});
+  abrirFlow({tipo:"pratica", def:p, telas, titulo:p.nome});
+}
+function abrirFlow(cfg){ F = Object.assign({i:0, data:{}}, cfg); desenharFlow(); $("#flow").classList.add("on"); document.body.style.overflow="hidden"; }
+function mostrarFlow(html, tipo){ F={tipo, telas:[], i:0, data:{}}; $("#flow").innerHTML=html; $("#flow").classList.add("on"); $("#flow").scrollTop=0; document.body.style.overflow="hidden"; }
+function fecharFlow(){ clearTimeout(TIMER); clearInterval(TIMER); TIMER=null; F=null; $("#flow").classList.remove("on"); document.body.style.overflow=""; render(); }
+function sairFlow(){
+  if(F && F.tipo==="boas"){ S.boasVindas=true; save(); fecharFlow(); return; }
+  if(!F||F.i===0||confirm("Sair? O que foi preenchido aqui se perde.")) fecharFlow();
+}
+function desenharFlow(){
+  clearTimeout(TIMER); clearInterval(TIMER); TIMER=null;
+  const tela = F.telas[F.i], pct = Math.round(100*F.i/F.telas.length);
+  let corpo = "", proximo = "Feito";
+  const T = tela.t;
+  if(T==="texto"){ corpo = `<h1 class="tit">${esc(tela.titulo)}</h1>${tela.corpo?`<p>${esc(tela.corpo)}</p>`:""}`; proximo="Seguir"; }
+  else if(T==="campos"){
+    corpo = `<h1 class="tit">${esc(tela.titulo)}</h1>${tela.intro?`<p class="discreto">${esc(tela.intro)}</p>`:""}` +
+      tela.campos.map(c=>`<label for="c_${c.k}">${esc(c.r)}</label><textarea id="c_${c.k}" rows="${c.linhas||2}" placeholder="${esc(c.ex||"")}">${esc(F.data[c.k]??c.val??"")}</textarea>`).join("");
+  }
+  else if(T==="modelo"){
+    if(F.data.__modelo==null) F.data.__modelo = (tela.molde||"").replace(/\{(\w+)\}/g,(m,k)=>F.data[k]||`[${k}]`);
+    corpo = `<h1 class="tit">${esc(tela.titulo)}</h1><p class="discreto">Ajuste o texto do seu jeito.</p><textarea id="modelo" rows="4">${esc(F.data.__modelo)}</textarea><button class="lnk" onclick="copiar(document.getElementById('modelo').value)">copiar</button>`;
+  }
+  else if(T==="nota"){
+    const v = F.data[tela.k] ?? 5;
+    corpo = `<h1 class="tit">${esc(tela.titulo)}</h1><p class="discreto">${esc(tela.r)}</p><div class="numero" id="nv">${v}</div>
+      <input type="range" min="0" max="10" value="${v}" id="nota" oninput="document.getElementById('nv').textContent=this.value">
+      <div style="display:flex;justify-content:space-between" class="discreto peq"><span>0 · nada</span><span>10 · o máximo</span></div>`;
+    proximo="Seguir";
+  }
+  else if(T==="respira"){
+    corpo = `<h1 class="tit">Respirar</h1><p class="discreto">Inspire contando 4, solte contando 6. Seis vezes.</p><div class="respira" id="bola">pronto</div><p class="discreto" id="rc" style="text-align:center"></p>`;
+    proximo="Seguir"; TIMER=setTimeout(respirar,400);
+  }
+  else if(T==="triagem"){
+    const it = F.data[tela.k];
+    if(!it){
+      corpo = `<h1 class="tit">${esc(tela.titulo)}</h1><p class="discreto">${esc(tela.intro)}</p><textarea id="despejo" rows="8" placeholder="Um item por linha"></textarea>`;
+      proximo="Separar";
+    } else {
+      corpo = `<h1 class="tit">${esc(tela.titulo)}</h1><p class="discreto">Toque na coluna de cada item.</p>` +
+        it.map((x,i)=>`<div class="item-tri"><div>${esc(x.txt)}</div><div class="chips">${tela.cols.map((c,j)=>`<span class="chip ${x.col===c?"on":""}" onclick="triCol(${i},${j})">${esc(c)}</span>`).join("")}</div></div>`).join("");
+    }
+  }
+  else if(T==="bloco"){ corpo = telaBloco(tela); proximo="Seguir"; }
+  else if(T==="marca"){ corpo = `<h1 class="tit">Mais uma coisa</h1><label class="marca" style="font-weight:400"><input type="checkbox" id="mk" ${F.data[tela.k]?"checked":""}> ${esc(tela.r)}</label>`; proximo="Seguir"; }
+  else if(T==="marcas"){
+    const sel=F.data[tela.k]||[];
+    corpo = `<h1 class="tit">${esc(tela.titulo)}</h1>` +
+      tela.itens.map((x,i)=>`<label class="marca" style="font-weight:400"><input type="checkbox" class="mks" value="${i}" ${sel.includes(x)?"checked":""}> ${esc(x)}</label>`).join("");
+    proximo="Seguir";
+  }
+  else if(T==="oficio"){
+    const of=pecaPor("Meu ofício"), sab=S.pecas.filter(p=>p.tipo!=="linha"&&p.nome!=="Meu ofício").slice(0,6);
+    corpo = `<h1 class="tit">${esc(tela.titulo)}</h1>${of?`<div class="cartao"><div class="etq">Meu ofício</div><p style="white-space:pre-wrap">${esc(of.conteudo)}</p></div>`:`<p class="discreto">Quando você fizer a prática “Chegar na oficina”, o seu ofício aparece aqui.</p>`}
+      ${sab.length?`<p class="discreto">Na sua Caixa: ${sab.map(p=>esc(p.nome)).join(" · ")}</p>`:""}<p>O que você sabe fazer continua com você.</p>`;
+    proximo="Seguir";
+  }
+  else if(T==="rascunho"){ corpo = telaRascunho(); proximo = null; }
+  else if(T==="tarefa"){
+    corpo = `<h1 class="tit">Tarefa do dia</h1><p style="font-size:1.15em"><b>${esc(F.def.dia)}</b></p><p class="discreto">Ela fica na Bancada. À noite, uma pergunta.</p>`;
+    if(F.def.peca) corpo += `<p class="discreto">“${esc(F.def.peca.nome)}” vai para a sua Caixa.</p>`;
+    proximo = F.def.texto ? "Seguir" : "Concluir";
+  }
+  else if(T==="fonte"){ corpo = `<div class="etq">Da Estante</div>${fonteHTML(tela.id)}`; proximo="Concluir"; }
+  else if(T==="ato"){
+    corpo = `<h1 class="tit">O ato</h1><p style="font-size:1.1em">${esc(F.def.ato)}</p><textarea id="ato" rows="3">${esc(F.data.__ato||"")}</textarea>`; proximo="Seguir";
+  }
+  else if(T==="horarios"){
+    const a=S.ajustes;
+    corpo = `<h1 class="tit">Seus horários</h1>
+     <label>A que horas você começa</label><input type="time" id="hi" value="${a.inicio}">
+     <label>A que horas fecha a oficina</label><input type="time" id="hf" value="${a.fecho}">
+     <label class="marca" style="font-weight:400"><input type="checkbox" id="hv" ${a.variam?"checked":""}> Meus dias variam (turno ou escala)</label>
+     <p class="discreto peq">Dá para mudar depois nos ajustes.</p>`;
+    proximo="Seguir";
+  }
+  if(F.i===F.telas.length-1 && proximo && !["Separar"].includes(proximo)) proximo = F.tipo==="pratica"?"Concluir":(F.tipo==="plantao"?"Concluir":proximo);
+  const ajuda = F.tipo==="plantao" ? `<div class="rodape-ajuda"><button class="lnk" onclick="abrirAjudaFlow()">Ajuda</button></div>` : "";
+  $("#flow").innerHTML = `<div class="topo"><button class="lnk" onclick="sairFlow()">✕ sair</button><span class="etq">${esc(F.titulo)}</span><span style="width:40px"></span></div>
+    <div class="prog"><i style="width:${pct}%"></i></div>
+    <div class="corpo">${corpo}${proximo?`<button class="bt grande" onclick="avancar()">${proximo}</button>`:""}${F.i>0&&T!=="rascunho"?`<button class="lnk" onclick="voltar()">voltar</button>`:""}${ajuda}</div>`;
+  $("#flow").scrollTop=0;
+}
+function colher(){
+  const tela=F.telas[F.i], T=tela.t;
+  if(T==="campos") tela.campos.forEach(c=>{ const el=document.getElementById("c_"+c.k); if(el) F.data[c.k]=el.value.trim(); });
+  if(T==="modelo"){ const el=$("#modelo"); if(el) F.data.__modelo=el.value; }
+  if(T==="nota"){ F.data[tela.k]=Number($("#nota").value); }
+  if(T==="marca"){ F.data[tela.k]=$("#mk").checked; }
+  if(T==="marcas"){ F.data[tela.k]=[...document.querySelectorAll(".mks:checked")].map(x=>tela.itens[Number(x.value)]); }
+  if(T==="ato"){ F.data.__ato=$("#ato").value.trim(); }
+  if(T==="horarios"){ S.ajustes.inicio=$("#hi").value||S.ajustes.inicio; S.ajustes.fecho=$("#hf").value||S.ajustes.fecho; S.ajustes.variam=$("#hv").checked; save(); }
+}
+function avancar(){
+  const tela=F.telas[F.i];
+  if(tela.t==="triagem" && !F.data[tela.k]){
+    const itens=$("#despejo").value.split("\n").map(s=>s.trim()).filter(Boolean);
+    if(!itens.length){ toast("Escreva pelo menos um item."); return; }
+    F.data[tela.k]=itens.map(txt=>({txt, col:null})); desenharFlow(); return;
+  }
+  colher();
+  if(tela.t==="campos" && tela.semJulgar){
+    const v=(F.data[tela.semJulgar]||"").toLowerCase();
+    if(/\b(sou|eu sou)\s+(um\s+|uma\s+)?(burr|idiota|incompetente|in[uú]til|lixo|p[eé]ssim|fracass)/.test(v) || /^(burr|idiota|incompetente|in[uú]til)/.test(v)){
+      toast("Isso é um julgamento sobre você. Escreva uma mudança no jeito de fazer."); return;
+    }
+  }
+  if(F.i < F.telas.length-1){ F.i++; desenharFlow(); }
+  else concluirFlow();
+}
+function voltar(){ colher(); if(F.i>0){ F.i--; desenharFlow(); } }
+function triCol(i,j){ const tela=F.telas[F.i]; F.data[tela.k][i].col=tela.cols[j]; desenharFlow(); }
+function respirar(){
+  const bola=$("#bola"), rc=$("#rc"); if(!bola||!F) return;
+  let ciclo=0, fase=0; const total=F.telas[F.i].ciclos||6;
+  const passo=()=>{
+    if(!document.getElementById("bola")) return;
+    if(ciclo>=total){ bola.textContent="feito"; bola.style.transform="scale(1)"; rc.textContent=""; sino(); return; }
+    if(fase===0){ bola.classList.remove("solta"); bola.style.transform="scale(1.35)"; bola.textContent="inspire"; fase=1; TIMER=setTimeout(passo,4000); }
+    else { bola.classList.add("solta"); bola.style.transform="scale(1)"; bola.textContent="solte"; fase=0; ciclo++; rc.textContent=`${ciclo} de ${total}`; TIMER=setTimeout(passo,6000); }
+  };
+  passo();
+}
+function telaBloco(tela){
+  const b=F.data.__bloco;
+  if(!b) return `<h1 class="tit">${esc(tela.titulo)}</h1><p class="discreto">${tela.min} minutos. A hora de término fica na tela, mesmo que ela apague.</p><button class="bt sec" onclick="iniciarBloco(${tela.min})">Começar</button>`;
+  TIMER=setTimeout(tickBloco,0);
+  return `<h1 class="tit">${esc(tela.titulo)}</h1><p class="discreto" style="text-align:center;margin-bottom:0">termina às</p><div class="numero">${hm(new Date(b))}</div><div class="cron" id="cron"></div>`;
+}
+function iniciarBloco(min){ F.data.__bloco = Date.now()+min*60000; desenharFlow(); }
+function tickBloco(){
+  clearInterval(TIMER);
+  const f=()=>{ const el=$("#cron"); if(!el||!F||!F.data.__bloco){ clearInterval(TIMER); return; }
+    const r=Math.max(0,F.data.__bloco-Date.now()); el.textContent=`${Math.floor(r/60000)}:${pad(Math.floor(r/1000)%60)}`;
+    if(r===0){ clearInterval(TIMER); el.textContent="tempo"; sino(); } };
+  f(); TIMER=setInterval(f,1000);
+}
+function telaRascunho(){
+  return `<h1 class="tit">Rascunho que não se envia</h1><p class="discreto">Escreva tudo o que quer dizer, do jeito que vier. Ninguém vai ler. Não sai do aparelho.</p>
+    <textarea id="rasc" rows="10">${esc(F.data.__rasc||"")}</textarea>
+    <label>Espera antes de reler</label>
+    <div class="chips">${[["20 min",20],["1 hora",60],["amanhã",-1]].map(([n,m])=>`<span class="chip" onclick="trancarRascunho(${m})">${n}</span>`).join("")}</div>
+    <p class="discreto peq">Ao escolher a espera, o texto fica trancado: sem copiar, sem enviar.</p>`;
+}
+function trancarRascunho(m){
+  const txt=$("#rasc").value.trim(); if(!txt){ toast("Escreva primeiro."); return; }
+  let ate; if(m<0){ const d=new Date(); d.setDate(d.getDate()+1); const mi=minutos(S.ajustes.inicio); d.setHours(Math.floor(mi/60), mi%60, 0, 0); ate=d.getTime(); } else ate=Date.now()+m*60000;
+  S.rascunhos.unshift({id:uid(), texto:txt, criado:Date.now(), ate, estado:"trancado"}); save();
+  toast("Trancado até "+quando(ate)+".");
+  F.i++; desenharFlow();
+}
+
+function concluirFlow(){
+  const tipo = F.tipo;
+  if(tipo==="pratica"){
+    const p=F.def, d=dia();
+    d.manha=p.id; d.tarefa={texto:p.dia, estado:null};
+    const pr=S.progresso[p.id]=S.progresso[p.id]||{}; pr.vezes=(pr.vezes||0)+1; pr.ultima=hoje();
+    if(p.peca){
+      const conteudo = montarPeca(p), exist = pecaPor(p.peca.nome);
+      if(exist){ exist.conteudo=conteudo; exist.atualizada=Date.now(); }
+      else S.pecas.unshift({id:uid(), tipo:p.peca.tipo, nome:p.peca.nome, conteudo, criada:Date.now(), origem:p.id, usos:[]});
+      toast("Feito. Guardado na Caixa.");
+    } else toast("Feito.");
+    save(); fecharFlow();
+  } else if(tipo==="plantao"){
+    const p=F.def;
+    S.plantao.unshift({id:uid(), sit:p.id, nome:p.nome, data:Date.now(), antes:F.data.antes, depois:F.data.depois, registro:limpar(F.data), ato:F.data.__ato||""});
+    save(); const sugere = p.id==="PL2" && F.data.repete;
+    fecharFlow(); toast("Registrado no Caderno, na parte privada.");
+    if(sugere) setTimeout(()=>{ if(confirm("Isso já aconteceu antes. Quer abrir o roteiro “Assédio”?")) comecarPlantao("PL8"); },500);
+  } else if(tipo==="fechar"){
+    const d=dia(); d.fechado=true; d.parei=F.data.parei; d.amanha=F.data.amanha; d.frase=F.data.__frase;
+    const pk=pecaPor("Meu fechamento"); if(pk){ pk.usos=pk.usos||[]; pk.usos.push(hoje()); }
+    save(); fecharFlow();
+  } else if(tipo==="caso"){
+    if(F.data.aconteceu){ S.casos.unshift({id:uid(), data:Date.now(), aconteceu:F.data.aconteceu, fiz:F.data.fiz, faria:F.data.faria}); save(); toast("Caso guardado."); }
+    subCaderno="casos"; ABA="caderno"; fecharFlow();
+  } else if(tipo==="reescrever"){
+    const m=F.data.__modelo;
+    if(m){ S.pecas.unshift({id:uid(), tipo:"modelo", nome:"Mensagem reescrita "+dataBR(hoje()), conteudo:m, criada:Date.now(), origem:"PL5", usos:[]}); save(); toast("Guardada na Caixa."); }
+    fecharFlow();
+  } else if(tipo==="boas"){
+    S.boasVindas=true; save(); fecharFlow();
+  } else fecharFlow();
+}
+function limpar(data){ const o={}; for(const k in data){ if(!k.startsWith("__")&&k!=="antes"&&k!=="depois") o[k]=data[k]; } if(data.__modelo) o.mensagem=data.__modelo; return o; }
+function montarPeca(p){
+  const D=F.data;
+  if(p.peca.tipo==="modelo") return D.__modelo||"";
+  if(p.id==="P7") return (D.passos||"")+(D.frase?`\nFrase de saída: ${D.frase}`:"");
+  const linhas=[];
+  p.telas.forEach(t=>{
+    if(t.t==="campos") t.campos.forEach(c=>{ if(D[c.k]) linhas.push(`${c.r}: ${D[c.k]}`); });
+    if(t.t==="triagem" && D[t.k]){ t.cols.forEach(c=>{ const it=D[t.k].filter(x=>x.col===c); if(it.length){ linhas.push(c.toUpperCase()); it.forEach(x=>linhas.push("- "+x.txt)); } });
+      const sem=D[t.k].filter(x=>!x.col); if(sem.length){ linhas.push("SEM COLUNA"); sem.forEach(x=>linhas.push("- "+x.txt)); } }
+  });
+  return linhas.join("\n");
+}
+
+/* ================= FECHAR A OFICINA ================= */
+function fecharOficina(){
+  const pk=pecaPor("Meu fechamento");
+  let passos=["Anotar onde parei","Escrever o primeiro passo de amanhã","Guardar as ferramentas","Dizer a frase de saída"], frase="Por hoje, chega.";
+  if(pk){ const ls=pk.conteudo.split("\n"); const fl=ls.find(l=>l.startsWith("Frase de saída:")); if(fl) frase=fl.replace("Frase de saída:","").trim()||frase;
+    const ps=ls.filter(l=>l.trim()&&!l.startsWith("Frase de saída:")); if(ps.length) passos=ps; }
+  abrirFlow({tipo:"fechar", titulo:"Fechar a oficina", data:{__frase:frase}, telas:[
+    {t:"campos", titulo:"Fechar a oficina", intro:"Antes de sair.", campos:[{k:"parei", r:"Onde parei", ex:""},{k:"amanha", r:"O primeiro passo de amanhã", ex:""}]},
+    {t:"marcas", k:"feitos", titulo:"Os passos", itens:passos},
+    {t:"texto", titulo:frase, corpo:""}]});
+}
+
+/* ================= PLANTÃO ================= */
+function abrirPlantao(){
+  mostrarFlow(`<div class="topo"><button class="lnk" onclick="fecharFlow()">✕ fechar</button><span class="etq">Plantão</span><span style="width:40px"></span></div>
+   <div class="corpo"><h1 class="tit">O que está acontecendo?</h1><div class="grade">${PLANTAO.map(p=>`<button class="cartao" style="text-align:left;cursor:pointer;margin:0" onclick="comecarPlantao('${p.id}')"><b>${esc(p.nome)}</b><br><span class="discreto peq">${p.min} min</span></button>`).join("")}</div>
+   <div class="rodape-ajuda"><button class="lnk" onclick="abrirAjudaFlow()">Ajuda</button></div></div>`, "menu");
+}
+function comecarPlantao(id){
+  const p=PLANTAO.find(x=>x.id===id);
+  const telas=[{t:"nota", k:"antes", titulo:"Antes", r:"Quanto isso pesa agora?"}, ...p.telas, {t:"ato"}, {t:"nota", k:"depois", titulo:"Depois", r:"E agora, quanto pesa?"}];
+  if(p.texto) telas.push({t:"fonte", id:p.texto});
+  abrirFlow({tipo:"plantao", def:p, telas, titulo:p.nome});
+}
+function abrirAjudaFlow(){
+  const volta = F && F.tipo==="plantao" ? F : null;
+  if(volta) colher();
+  $("#flow").innerHTML = `<div class="topo"><button class="lnk" id="vAj">← voltar</button><span class="etq">Ajuda</span><span style="width:40px"></span></div><div class="corpo">${ajudaHTML()}</div>`;
+  $("#vAj").onclick = () => { if(volta){ F=volta; desenharFlow(); } else abrirPlantao(); };
+  $("#flow").classList.add("on"); $("#flow").scrollTop=0;
+}
+function ajudaHTML(){
+  return `<h1 class="tit">Ajuda</h1><p class="discreto">Contatos de apoio. O app não dá orientação legal.</p>` +
+   AJUDA.map(a=>`<div class="cartao"><b>${esc(a.nome)}</b><p>${esc(a.contato)}</p><p class="discreto peq">${esc(a.quando)}${a.conf?` · conferido em ${dataBR(a.conf)}`:""}</p></div>`).join("");
+}
+function telaAjuda(){ return `<button class="lnk" onclick="irAba('ajustes')">← ajustes</button>`+ajudaHTML(); }
+
+/* ================= RASCUNHOS ================= */
+function abrirRascunho(id){
+  const r=S.rascunhos.find(x=>x.id===id); if(!r) return;
+  const trancado = r.estado==="trancado" && Date.now()<r.ate;
+  let corpo;
+  if(trancado){
+    corpo = `<h1 class="tit">Rascunho trancado</h1><div class="trancado">Abre ${quando(r.ate)}.</div>
+      <p style="margin-top:40px;text-align:center"><button class="lnk" style="font-size:.8em;color:var(--suave)" onclick="destrancar('${id}')">destrancar mesmo assim</button></p>`;
+  } else {
+    if(r.estado==="trancado"){ r.estado="aberto"; save(); }
+    corpo = `<h1 class="tit">Reler</h1><p class="discreto">Escrito em ${new Date(r.criado).toLocaleString("pt-BR")}.</p><div class="cartao" style="white-space:pre-wrap">${esc(r.texto)}</div>
+      <p>E agora?</p>
+      <button class="bt sec" onclick="destinoRascunho('${id}','apagar')">Apagar</button>
+      <button class="bt sec" onclick="destinoRascunho('${id}','guardar')">Guardar</button>
+      <button class="bt" onclick="destinoRascunho('${id}','reescrever')">Reescrever com fato e pedido</button>`;
+  }
+  mostrarFlow(`<div class="topo"><button class="lnk" onclick="fecharFlow()">✕ fechar</button><span class="etq">Rascunho</span><span style="width:40px"></span></div><div class="corpo">${corpo}</div>`, "rascunho");
+}
+function destrancar(id){
+  if(!confirm("A espera ainda não acabou. Destrancar mesmo assim?")) return;
+  if(!confirm("Tem certeza? A raiva costuma baixar com o tempo.")) return;
+  const r=S.rascunhos.find(x=>x.id===id); r.ate=Date.now(); save(); abrirRascunho(id);
+}
+function destinoRascunho(id, d){
+  const r=S.rascunhos.find(x=>x.id===id);
+  if(d==="apagar"){ if(!confirm("Apagar o rascunho?")) return; S.rascunhos=S.rascunhos.filter(x=>x.id!==id); save(); fecharFlow(); toast("Apagado."); }
+  else if(d==="guardar"){ r.estado="guardado"; save(); fecharFlow(); toast("Guardado no Caderno."); }
+  else {
+    r.estado="guardado"; save();
+    abrirFlow({tipo:"reescrever", titulo:"Reescrever", telas:[
+      {t:"campos", titulo:"Só dois elementos", intro:"O fato (o que aconteceu, sem adjetivos) e o pedido (o que você quer daqui para frente).", campos:[{k:"fato", r:"O fato", ex:""},{k:"pedido", r:"O pedido", ex:""}]},
+      {t:"modelo", titulo:"A mensagem", molde:"{fato}. Daqui para frente, peço que {pedido}."}]});
+  }
+}
+
+/* ================= FERRAMENTAS ================= */
+function telaFerramentas(){
+  const n=portaFeitas();
+  let h = `<h1 class="tit">Ferramentas</h1><div class="cartao"><div class="etq">Porta · Primeira semana</div>
+    <p class="discreto">${n<5?`${n} de 7 feitas. As trilhas abrem com 5.`:`Porta concluída (${n} de 7).`}</p>
+    <div class="porta">${PORTA.map((p,i)=>`<div class="casa ${feitas(p.id)?"feita":""}" title="${esc(p.nome)}">${i+1}</div>`).join("")}</div>
+    <ul class="lista">${PORTA.map(p=>`<li style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${esc(p.nome)}</b><br><span class="discreto peq">${esc(p.resumo)}</span></span>
+      <button class="bt sec" style="white-space:nowrap;margin:0" onclick="comecarPratica('${p.id}')">${feitas(p.id)?"de novo":"fazer"}</button></li>`).join("")}</ul></div>`;
+  const trilhas=["Organizar o dia","Conversas difíceis","Escrita de trabalho","Atenção","Corpo e voz","Limites e descanso","Aprender e mudar","Princípios do ofício","Colegas","Atender gente","Ferramentas e lugar","Bem-feito","Coordenar"];
+  h += `<div class="etq" style="margin:18px 0 8px">Trilhas · chegam na próxima versão</div><div class="grade">${trilhas.map(t=>`<div class="cartao trilha" style="margin:0"><b>${t}</b><br><span class="discreto peq">Aprendiz · Oficial · Mestre</span></div>`).join("")}</div>`;
+  return h;
+}
+
+/* ================= CAIXA ================= */
+let subCaixa="todas";
+function telaCaixa(){
+  const tipos=Object.keys(TIPOS).filter(t=>S.pecas.some(p=>p.tipo===t));
+  if(subCaixa!=="todas" && !tipos.includes(subCaixa)) subCaixa="todas";
+  const lista=S.pecas.filter(p=>subCaixa==="todas"||p.tipo===subCaixa);
+  let h=`<h1 class="tit">Caixa</h1>`;
+  if(!S.pecas.length) return h+`<div class="cartao"><p>A Caixa guarda o que você monta nas práticas: roteiros, modelos de mensagem, listas, mapas, acordos e a sua linha.</p><p class="discreto">Ela começa a encher na Primeira semana.</p></div>`;
+  h+=`<div class="chips"><span class="chip ${subCaixa==="todas"?"on":""}" onclick="subCaixa='todas';render()">Todas</span>${tipos.map(t=>`<span class="chip ${subCaixa===t?"on":""}" onclick="subCaixa='${t}';render()">${TIPOS[t]}</span>`).join("")}</div>`;
+  h+=lista.map(p=>`<div class="cartao" style="cursor:pointer" onclick="verPeca('${p.id}')"><div class="etq">${TIPOS[p.tipo]||p.tipo}</div><b>${esc(p.nome)}</b>
+    <p class="discreto peq" style="white-space:pre-wrap;max-height:3em;overflow:hidden">${esc(p.conteudo)}</p></div>`).join("");
+  h+=`<button class="lnk" onclick="exportarCaixa()">exportar a Caixa (.txt)</button>`;
+  return h;
+}
+function verPeca(id){
+  const p=S.pecas.find(x=>x.id===id); if(!p) return;
+  mostrarFlow(`<div class="topo"><button class="lnk" onclick="fecharFlow()">✕ fechar</button><span class="etq">${TIPOS[p.tipo]||""}</span><span style="width:40px"></span></div>
+   <div class="corpo"><input type="text" id="pnome" value="${esc(p.nome)}"><textarea id="pcont" rows="10">${esc(p.conteudo)}</textarea>
+   <p class="discreto peq">Criada em ${new Date(p.criada).toLocaleDateString("pt-BR")}${(p.usos||[]).length?` · usada ${p.usos.length}× (última: ${dataBR(p.usos[p.usos.length-1])})`:""}</p>
+   <button class="bt" onclick="salvarPeca('${id}')">Salvar</button><button class="bt sec" onclick="usarPeca('${id}')">Usei agora</button><button class="bt sec" onclick="copiar(document.getElementById('pcont').value)">Copiar</button>
+   <div style="margin-top:24px"><button class="lnk" onclick="apagarPeca('${id}')">apagar</button></div></div>`, "peca");
+}
+function salvarPeca(id){ const p=S.pecas.find(x=>x.id===id); p.nome=$("#pnome").value.trim()||p.nome; p.conteudo=$("#pcont").value; save(); toast("Salvo."); }
+function usarPeca(id){ salvarPeca(id); const p=S.pecas.find(x=>x.id===id); p.usos=p.usos||[]; p.usos.push(hoje()); save(); toast("Anotado."); verPeca(id); }
+function apagarPeca(id){ if(!confirm("Apagar esta peça?")) return; S.pecas=S.pecas.filter(x=>x.id!==id); save(); fecharFlow(); }
+function exportarCaixa(){
+  const t="MINHA CAIXA DE FERRAMENTAS\n"+new Date().toLocaleDateString("pt-BR")+"\n\n"+S.pecas.map(p=>`== ${p.nome} (${TIPOS[p.tipo]||p.tipo}) ==\n${p.conteudo}\n`).join("\n");
+  baixar("minha-caixa.txt", t);
+}
+
+/* ================= CADERNO ================= */
+let subCaderno="dias";
+function telaCaderno(){
+  const sub=[["dias","Dias"],["casos","Casos"],["plantao","Plantão"],["rascunhos","Rascunhos"]];
+  let h=`<h1 class="tit">Caderno</h1><div class="chips">${sub.map(([k,n])=>`<span class="chip ${subCaderno===k?"on":""}" onclick="subCaderno='${k}';render()">${n}</span>`).join("")}</div>`;
+  if(subCaderno==="dias"){
+    const ks=Object.keys(S.dias).sort().reverse().filter(k=>{const d=S.dias[k]; return d.manha||d.fechado;});
+    if(!ks.length) h+=`<p class="discreto">Os seus dias de bancada aparecem aqui.</p>`;
+    h+=ks.map(k=>{ const d=S.dias[k], p=praticaPorId(d.manha);
+      return `<div class="cartao"><div class="etq">${dataBR(k)}</div>${p?`<b>${esc(p.nome)}</b>`:""}
+       ${d.tarefa?`<p class="peq">Tarefa: ${esc(d.tarefa.texto)} · <span class="${d.tarefa.estado==="feita"?"feito":"discreto"}">${d.tarefa.estado==="feita"?"feita":d.tarefa.estado==="naodeu"?"não deu":"em aberto"}</span></p>`:""}
+       ${p&&d.noite?p.noite.map((q,i)=>d.noite[i]?`<p class="peq"><i>${esc(q)}</i> ${esc(d.noite[i])}</p>`:"").join(""):""}
+       ${d.parei||d.amanha?`<p class="peq discreto">Parei em: ${esc(d.parei||"–")} · Amanhã: ${esc(d.amanha||"–")}</p>`:""}</div>`; }).join("");
+  }
+  if(subCaderno==="casos"){
+    h+=`<button class="bt" onclick="novoCaso()">Novo caso</button><div style="height:12px"></div>`;
+    h+=S.casos.map(c=>`<div class="cartao"><div class="etq">${new Date(c.data).toLocaleDateString("pt-BR")}</div>
+      <p><b>O que aconteceu.</b> ${esc(c.aconteceu)}</p>${c.fiz?`<p><b>O que fiz.</b> ${esc(c.fiz)}</p>`:""}${c.faria?`<p><b>O que faria diferente.</b> ${esc(c.faria)}</p>`:""}
+      <button class="lnk" onclick="apagarCaso('${c.id}')">apagar</button></div>`).join("") || `<p class="discreto">Um caso é uma situação de trabalho que ensinou algo: o que aconteceu, o que você fez, o que faria diferente.</p>`;
+  }
+  if(subCaderno==="plantao"){
+    h+=`<p class="discreto peq">Parte privada. Fica só neste aparelho.</p>`;
+    h+=S.plantao.map(r=>`<div class="cartao"><div class="etq">${new Date(r.data).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</div><b>${esc(r.nome)}</b>
+      <p class="peq discreto">Antes ${r.antes??"–"} · depois ${r.depois??"–"}</p>
+      ${Object.values(r.registro||{}).filter(v=>v&&(!Array.isArray(v)||v.length)).map(v=>`<p class="peq" style="white-space:pre-wrap">${esc(fmtReg(v))}</p>`).join("")}
+      ${r.ato?`<p class="peq"><b>Ato:</b> ${esc(r.ato)}</p>`:""}</div>`).join("") || `<p class="discreto">Nada registrado.</p>`;
+    if(S.plantao.length) h+=`<button class="lnk" onclick="exportarPlantao()">exportar registros (.txt)</button>`;
+  }
+  if(subCaderno==="rascunhos"){
+    h+=S.rascunhos.map(r=>{ const tr=r.estado==="trancado"&&Date.now()<r.ate;
+      return `<div class="cartao" style="cursor:pointer" onclick="abrirRascunho('${r.id}')"><div class="etq">${new Date(r.criado).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</div>
+       ${tr?`<p class="discreto">Trancado até ${quando(r.ate)}</p>`:`<p class="peq" style="max-height:3em;overflow:hidden">${esc(r.texto)}</p>`}</div>`; }).join("") || `<p class="discreto">Os rascunhos do “Raiva de alguém” ficam aqui.</p>`;
+  }
+  return h;
+}
+function fmtReg(v){
+  if(Array.isArray(v)) return v.map(x=>typeof x==="object"?`${x.txt}${x.col?" → "+x.col:""}`:x).join("; ");
+  if(typeof v==="boolean") return v?"sim":"não";
+  return String(v);
+}
+function novoCaso(pre={}){
+  abrirFlow({tipo:"caso", titulo:"Caso", data:{aconteceu:pre.aconteceu||""}, telas:[
+    {t:"campos", titulo:"Um caso", campos:[{k:"aconteceu", r:"O que aconteceu", linhas:3},{k:"fiz", r:"O que eu fiz", linhas:2},{k:"faria", r:"O que eu faria diferente", linhas:2}]}]});
+}
+function apagarCaso(id){ if(confirm("Apagar este caso?")){ S.casos=S.casos.filter(c=>c.id!==id); save(); render(); } }
+function exportarPlantao(){
+  const t="REGISTROS DO PLANTÃO\nExportado em "+new Date().toLocaleString("pt-BR")+"\n\n"+S.plantao.map(r=>`== ${r.nome} · ${new Date(r.data).toLocaleString("pt-BR")} ==\nAntes: ${r.antes??"–"} · Depois: ${r.depois??"–"}\n`+
+    Object.entries(r.registro||{}).map(([k,v])=>`${k}: ${fmtReg(v)}`).join("\n")+(r.ato?`\nAto: ${r.ato}`:"")+"\n").join("\n");
+  baixar("plantao-registros.txt", t);
+}
+
+/* ================= ESTANTE ================= */
+function telaEstante(){
+  return `<h1 class="tit">Estante</h1><p class="discreto">Textos conferidos no original, com tradução própria. Toque num texto para ver o original. A Estante completa chega numa próxima versão.</p>`+
+    Object.keys(TEXTOS).map(fonteHTML).join("");
+}
+
+/* ================= AJUSTES ================= */
+function telaAjustes(){
+  const a=S.ajustes, nomes=["dom","seg","ter","qua","qui","sex","sáb"];
+  return `<button class="lnk" onclick="irAba('bancada')">← Bancada</button><h1 class="tit">Ajustes</h1>
+   <div class="cartao"><label>Começo do trabalho</label><input type="time" value="${a.inicio}" onchange="S.ajustes.inicio=this.value;save()">
+    <label>Hora de fechar a oficina</label><input type="time" value="${a.fecho}" onchange="S.ajustes.fecho=this.value;save()">
+    <label>Dias de trabalho</label><div class="chips">${nomes.map((n,i)=>`<span class="chip ${a.dias.includes(i)?"on":""}" onclick="toggleDia(${i})">${n}</span>`).join("")}</div>
+    <label class="marca" style="font-weight:400"><input type="checkbox" ${a.variam?"checked":""} onchange="S.ajustes.variam=this.checked;save()"> Meus dias variam (turno ou escala)</label></div>
+   <div class="cartao"><label>Letra</label><div class="chips">${[["normal","Normal"],["grande","Grande"]].map(([k,n])=>`<span class="chip ${a.letra===k?"on":""}" onclick="S.ajustes.letra='${k}';save();render()">${n}</span>`).join("")}</div>
+    <label>Aparência</label><div class="chips">${[["auto","Automática"],["light","Clara"],["dark","Escura"]].map(([k,n])=>`<span class="chip ${a.tema===k?"on":""}" onclick="S.ajustes.tema='${k}';save();render()">${n}</span>`).join("")}</div>
+    <label class="marca" style="font-weight:400"><input type="checkbox" ${a.som?"checked":""} onchange="S.ajustes.som=this.checked;save()"> Sinal sonoro no fim dos blocos</label></div>
+   <div class="cartao"><button class="bt sec" onclick="irAba('ajuda')">Ajuda</button>
+    <button class="bt sec" onclick="exportarTudo()">Exportar tudo</button><button class="bt sec" onclick="document.getElementById('imp').click()">Importar</button>
+    <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importar(this)">
+    <div style="margin-top:14px"><button class="lnk" onclick="apagarTudo()">apagar tudo</button></div></div>
+   <p class="discreto peq">Oficina · versão de teste (Etapa 1). Tudo fica guardado só neste aparelho.</p>`;
+}
+function toggleDia(i){ const d=S.ajustes.dias; S.ajustes.dias = d.includes(i)?d.filter(x=>x!==i):[...d,i].sort(); save(); render(); }
+function exportarTudo(){ baixar("oficina-"+hoje()+".json", JSON.stringify(S,null,1)); }
+function importar(inp){ const f=inp.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const o=JSON.parse(r.result); if(!confirm("Substituir os dados deste aparelho pelos do arquivo?")) return; S=Object.assign(VAZIO(),o); save(); render(); toast("Importado."); }catch(e){ toast("Arquivo inválido."); } };
+  r.readAsText(f); }
+function apagarTudo(){ if(confirm("Apagar todos os dados da Oficina neste aparelho?") && confirm("Isso não pode ser desfeito. Apagar?")){ S=VAZIO(); save(); render(); } }
+
+/* ================= PRIMEIRA ABERTURA ================= */
+function boasVindas(){
+  if(F) return;
+  abrirFlow({tipo:"boas", titulo:"Oficina", telas:[
+    {t:"texto", titulo:"Oficina", corpo:"Ferramentas do ofício para o dia de trabalho. Um Plantão para as horas difíceis. Tudo fica guardado só neste aparelho; nada é enviado a ninguém."},
+    {t:"texto", titulo:"Sem plateia", corpo:"Aqui não há pontos, medalhas nem sequência de dias para perder. O que cresce é a sua Caixa de ferramentas. O app não manda notificações: você vem até ele quando quiser."},
+    {t:"horarios"},
+    {t:"texto", titulo:"Primeira semana", corpo:"Sete práticas curtas para arrumar a bancada. Cada uma tem três tempos: 5 minutos de manhã, uma tarefa no trabalho de verdade e uma pergunta à noite."}]});
+}
+
+/* ================= INÍCIO ================= */
+render();
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && !$("#flow").classList.contains("on")) render(); });
+</script>
+</body>
+</html>
