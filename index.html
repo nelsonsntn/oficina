@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3eee4">
+<meta name="color-scheme" content="light dark">
 <title>Oficina</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
@@ -15,16 +16,23 @@
   --papel:#f3eee4; --cartao:#fbf8f2; --madeira:#e7dcc7; --grafite:#2b2b2b; --suave:#6b665e;
   --azul:#2f5d8a; --azul-claro:#e3ebf3; --ocre:#c9a24a; --ocre-fundo:#efe2bf; --linha:#d9cfbd;
   --ok:#4f7a4a; --raio:14px;
+  /* botões: azul firme com letra branca nos dois temas */
+  --acao:#2f5d8a; --acao-texto:#ffffff;
+  color-scheme: light dark;
 }
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --papel:#1f1f1e; --cartao:#2a2927; --madeira:#3a352c; --grafite:#ece6da; --suave:#a8a195;
     --azul:#86b0d8; --azul-claro:#24313d; --ocre:#d8b45e; --ocre-fundo:#3d3420; --linha:#45403a; --ok:#8fbf87;
+    --acao:#3a6c9e;
   }
 }
 :root[data-theme="dark"]{
   --papel:#1f1f1e; --cartao:#2a2927; --madeira:#3a352c; --grafite:#ece6da; --suave:#a8a195;
   --azul:#86b0d8; --azul-claro:#24313d; --ocre:#d8b45e; --ocre-fundo:#3d3420; --linha:#45403a; --ok:#8fbf87;
+  --acao:#3a6c9e;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--papel);color:var(--grafite);
@@ -48,11 +56,9 @@ nav button.on{color:var(--azul);font-weight:700}
 .cartao.madeira{background:var(--madeira)}
 .cartao h2{margin:.1em 0 .3em;font-size:1.25em}
 .cartao p{margin:.3em 0}
-.bt{display:inline-block;background:var(--azul);color:#fff;border:0;border-radius:10px;padding:12px 18px;
-  font-weight:600;cursor:pointer;margin:6px 6px 0 0}
-:root[data-theme="dark"] .bt{color:#111}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bt{color:#111}}
-.bt.sec{background:transparent;color:var(--azul);border:1.5px solid var(--azul)}
+.bt{display:inline-block;background:var(--acao);color:var(--acao-texto);-webkit-text-fill-color:var(--acao-texto);
+  border:0;border-radius:10px;padding:12px 18px;font-weight:600;cursor:pointer;margin:6px 6px 0 0}
+.bt.sec{background:transparent;color:var(--azul);-webkit-text-fill-color:var(--azul);border:1.5px solid var(--azul)}
 .bt.grande{display:block;width:100%;padding:16px;font-size:1.05em;margin:14px 0 0}
 .lnk{background:none;border:0;color:var(--azul);text-decoration:underline;cursor:pointer;padding:4px 0;font-size:.9em}
 .discreto{color:var(--suave);font-size:.88em}
@@ -66,7 +72,7 @@ label{display:block;font-weight:600;margin-top:6px}
 .lista li:last-child{border-bottom:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
 .chip{border:1px solid var(--linha);background:var(--cartao);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:.88em}
-.chip.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.chip.on{background:var(--acao);color:var(--acao-texto);-webkit-text-fill-color:var(--acao-texto);border-color:var(--acao)}
 .porta{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
 .casa{aspect-ratio:1;border:1.5px solid var(--linha);border-radius:10px;display:flex;align-items:center;justify-content:center;
   font-weight:700;cursor:pointer;background:var(--cartao);font-size:.9em}
