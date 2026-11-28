@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3eee4">
+<meta name="theme-color" content="#dde8f3">
 <meta name="color-scheme" content="light dark">
 <title>Oficina</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oficina">
 <style>
 :root{
-  --papel:#f3eee4; --cartao:#fbf8f2; --madeira:#e7dcc7; --grafite:#2b2b2b; --suave:#6b665e;
-  --azul:#2f5d8a; --azul-claro:#e3ebf3; --ocre:#c9a24a; --ocre-fundo:#efe2bf; --linha:#d9cfbd;
+  --papel:#dde8f3; --cartao:#f4f8fc; --madeira:#cddced; --grafite:#1f2a36; --suave:#55647a;
+  --azul:#2f5d8a; --azul-claro:#c3d7ec; --ocre:#c9a24a; --ocre-fundo:#efe2bf; --linha:#bfd0e2;
+  /* naipes: as famílias de trilhas */
+  --n-porta:#5f6f80; --n-tempo:#2f5d8a; --n-gente:#a0583c; --n-corpo:#4f7a4a; --n-fazer:#8a6a2a; --n-aprender:#6b5a9a;
   --ok:#4f7a4a; --raio:14px;
   /* botões: azul firme com letra branca nos dois temas */
   --acao:#2f5d8a; --acao-texto:#ffffff;
@@ -24,29 +29,40 @@
 :root[data-theme="dark"]{color-scheme:dark}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --papel:#1f1f1e; --cartao:#2a2927; --madeira:#3a352c; --grafite:#ece6da; --suave:#a8a195;
-    --azul:#86b0d8; --azul-claro:#24313d; --ocre:#d8b45e; --ocre-fundo:#3d3420; --linha:#45403a; --ok:#8fbf87;
+    --papel:#141b24; --cartao:#1e2733; --madeira:#263345; --grafite:#e6ebf1; --suave:#a1adbd;
+    --azul:#86b0d8; --azul-claro:#24364a; --ocre:#d8b45e; --ocre-fundo:#3d3420; --linha:#33404f; --ok:#8fbf87;
+    --n-porta:#9aabbf; --n-tempo:#86b0d8; --n-gente:#d98f70; --n-corpo:#8fbf87; --n-fazer:#cfac62; --n-aprender:#ab9ad8;
     --acao:#3a6c9e;
   }
 }
 :root[data-theme="dark"]{
-  --papel:#1f1f1e; --cartao:#2a2927; --madeira:#3a352c; --grafite:#ece6da; --suave:#a8a195;
-  --azul:#86b0d8; --azul-claro:#24313d; --ocre:#d8b45e; --ocre-fundo:#3d3420; --linha:#45403a; --ok:#8fbf87;
+  --papel:#141b24; --cartao:#1e2733; --madeira:#263345; --grafite:#e6ebf1; --suave:#a1adbd;
+  --azul:#86b0d8; --azul-claro:#24364a; --ocre:#d8b45e; --ocre-fundo:#3d3420; --linha:#33404f; --ok:#8fbf87;
+  --n-porta:#9aabbf; --n-tempo:#86b0d8; --n-gente:#d98f70; --n-corpo:#8fbf87; --n-fazer:#cfac62; --n-aprender:#ab9ad8;
   --acao:#3a6c9e;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--papel);color:var(--grafite);
-  font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+  font:17px/1.5 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+:root{--f-bg:var(--papel);--f-paper:var(--cartao);--f-ink:var(--grafite);--f-muted:var(--suave);--f-line:var(--linha);
+  --f-acento:var(--acao);--f-acento-texto:var(--acao-texto);--f-sombra:0 2px 6px rgba(20,40,70,.12),0 8px 24px rgba(20,40,70,.10)}
 body.grande{font-size:20px}
 button{font:inherit;color:inherit}
-.tit{font-family:"Roboto Slab","Rockwell","Zilla Slab",Georgia,serif;font-weight:700;letter-spacing:.01em}
+.tit{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
 .etq{font-size:.72em;text-transform:uppercase;letter-spacing:.12em;color:var(--suave);font-weight:600}
 #app{max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
 #faixa{position:sticky;top:0;z-index:5;background:var(--ocre-fundo);border-bottom:1px solid var(--ocre);
   padding:10px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
 #faixa b{font-weight:700}
 #faixa span{font-size:.85em;color:var(--suave)}
-main{flex:1;padding:16px 16px 96px}
+main{flex:1;padding:4px 16px 48px}
+#topo{padding:20px 16px 0}
+main h1.tit{font-size:1.45em;margin:.2em 0 .5em}
+.hoje{display:grid;grid-template-columns:minmax(120px,150px) 1fr;gap:14px;align-items:start}
+.hoje .cartao{margin:0}
+@media (max-width:360px){.hoje{grid-template-columns:1fr}.hoje .f-slot{max-width:170px}}
+.ff-foot .bt{margin:0}
+.hoje .bt{display:block;width:100%;text-align:center;margin:10px 0 0}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--cartao);border-top:1px solid var(--linha);
   display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav div{display:flex;max-width:640px;width:100%}
@@ -103,16 +119,153 @@ input[type=range]{width:100%;accent-color:var(--azul)}
   transition:transform 4s ease-in-out;display:flex;align-items:center;justify-content:center;font-weight:700}
 .respira.solta{transition-duration:6s}
 hr{border:0;border-top:1px solid var(--linha);margin:16px 0}
+/*FAMILIA-CSS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS (Clareira, Mirante, Coxia, Oficina)
+   Arquivo-mestre: Projetos Claude/familia/familia.css
+   É copiado para dentro de cada app por familia/aplicar.py, entre as
+   marcas FAMILIA-CSS. Não edite a cópia dentro do app: edite aqui e rode
+   o script de novo.
+   Cada app define, antes deste bloco, as variáveis:
+     --f-bg --f-paper --f-ink --f-muted --f-line --f-acento --f-acento-texto --f-sombra
+   ===================================================================== */
+:root{--f-serif:Fraunces,Georgia,serif;--f-sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--f-ouro:#b98a3a}
+
+/* ---------- cabeçalho: nome, subtítulo e ⚙ ---------- */
+.f-cab{position:relative;margin:0 0 12px}
+.f-cab h1{font-family:var(--f-serif);font-weight:600;letter-spacing:-.01em;font-size:clamp(28px,6vw,34px);line-height:1.1;margin:0;padding-right:52px;color:var(--f-ink)}
+.f-cab p{margin:4px 0 0;color:var(--f-muted);font-size:15px;line-height:1.35;padding-right:52px}
+.f-cfg{position:absolute;top:0;right:0;width:42px;height:42px;padding:0;border-radius:999px;border:1px solid var(--f-line);background:var(--f-paper);color:var(--f-ink);font-size:21px;line-height:1;cursor:pointer}
+.f-cfg[aria-current="page"]{background:var(--f-ink);color:var(--f-paper)}
+
+/* ---------- abas em pílula ---------- */
+.f-abas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--f-paper);border:1px solid var(--f-line);border-radius:999px;padding:4px;margin:0 0 12px}
+.f-abas button{border:0;background:none;color:var(--f-muted);font:inherit;font-family:var(--f-sans);font-weight:600;font-size:15px;padding:8px 4px;border-radius:999px;cursor:pointer;white-space:nowrap;-webkit-text-fill-color:currentColor}
+.f-abas button[aria-selected="true"]{background:var(--f-ink);color:var(--f-paper)}
+@media (max-width:400px){.f-abas button{font-size:14px;padding:8px 2px}}
+
+/* ---------- faixa de socorro ---------- */
+.f-socorro{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;text-align:left;border-radius:12px;padding:10px 14px;margin:0 0 14px;cursor:pointer;border:1px solid color-mix(in srgb,var(--f-sc) 50%,transparent);background:color-mix(in srgb,var(--f-sc) 15%,var(--f-paper));color:var(--f-ink)}
+.f-socorro b{font-weight:600}
+.f-socorro small{display:block;color:var(--f-muted);font-size:13px}
+.f-socorro>span:last-child{font-size:22px;color:var(--f-sc)}
+
+/* ---------- linha do dia e rótulos ---------- */
+.f-dia{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
+.f-dia h2{font-family:var(--f-serif);font-weight:600;font-size:20px;margin:0}
+.f-dia span{color:var(--f-muted);font-size:14px}
+.f-rot{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;margin:18px 2px 8px}
+
+/* ---------- cartas (as mesmas da Clareira, só a frente) ---------- */
+.f-mao{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin:0 0 14px}
+.f-mao.mini{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.f-mao.mini .f-carta{padding:10px 8px 7px}
+.f-mao.mini .fc-canto{font-size:11px}
+.f-slot{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f-slot>small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-carta{position:relative;aspect-ratio:2/3;width:100%;border-radius:14px;background:var(--f-paper);border:1px solid var(--f-line);box-shadow:var(--f-sombra);display:flex;flex-direction:column;padding:12px 11px 9px;overflow:hidden;cursor:pointer;text-align:center;color:var(--f-ink);font:inherit;font-family:var(--f-sans);-webkit-text-fill-color:currentColor;transition:transform .15s}
+.f-carta:hover{transform:translateY(-2px)}
+.f-carta:focus-visible{outline:3px solid var(--f-ouro);outline-offset:2px}
+.f-carta::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.fc-canto{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--c);font-weight:600;font-size:12px;text-align:right;line-height:1.15}
+.fc-canto svg{width:18px;height:18px;flex:none}
+.fc-emb{flex:1;display:flex;align-items:center;justify-content:center;color:var(--c);min-height:0}
+.fc-emb svg{width:46%;max-width:80px;max-height:100%;opacity:.9}
+.f-carta h3{font-family:var(--f-serif);font-weight:600;margin:0;font-size:16px;line-height:1.15;letter-spacing:-.01em}
+.fc-sub{font-size:10.5px;color:var(--c);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-top:4px;line-height:1.25}
+.fc-meta{font-size:11.5px;color:var(--f-muted);margin-top:3px}
+.fc-passo{font-size:11px;line-height:1.3;color:var(--f-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fc-dots{letter-spacing:1px;font-size:10px;color:var(--c);margin-top:4px}
+.f-mao.mini .f-carta h3{font-size:14px}
+.f-mao.mini .fc-passo{display:none}
+.f-carta.feita{filter:saturate(.4)}
+.f-carta.feita>*{opacity:.75}
+.f-carta.feita::after{content:"✓";position:absolute;right:10px;bottom:4px;font-size:20px;color:var(--c);font-weight:700}
+.f-carta.fechada{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
+.f-carta.fechada>*{opacity:.5}
+.f-carta.fechada:hover{transform:none}
+.f-carta.destaque{outline:2px solid var(--c);outline-offset:2px}
+
+/* ---------- ficha (abre ao tocar numa carta) ---------- */
+dialog.f-ficha{border:0;border-radius:18px;padding:0;max-width:580px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans)}
+dialog.f-ficha[open]{display:flex;flex-direction:column}
+dialog.f-ficha::backdrop{background:rgba(20,16,12,.55)}
+.ff-head{padding:20px 22px 14px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.ff-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c)}
+.ff-kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.ff-kicker svg{width:18px;height:18px}
+.ff-head h2{font-family:var(--f-serif);font-weight:600;margin:4px 0 6px;font-size:26px;line-height:1.15}
+.ff-info{display:flex;flex-wrap:wrap;gap:6px;color:var(--f-muted);font-size:14px;align-items:center}
+.ff-pill{font-size:12px;border:1px solid var(--f-line);border-radius:999px;padding:1px 9px;color:var(--f-muted)}
+.ff-pill.on{border-color:var(--c);color:var(--c);font-weight:600}
+.ff-body{padding:16px 22px 8px;overflow:auto;flex:1 1 auto}
+.ff-body p{margin:0 0 12px}
+.ff-body ol,.ff-body ul{padding-left:22px;margin:0 0 14px}
+.ff-body li{margin-bottom:6px}
+.ff-nota{border-left:3px solid var(--c);padding:6px 10px;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.ff-nota b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ff-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 22px 18px;flex:none}
+.ff-foot button{margin:0}
+/*FAMILIA-CSS-FIM*/
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="faixa" role="button" aria-label="Abrir o Plantão"><b>Plantão</b><span>hora difícil? toque aqui</span></div>
+  <header id="topo"></header>
   <main id="main"></main>
 </div>
-<nav><div id="nav"></div></nav>
 <div id="flow"></div>
 
+<script>
+/*FAMILIA-JS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS: funções comuns (cartas e ficha).
+   Arquivo-mestre: Projetos Claude/familia/familia.js, copiado para cada
+   app por familia/aplicar.py entre as marcas FAMILIA-JS.
+   ===================================================================== */
+const fEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fSvg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d||""}</svg>`;
+const fDots = (n, de=3) => n ? "●".repeat(Math.min(n,de)) + "○".repeat(Math.max(0,de-n)) : "";
+
+/* Uma carta. o = {c:cor, icone:svg, naipe, num, titulo, sub, meta, passo, nivel, de, feita, fechada, destaque, acao:"código onclick", rotulo} */
+function fCarta(o){
+  const cls = "f-carta" + (o.feita?" feita":"") + (o.fechada?" fechada":"") + (o.destaque?" destaque":"");
+  const tag = o.fechada ? "div" : "button";
+  const acao = (!o.fechada && o.acao) ? ` onclick="${fEsc(o.acao)}"` : "";
+  const aria = ` aria-label="${fEsc((o.naipe?o.naipe+": ":"")+o.titulo+(o.feita?" (feita)":"")+(o.fechada?" (fechada)":""))}"`;
+  const carta = `<${tag} class="${cls}" style="--c:${o.c}"${tag==="button"?' type="button"':""}${acao}${aria}>
+    <span class="fc-canto">${fSvg(o.icone)}<span>${fEsc(o.naipe||"")}${o.num!=null?" "+fEsc(o.num):""}</span></span>
+    <span class="fc-emb">${o.fechada?fSvg('<rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/>'):fSvg(o.icone)}</span>
+    <h3>${fEsc(o.titulo)}</h3>
+    ${o.sub?`<span class="fc-sub">${fEsc(o.sub)}</span>`:""}
+    ${o.meta?`<span class="fc-meta">${fEsc(o.meta)}</span>`:""}
+    ${o.passo?`<span class="fc-passo">${fEsc(o.passo)}</span>`:""}
+    ${o.nivel?`<span class="fc-dots">${fDots(o.nivel,o.de||3)}</span>`:""}
+  </${tag}>`;
+  return o.rotulo!=null ? `<div class="f-slot"><small>${fEsc(o.rotulo)}</small>${carta}</div>` : carta;
+}
+
+/* A ficha. o = {c, icone, kicker, titulo, info:[texto ou {t, on}], corpo:html, botoes:html} */
+function fFicha(o){
+  let d = document.getElementById("f-ficha");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-ficha"; d.className = "f-ficha";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.style.setProperty("--c", o.c);
+  d.setAttribute("aria-label", o.titulo);
+  d.innerHTML = `<div class="ff-head"><div class="ff-kicker">${fSvg(o.icone)}<span>${fEsc(o.kicker||"")}</span></div>
+    <h2>${fEsc(o.titulo)}</h2>
+    ${o.info&&o.info.length?`<div class="ff-info">${o.info.map(x=>typeof x==="string"?`<span>${fEsc(x)}</span>`:`<span class="ff-pill${x.on?" on":""}">${fEsc(x.t)}</span>`).join("")}</div>`:""}</div>
+    <div class="ff-body">${o.corpo||""}</div>
+    <div class="ff-foot">${o.botoes||""}<button type="button" class="${o.classeFechar||""}" onclick="fFechar()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".ff-body").scrollTop = 0;
+}
+function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open) d.close(); }
+/*FAMILIA-JS-FIM*/
+</script>
 <script>
 /* ================= CONTEÚDO ================= */
 /*DADOS-INICIO*/
@@ -578,16 +731,56 @@ function fonteHTML(id){
 
 /* ================= NAVEGAÇÃO ================= */
 let ABA = "bancada";
-const ABAS = [["bancada","Bancada"],["ferramentas","Ferramentas"],["caixa","Caixa"],["caderno","Caderno"],["estante","Estante"]];
+const ABAS = [["bancada","Bancada"],["ferramentas","Ferramentas"],["caixa","Caixa"],["caderno","Caderno"]];
+/* naipes da família: as 13 trilhas em 5 famílias, mais a Porta */
+const ICO = {
+  porta:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 21V8a6 6 0 0 1 12 0v13"/><path d="M3.5 21h17"/></g><circle cx="12" cy="13" r="1.6" fill="currentColor"/>',
+  tempo:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2.5h6"/></g>',
+  gente:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3 20c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6M14.5 14.6c3-.6 6 1.3 6 5.4"/></g>',
+  corpo:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2-5 3.5 10 2.5-7 1.5 2h5.5"/></g>',
+  fazer:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17"/><path d="M4 8h3M4 12h3M4 16h3M9 20v-3M13 20v-3M17 20v-3"/></g>',
+  aprender:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></g>'
+};
+const NAIPES = {porta:"Porta", tempo:"Tempo", gente:"Gente", corpo:"Corpo", fazer:"Fazer", aprender:"Aprender"};
+const FAMILIA = {T01:"tempo",T04:"tempo",T06:"tempo",T02:"gente",T09:"gente",T10:"gente",T13:"gente",T05:"corpo",T03:"fazer",T11:"fazer",T12:"fazer",T07:"aprender",T08:"aprender"};
+const NIVEL = {A:1, O:2, M:3};
+function naipeDe(p){ return p.trilha ? FAMILIA[p.trilha] : "porta"; }
+function cartaPratica(p, extra={}){
+  const n=naipeDe(p), t=p.trilha?trilhaPorId(p.trilha):null;
+  const num = p.trilha ? t.fichas.indexOf(p)+1 : PORTA.indexOf(p)+1;
+  return fCarta(Object.assign({c:`var(--n-${n})`, icone:ICO[n], naipe:t?t.nome:"Porta", num, titulo:p.nome,
+    sub:p.degrau?DEGRAUS[p.degrau]:"Primeira semana", passo:p.resumo, nivel:p.degrau?NIVEL[p.degrau]:0,
+    feita:feitas(p.id)>0, acao:`fichaPratica('${p.id}')`}, extra));
+}
+function fichaPratica(id){
+  const p=praticaPorId(id); if(!p) return;
+  const n=naipeDe(p), t=p.trilha?trilhaPorId(p.trilha):null, k=feitas(p.id), ok=tarefasOk(p.id);
+  let corpo = `<p>${esc(p.resumo)}</p>`;
+  if(p.dia) corpo += `<div class="ff-nota"><b>No trabalho</b>${esc(p.dia)}</div>`;
+  if(p.noite&&p.noite.length) corpo += `<div class="ff-nota"><b>À noite</b>${p.noite.map(esc).join("<br>")}</div>`;
+  if(p.peca) corpo += `<div class="ff-nota"><b>Vai para a Caixa</b>${esc(p.peca.nome)}</div>`;
+  if(p.liga) corpo += `<div class="ff-nota"><b>Liga a</b>${esc(p.liga)}</div>`;
+  if(k) corpo += `<p class="peq ${ok?"feito":"discreto"}">Feita ${k}×${ok?" · tarefa cumprida":""}</p>`;
+  fFicha({c:`var(--n-${n})`, icone:ICO[n], kicker:(t?t.nome:"Porta · Primeira semana"), titulo:p.nome,
+    info:[p.degrau?{t:DEGRAUS[p.degrau],on:true}:{t:"Primeira semana",on:true}, ...(p.degrau?[{t:fDots(NIVEL[p.degrau])}]:[])],
+    corpo, classeFechar:"bt sec",
+    botoes:(p.mutirao?`<button class="bt sec" onclick="fFechar();abrirMutirao('${p.mutirao}')">Mutirão</button>`:"")+`<button class="bt" onclick="fFechar();comecarPratica('${p.id}')">${k?"Fazer de novo":"Começar"}</button>`});
+}
+function topoHTML(){
+  const sub = ["trilha","mutirao","grupo","guia","montar"].includes(ABA) ? "ferramentas" : ABA;
+  return `<div class="f-cab"><h1>Oficina</h1><p>Ferramentas do ofício para o dia de trabalho</p>
+    <button class="f-cfg" aria-label="Ajustes" title="Ajustes"${["ajustes","estante","ajuda"].includes(ABA)?' aria-current="page"':""} onclick="irAba('ajustes')">⚙</button></div>
+    <div class="f-abas" role="tablist">${ABAS.map(([k,n])=>`<button role="tab" aria-selected="${sub===k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>
+    <button class="f-socorro" style="--f-sc:var(--ocre)" onclick="abrirPlantao()" aria-label="Abrir o Plantão"><span><b>Plantão</b><small>hora difícil? toque aqui</small></span><span aria-hidden="true">›</span></button>`;
+}
 function render(){
   aplicarAjustes();
-  $("#nav").innerHTML = ABAS.map(([k,n])=>`<button class="${ABA===k||(k==="ferramentas"&&["trilha","mutirao","grupo","guia","montar"].includes(ABA))?"on":""}" onclick="irAba('${k}')">${n}</button>`).join("");
+  $("#topo").innerHTML = topoHTML();
   const f = {bancada:telaBancada, ferramentas:telaFerramentas, caixa:telaCaixa, caderno:telaCaderno, estante:telaEstante, trilha:telaTrilha, mutirao:telaMutirao, grupo:telaGrupo, guia:telaGuia, montar:telaMontar, ajustes:telaAjustes, ajuda:telaAjuda}[ABA];
   $("#main").innerHTML = f();
   window.scrollTo(0,0);
 }
 function irAba(k){ ABA=k; render(); }
-$("#faixa").onclick = abrirPlantao;
 
 /* ================= BANCADA ================= */
 function sugestao(){
@@ -606,7 +799,7 @@ function praticaPorId(id){ return PORTA.find(p=>p.id===id) || FICHAS.find(f=>f.i
 function telaBancada(){
   if(!S.boasVindas){ setTimeout(boasVindas,0); return ""; }
   const d=dia(), a=S.ajustes, noite = agoraMin() >= minutos(a.fecho)-30;
-  let h = `<div class="etq" style="margin-bottom:8px">${new Date().toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long"})}</div>`;
+  let h = `<div class="f-dia"><h2>${new Date().toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long"})}</h2><span>dias de bancada: ${diasBancada()}</span></div>`;
   const dOntem = S.dias[ontem()];
   if(dOntem && dOntem.amanha && !d.manha && !d.fechado) h += `<div class="cartao madeira"><div class="etq">Ontem você deixou</div><p><b>${esc(dOntem.amanha)}</b></p>${dOntem.parei?`<p class="discreto">Parou em: ${esc(dOntem.parei)}</p>`:""}</div>`;
   const prontos = S.rascunhos.filter(r=>r.estado==="trancado" && Date.now()>=r.ate);
@@ -616,11 +809,11 @@ function telaBancada(){
   } else {
     if(!d.manha){
       const sg=sugestao(), p=sg.p;
-      h += `<div class="cartao"><div class="etq">Hoje · ${esc(sg.rot)}${p.degrau?" · "+DEGRAUS[p.degrau]:""}</div>
+      h += `<div class="hoje" style="margin-bottom:14px">${cartaPratica(p,{rotulo:"Hoje"})}<div class="cartao"><div class="etq">${esc(sg.rot)}${p.degrau?" · "+DEGRAUS[p.degrau]:""}</div>
         <h2 class="tit">${esc(p.nome)}</h2><p class="discreto">${esc(p.resumo)}</p>
         ${sg.escolher?`<p class="peq discreto">Escolha uma ferramenta da semana nas Ferramentas, ou comece por aqui.</p>`:""}
-        <button class="bt" onclick="comecarPratica('${p.id}')">Começar · 5 min</button>
-        <button class="lnk" onclick="irAba('ferramentas')">escolher outra</button></div>`;
+        <button class="bt" onclick="comecarPratica('${p.id}')">▶ Começar</button>
+        <button class="lnk" onclick="irAba('ferramentas')">escolher outra</button></div></div>`;
     } else if(!d.tarefa || d.tarefa.estado==null){
       const p=praticaPorId(d.manha), pk=p&&p.peca?pecaPor(p.peca.nome):null;
       h += `<div class="cartao"><div class="etq">Tarefa do dia · ${esc(p?p.nome:"")}</div><p style="font-size:1.1em"><b>${esc(d.tarefa?d.tarefa.texto:"")}</b></p>
@@ -648,7 +841,7 @@ function telaBancada(){
   if(S.ajustes.semana) h += `<p class="discreto peq" style="margin-top:10px">Ferramenta da semana: <b>${esc(trilhaPorId(S.ajustes.semana).nome)}</b> · <button class="lnk" onclick="abrirTrilha('${S.ajustes.semana}')">ver</button></p>`;
   if(MU().ativa) h += `<div class="cartao madeira" style="margin-top:14px"><div class="etq">Mutirão · roda em andamento</div><p>${esc(MU().ativa.oficina.nome)}</p><button class="bt" onclick="renderC()">Continuar a roda</button></div>`;
   h += `<p style="margin-top:12px"><button class="lnk" onclick="abrirMutirao()">Mutirão · conduzir um grupo</button></p>`;
-  h += `<hr><div style="display:flex;justify-content:space-between;align-items:center"><span class="discreto">Dias de bancada: <b>${diasBancada()}</b></span><button class="lnk" onclick="irAba('ajustes')">ajustes</button></div>`;
+
   return h;
 }
 function tarefa(estado){ const d=dia(); d.tarefa=d.tarefa||{}; d.tarefa.estado=estado;
@@ -1050,14 +1243,14 @@ function telaFerramentas(){
   {
     h += `<div class="cartao"><div class="etq">Porta · Primeira semana</div>
     <p class="discreto">${!aberta?`${n} de 7 feitas. As trilhas abrem com 5.`:`Porta concluída (${n} de 7). Pode repetir qualquer uma.`}</p>
-    <div class="porta">${PORTA.map((p,i)=>`<div class="casa ${feitas(p.id)?"feita":""}" title="${esc(p.nome)}" onclick="comecarPratica('${p.id}')">${i+1}</div>`).join("")}</div>
-    ${!aberta?`<ul class="lista">${PORTA.map(p=>`<li style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${esc(p.nome)}</b><br><span class="discreto peq">${esc(p.resumo)}</span></span>
-      <button class="bt sec" style="white-space:nowrap;margin:0" onclick="comecarPratica('${p.id}')">${feitas(p.id)?"de novo":"fazer"}</button></li>`).join("")}</ul>`:""}</div>`;
+    </div><div class="f-mao mini">${PORTA.map(p=>cartaPratica(p)).join("")}</div>`;
   }
-  h += `<div class="etq" style="margin:18px 0 8px">Trilhas${aberta?"":" · abrem com a Porta"}</div><div class="grade">${TRILHAS.map(t=>`
-    <div class="cartao ${aberta?"":"trilha"}" style="margin:0;cursor:${aberta?"pointer":"default"}" ${aberta?`onclick="abrirTrilha('${t.id}')"`:""}>
-      ${S.ajustes.semana===t.id?`<div class="etq" style="color:var(--azul)">da semana</div>`:""}<b>${esc(t.nome)}</b><div style="margin-top:6px">${pontos(t)}</div></div>`).join("")}</div>
-    <p class="discreto peq" style="margin-top:10px">Cada bolinha é uma prática: vazia, feita, ou feita com a tarefa cumprida.</p>`;
+  h += `<div class="f-rot">Trilhas${aberta?"":" · abrem com a Porta"}</div><div class="f-mao mini">${TRILHAS.map((t,i)=>{
+      const n=FAMILIA[t.id], fe=t.fichas.filter(f=>feitas(f.id)).length;
+      return fCarta({c:`var(--n-${n})`, icone:ICO[n], naipe:NAIPES[n], num:i+1, titulo:t.nome,
+        sub:S.ajustes.semana===t.id?"da semana":"", meta:`${fe} de ${t.fichas.length} feitas`, fechada:!aberta,
+        feita:fe===t.fichas.length, destaque:S.ajustes.semana===t.id, acao:`abrirTrilha('${t.id}')`}); }).join("")}</div>
+    <p class="discreto peq" style="margin-top:4px">Cada trilha tem seis práticas, em três degraus: Aprendiz, Oficial e Mestre.</p>`;
   if(aberta) h += `<div class="cartao madeira" style="margin-top:14px"><div class="etq">Sábado de oficina</div><p class="discreto">Sessão longa, quando quiser.</p>${[30,45,60].map(m=>`<button class="bt sec" onclick="comecarSabado(${m})">${m} min</button>`).join("")}</div>`;
   h += `<div class="cartao" style="margin-top:14px;cursor:pointer" onclick="abrirMutirao()"><div class="etq">Mutirão</div><b>Conduzir um grupo</b><p class="discreto peq">Funções em rodízio, fala para todos, decisões com data de revisão. Aberto desde o início.</p></div>`;
   return h;
@@ -1070,23 +1263,14 @@ function telaTrilha(){
   h += `<button class="bt ${semana?"":"sec"}" onclick="marcarSemana('${t.id}')">${semana?"Ferramenta da semana ✓":"Fazer desta a ferramenta da semana"}</button>`;
   for(const deg of ["A","O","M"]){
     const ab=degrauAberto(t.id,deg), fs=t.fichas.filter(f=>f.degrau===deg);
-    h += `<div class="etq" style="margin:20px 0 8px">${DEGRAUS[deg]}${deg==="M"?" · sempre com outra pessoa":""}</div>`;
+    h += `<div class="f-rot">${DEGRAUS[deg]}${deg==="M"?" · sempre com outra pessoa":""}</div>`;
     if(!ab){
       const ant=deg==="O"?"Aprendiz":"Oficial";
-      h += `<div class="cartao" style="opacity:.75"><p class="discreto">Abre quando as 2 práticas de ${ant} tiverem a tarefa cumprida pelo menos uma vez.</p>
-        <p class="peq">${fs.map(f=>esc(f.nome)).join(" · ")}</p><button class="lnk" onclick="jaSei('${t.id}','${deg}')">já sei fazer isso</button></div>`;
+      h += `<div class="f-mao">${fs.map(f=>cartaPratica(f,{fechada:true})).join("")}</div>
+        <p class="discreto peq" style="margin-top:-4px">Abre quando as 2 práticas de ${ant} tiverem a tarefa cumprida pelo menos uma vez. <button class="lnk" onclick="jaSei('${t.id}','${deg}')">já sei fazer isso</button></p>`;
       continue;
     }
-    h += fs.map(f=>{
-      const n=feitas(f.id), ok=tarefasOk(f.id);
-      return `<div class="cartao"><b>${esc(f.nome)}</b><p class="discreto">${esc(f.resumo)}</p>
-        <p class="peq"><b>No trabalho:</b> ${esc(f.dia)}</p>
-        ${f.peca?`<p class="peq discreto">Gera: ${esc(f.peca.nome)}</p>`:""}
-        ${f.liga?`<p class="peq discreto">Liga a: ${esc(f.liga)}</p>`:""}
-        ${n?`<p class="peq ${ok?"feito":"discreto"}">Feita ${n}×${ok?" · tarefa cumprida":""}</p>`:""}
-        <button class="bt ${n?"sec":""}" onclick="comecarPratica('${f.id}')">${n?"de novo":"fazer"}</button>
-        ${f.mutirao?`<button class="bt sec" onclick="abrirMutirao('${f.mutirao}')">abrir no Mutirão</button>`:""}</div>`;
-    }).join("");
+    h += `<div class="f-mao">${fs.map(f=>cartaPratica(f)).join("")}</div>`;
   }
   return h;
 }
@@ -1450,14 +1634,15 @@ function exportarPlantao(){
 /* ================= ESTANTE ================= */
 function telaEstante(){
   const usos={}; [...PORTA,...FICHAS,...PLANTAO].forEach(p=>{ if(p.texto){ (usos[p.texto]=usos[p.texto]||[]).push(p.nome); } });
-  return `<h1 class="tit">Estante</h1><p class="discreto">${Object.keys(TEXTOS).length} textos conferidos, com tradução própria. Toque num texto para ver o original.</p>`+
+  return `<button class="lnk" onclick="irAba('ajustes')">← Ajustes</button><h1 class="tit">Estante</h1><p class="discreto">${Object.keys(TEXTOS).length} textos conferidos, com tradução própria. Toque num texto para ver o original.</p>`+
     Object.keys(TEXTOS).map(id=>fonteHTML(id)+(usos[id]?`<p class="discreto peq" style="margin:-8px 0 16px 17px">Em: ${usos[id].map(esc).join(" · ")}</p>`:"")).join("");
 }
 
 /* ================= AJUSTES ================= */
 function telaAjustes(){
   const a=S.ajustes, nomes=["dom","seg","ter","qua","qui","sex","sáb"];
-  return `<button class="lnk" onclick="irAba('bancada')">← Bancada</button><h1 class="tit">Ajustes</h1>
+  return `<h1 class="tit">Ajustes</h1>
+   <div class="cartao" style="cursor:pointer" onclick="irAba('estante')"><div class="etq">Estante</div><b>${Object.keys(TEXTOS).length} textos da tradição do trabalho</b><p class="discreto peq">Com tradução própria e o original. ›</p></div>
    <div class="cartao"><label>Começo do trabalho</label><input type="time" value="${a.inicio}" onchange="S.ajustes.inicio=this.value;save()">
     <label>Hora de fechar a oficina</label><input type="time" value="${a.fecho}" onchange="S.ajustes.fecho=this.value;save()">
     <label>Dias de trabalho</label><div class="chips">${nomes.map((n,i)=>`<span class="chip ${a.dias.includes(i)?"on":""}" onclick="toggleDia(${i})">${n}</span>`).join("")}</div>
