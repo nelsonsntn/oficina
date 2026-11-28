@@ -494,7 +494,7 @@ const TIPOS = {roteiro:"Roteiros", modelo:"Modelos", lista:"Listas", mapa:"Mapas
 /* ================= ESTADO ================= */
 const KEY = "oficina-v1";
 const VAZIO = () => ({ajustes:{inicio:"08:00", fecho:"17:00", dias:[1,2,3,4,5], variam:false, letra:"normal", tema:"auto", som:true},
-  boasVindas:false, dias:{}, progresso:{}, pecas:[], casos:[], plantao:[], rascunhos:[], jaSei:{}, sabados:[]});
+  boasVindas:false, dias:{}, progresso:{}, pecas:[], casos:[], plantao:[], rascunhos:[], jaSei:{}, sabados:[], mutirao:{grupos:[], oficinas:[], ativa:null}});
 const FICHAS = TRILHAS.flatMap(t=>t.fichas);
 const DEGRAUS = {A:"Aprendiz", O:"Oficial", M:"Mestre"};
 let S;
@@ -581,8 +581,8 @@ let ABA = "bancada";
 const ABAS = [["bancada","Bancada"],["ferramentas","Ferramentas"],["caixa","Caixa"],["caderno","Caderno"],["estante","Estante"]];
 function render(){
   aplicarAjustes();
-  $("#nav").innerHTML = ABAS.map(([k,n])=>`<button class="${ABA===k||(k==="ferramentas"&&ABA==="trilha")?"on":""}" onclick="irAba('${k}')">${n}</button>`).join("");
-  const f = {bancada:telaBancada, ferramentas:telaFerramentas, caixa:telaCaixa, caderno:telaCaderno, estante:telaEstante, trilha:telaTrilha, ajustes:telaAjustes, ajuda:telaAjuda}[ABA];
+  $("#nav").innerHTML = ABAS.map(([k,n])=>`<button class="${ABA===k||(k==="ferramentas"&&["trilha","mutirao","grupo","guia","montar"].includes(ABA))?"on":""}" onclick="irAba('${k}')">${n}</button>`).join("");
+  const f = {bancada:telaBancada, ferramentas:telaFerramentas, caixa:telaCaixa, caderno:telaCaderno, estante:telaEstante, trilha:telaTrilha, mutirao:telaMutirao, grupo:telaGrupo, guia:telaGuia, montar:telaMontar, ajustes:telaAjustes, ajuda:telaAjuda}[ABA];
   $("#main").innerHTML = f();
   window.scrollTo(0,0);
 }
@@ -646,6 +646,8 @@ function telaBancada(){
       ${[30,45,60].map(m=>`<button class="bt sec" onclick="comecarSabado(${m})">${m} min</button>`).join("")}</div>`;
   }
   if(S.ajustes.semana) h += `<p class="discreto peq" style="margin-top:10px">Ferramenta da semana: <b>${esc(trilhaPorId(S.ajustes.semana).nome)}</b> · <button class="lnk" onclick="abrirTrilha('${S.ajustes.semana}')">ver</button></p>`;
+  if(MU().ativa) h += `<div class="cartao madeira" style="margin-top:14px"><div class="etq">Mutirão · roda em andamento</div><p>${esc(MU().ativa.oficina.nome)}</p><button class="bt" onclick="renderC()">Continuar a roda</button></div>`;
+  h += `<p style="margin-top:12px"><button class="lnk" onclick="abrirMutirao()">Mutirão · conduzir um grupo</button></p>`;
   h += `<hr><div style="display:flex;justify-content:space-between;align-items:center"><span class="discreto">Dias de bancada: <b>${diasBancada()}</b></span><button class="lnk" onclick="irAba('ajustes')">ajustes</button></div>`;
   return h;
 }
@@ -1057,6 +1059,7 @@ function telaFerramentas(){
       ${S.ajustes.semana===t.id?`<div class="etq" style="color:var(--azul)">da semana</div>`:""}<b>${esc(t.nome)}</b><div style="margin-top:6px">${pontos(t)}</div></div>`).join("")}</div>
     <p class="discreto peq" style="margin-top:10px">Cada bolinha é uma prática: vazia, feita, ou feita com a tarefa cumprida.</p>`;
   if(aberta) h += `<div class="cartao madeira" style="margin-top:14px"><div class="etq">Sábado de oficina</div><p class="discreto">Sessão longa, quando quiser.</p>${[30,45,60].map(m=>`<button class="bt sec" onclick="comecarSabado(${m})">${m} min</button>`).join("")}</div>`;
+  h += `<div class="cartao" style="margin-top:14px;cursor:pointer" onclick="abrirMutirao()"><div class="etq">Mutirão</div><b>Conduzir um grupo</b><p class="discreto peq">Funções em rodízio, fala para todos, decisões com data de revisão. Aberto desde o início.</p></div>`;
   return h;
 }
 function telaTrilha(){
@@ -1089,7 +1092,277 @@ function telaTrilha(){
 }
 function marcarSemana(id){ S.ajustes.semana = S.ajustes.semana===id ? null : id; save(); render(); toast(S.ajustes.semana?"Ferramenta da semana escolhida.":"Sem ferramenta da semana."); }
 function jaSei(tid,deg){ if(!confirm(`Abrir o degrau ${DEGRAUS[deg]} de “${trilhaPorId(tid).nome}”?`)) return; S.jaSei[tid+"-"+deg]=true; save(); render(); }
-function abrirMutirao(m){ toast(`O Mutirão (${m}) chega na próxima etapa.`); }
+
+/* ================= MUTIRÃO ================= */
+const MUT_PRINC = [
+ ["Ninguém manda fixo.","Funções existem; chefes permanentes não."],
+ ["Funções em rodízio.","Facilitação, anotação, tempo e cuidado trocam a cada roda."],
+ ["Quem faz decide.","A decisão fica com quem vai executar e arcar com ela."],
+ ["Toda decisão é revogável","e nasce com data de revisão."],
+ ["A minoria é ouvida antes de decidir.","Objeção é informação."],
+ ["Autoridade do saber, aceita e passageira.","Em matéria de botas, o sapateiro; mas ninguém impõe."],
+ ["Uma pessoa, uma voz.",""],
+ ["Ajuda mútua.","Quem sabe ensina; quem terminou ajuda quem não terminou."],
+ ["Compromisso assumido é cumprido.","Liberdade não é sumir."],
+ ["Termina em festa.","O fechamento celebra o que foi feito."]];
+const FUNCOES = [
+ {k:"fac", n:"Facilitação", faz:"Cuida do processo: segue a pauta, chama as rodadas, resume, propõe o próximo passo.", nao:"Não decide nem opina sobre o mérito enquanto facilita."},
+ {k:"ano", n:"Anotação", faz:"Registra decisões, responsáveis, prazos e datas de revisão, aqui no app.", nao:"Não faz ata literal; só o decidido e o pendente."},
+ {k:"tem", n:"Tempo", faz:"Avisa o tempo de cada ponto e de cada fala.", nao:"Não corta ninguém; avisa e o grupo decide se estende."},
+ {k:"cui", n:"Cuidado", faz:"Olha quem não falou, quem está mal, o clima. Pode pedir pausa ou uma rodada.", nao:"Não resolve conflitos sozinho; traz para a roda."}];
+const MP = {
+ M1:{nome:"Abrir a roda", passos:["Todos em círculo, sem cabeceira.","Alguém lê os acordos: fala um de cada vez; qualquer pessoa pode passar a vez; o que for pedido sigilo fica na roda; a hora de terminar é respeitada.","Rodada de chegada: uma palavra, ou “como chego, o que trago”.","Combinem a hora de terminar."], termino:true},
+ M2:{nome:"Sortear as funções", passos:["O app sorteia facilitação, anotação, tempo e cuidado, sem repetir quem fez a mesma função na roda anterior.","Quem não puder assumir passa; sorteie de novo.","Cada função lê o seu cartão."], sorteio:true},
+ M3:{nome:"Pauta de todos", passos:["Cada pessoa propõe um ponto e diz o tipo (informe, discussão ou decisão) e quanto tempo acha que leva.","O grupo ordena: urgente primeiro, depois os rápidos, por último os longos.","O que não couber vai para a próxima roda, com o nome de quem trouxe."], pauta:true},
+ M4:{nome:"Rodada de fala", passos:["Rodada completa: cada pessoa fala uma vez, em ordem; quem quiser passa.","Fila: inscrição livre; quem ainda não falou passa à frente.","Réplica: 30 segundos, só para corrigir um fato.","Sinais de mão: mãos tremulando, concordo; mãos em T, questão de processo; mão em C, esclarecimento; mãos girando, já foi dito."]},
+ M5:{nome:"Decidir por consentimento", intro:"A pergunta não é “todos gostam?”, mas “alguém vê um prejuízo para o grupo ou para o trabalho?”. Bom o bastante para agora, seguro o bastante para tentar.",
+   etapas:["Proposta: quem propõe apresenta em até 2 minutos.","Perguntas: só perguntas de esclarecimento, sem opinião.","Reações: rodada completa, cada pessoa uma vez, sem debate.","Ajuste: quem propõe pode mudar a proposta.","Objeções: “isso prejudica o grupo ou o trabalho? por quê?”. Objeção precisa de motivo e, se possível, de sugestão.","Integrar: ajustar a proposta e voltar às objeções.","Registro: a decisão, com responsável e data de revisão."], decisao:true},
+ M6:{nome:"Decidir por consenso", intro:"Para o que mexe com a identidade do grupo, dinheiro comum ou entrada e saída de pessoas.",
+   etapas:["Conversa aberta, em rodada de fala.","Proposta escrita.","Posições, em rodada: concordo · concordo com reservas · me afasto · bloqueio.","Sem consenso: adiar e consultar; dividir a proposta; experimentar em pequeno; ou deixar subgrupos fazerem diferente."], posicoes:true, decisao:true},
+ M7:{nome:"Mandato curto", passos:["Escopo: o que fazer, o que pode decidir sozinho, o que volta ao grupo.","Prazo e dia de prestar contas.","Revogável: qualquer pessoa pode pedir revisão; o grupo decide por consentimento.","Ao terminar, o mandato se encerra. Renovar é uma nova decisão."], mandato:true},
+ M8:{nome:"Dividir o trabalho", passos:["Liste todas as tarefas.","Cada pessoa se oferece; ninguém é designado.","Quem pega tarefa de cabeça também pega uma de mão, e vice-versa.","Tarefa sem voluntário: rodízio, ou o grupo pergunta se ela precisa mesmo ser feita.","Duplas de quem sabe com quem está aprendendo."], tarefas:true},
+ M9:{nome:"Conflito na roda", aviso:"Só com o consentimento das pessoas envolvidas. Assédio, violência ou ameaça não se mediam em roda: o caminho é apoio fora do grupo (Plantão “Assédio” e Ajuda).",
+   passos:["A facilitação fica com alguém de fora do conflito.","Cada lado diz, sem ser interrompido: o que vi, o que senti, o que preciso.","Antes de responder, o outro lado repete o que ouviu, até ouvir “foi isso”.","A roda propõe um acordo pequeno e verificável.","O cuidado marca uma data para ver se o acordo está de pé."], decisao:true},
+ M10:{nome:"Acolher quem chega", passos:["Um padrinho ou madrinha por um mês.","Explicar os acordos, as funções e as decisões em vigor.","Na primeira roda, quem chegou fala primeiro.","Na primeira roda pode assumir tempo ou anotação; facilitação, só a partir da segunda.","Depois de um mês: “o que você estranhou?” Olhos novos veem o que o grupo já não vê."]},
+ M11:{nome:"Federar", passos:["Cada grupo escolhe um porta-voz com mandato fechado: o que pode aceitar e o que volta para consulta.","Encontro dos porta-vozes.","Cada porta-voz volta e consulta o seu grupo.","A decisão só vale quando os grupos confirmam.","Porta-voz também é rodízio."], mandato:true},
+ M12:{nome:"Fechar e festejar", passos:["Rodada “o que levo, o que deixo”.","Revisar as decisões e os mandatos que vencem até a próxima roda.","As três perguntas de Morris: houve descanso? O que fizemos valeu? Houve prazer em fazer?","Avaliação sem nota: uma coisa que funcionou, uma para mudar.","Festa: comer junto, um café, uma música."], pendencia:true},
+ TR:{nome:"Trabalho", passos:["Mãos à obra.","Quem terminou ajuda quem não terminou."], tarefas:true},
+ PA:{nome:"Pausa e troca de funções", passos:["Água, café, conversa solta.","Na volta, as funções trocam."], sorteio:true}
+};
+const OFICINAS = [
+ {id:"primeira", nome:"Primeira roda", para:"Grupo novo, ou apresentar o jeito do Mutirão.", blocos:[["M1",10],["M2",3],["M3",10],["M4",27],["M12",10]]},
+ {id:"decisao", nome:"Roda de decisão", para:"Reunião comum com decisões.", blocos:[["M1",10],["M2",3],["M3",10],["M5",25],["M5",25],["M7",7],["M12",10]]},
+ {id:"trabalho", nome:"Mutirão de trabalho", para:"Fazer junto: arrumar, construir, organizar um evento. Termina em festa.", blocos:[["M1",10],["M2",3],["M8",15],["TR",90],["PA",15],["TR",90],["M12",20]]},
+ {id:"conflito", nome:"Roda de conflito", para:"Desatar um nó entre pessoas, com o consentimento delas.", blocos:[["M1",10],["M2",3],["M9",40],["M12",7]]},
+ {id:"grande1", nome:"Grande decisão · 1º encontro", para:"Até a proposta escrita; depois, uma semana de consulta.", blocos:[["M1",10],["M2",3],["M6",60],["M12",10]]},
+ {id:"grande2", nome:"Grande decisão · 2º encontro", para:"As posições sobre a proposta.", blocos:[["M1",10],["M2",3],["M6",40],["M12",10]]},
+ {id:"grupos", nome:"Encontro de grupos", para:"Coordenação entre grupos, por porta-vozes.", blocos:[["M1",10],["M2",3],["M11",60],["M12",10]]},
+ {id:"recepcao", nome:"Recepção", para:"Entrada de alguém novo.", blocos:[["M10",15],["M1",15]]}];
+const POSICOES = [["concordo","Concordo"],["reservas","Com reservas"],["afasto","Me afasto"],["bloqueio","Bloqueio"]];
+
+let GRUPO=null, GUIA_FOCO=null, MONTAR=null;
+const MU = () => S.mutirao || (S.mutirao={grupos:[], oficinas:[], ativa:null});
+const grupoPorId = id => MU().grupos.find(g=>g.id===id);
+const todasOficinas = () => [...OFICINAS, ...MU().oficinas];
+const somaMin = o => o.blocos.reduce((a,b)=>a+b[1],0);
+const maisDias = n => { const d=new Date(); d.setDate(d.getDate()+n); return hoje(d); };
+function vencidos(g){
+  const h=hoje();
+  return g.decisoes.filter(d=>d.estado==="vigente"&&d.revisao&&d.revisao<=h).length + g.mandatos.filter(m=>m.estado==="ativo"&&m.prazo&&m.prazo<=h).length;
+}
+function abrirMutirao(m){ if(m){ GUIA_FOCO=m; ABA="guia"; } else ABA="mutirao"; render(); if(m) setTimeout(()=>{ const el=document.getElementById("g_"+m); el&&el.scrollIntoView(); },50); }
+
+function telaMutirao(){
+  const M=MU();
+  let h=`<button class="lnk" onclick="irAba('bancada')">← Bancada</button><h1 class="tit">Mutirão</h1>
+   <p class="discreto">Conduzir um grupo sem chefe fixo: funções em rodízio, fala para todos, decisões com data de revisão, e no fim, festa. Os nomes ficam só neste aparelho.</p>`;
+  if(M.ativa) h+=`<div class="cartao madeira"><div class="etq">Roda em andamento</div><p><b>${esc(M.ativa.oficina.nome)}</b> · ${esc((grupoPorId(M.ativa.gid)||{}).nome||"")}</p><button class="bt" onclick="renderC()">Continuar</button></div>`;
+  h+=`<div class="etq" style="margin:16px 0 8px">Grupos</div>`;
+  h+=M.grupos.map(g=>{ const v=vencidos(g); return `<div class="cartao" style="cursor:pointer" onclick="abrirGrupo('${g.id}')"><b>${esc(g.nome)}</b>
+    <p class="discreto peq">${g.pessoas.length} pessoas · ${g.decisoes.filter(d=>d.estado==="vigente").length} decisões em vigor · ${g.rodas.length} rodas${v?` · <span style="color:var(--ocre)">${v} para revisar</span>`:""}</p></div>`; }).join("") || `<p class="discreto">Nenhum grupo ainda.</p>`;
+  h+=`<button class="bt" onclick="novoGrupo()">Novo grupo</button>`;
+  h+=`<div class="etq" style="margin:22px 0 8px">Oficinas</div>`+todasOficinas().map(o=>`<div class="cartao"><b>${esc(o.nome)}</b> <span class="discreto peq">· ${somaMin(o)} min</span>
+    <p class="discreto peq">${esc(o.para||"Oficina montada por você.")}</p><p class="peq">${o.blocos.map(b=>esc(MP[b[0]].nome)).join(" → ")}</p>
+    ${o.propria?`<button class="lnk" onclick="apagarOficina('${o.id}')">apagar</button>`:""}</div>`).join("");
+  h+=`<button class="bt sec" onclick="MONTAR={nome:'',blocos:[]};irAba('montar')">Montar a sua</button> <button class="bt sec" onclick="irAba('guia')">Princípios e práticas</button>`;
+  return h;
+}
+function novoGrupo(){
+  const nome=prompt("Nome do grupo"); if(!nome||!nome.trim()) return;
+  const g={id:uid(), nome:nome.trim(), pessoas:[], ultimaFuncoes:{}, decisoes:[], mandatos:[], rodas:[], bloqueios:1};
+  MU().grupos.push(g); save(); abrirGrupo(g.id);
+}
+function abrirGrupo(id){ GRUPO=id; ABA="grupo"; render(); }
+function telaGrupo(){
+  const g=grupoPorId(GRUPO); if(!g){ ABA="mutirao"; return telaMutirao(); }
+  const h0=hoje(), vig=g.decisoes.filter(d=>d.estado==="vigente"), man=g.mandatos.filter(m=>m.estado==="ativo");
+  let h=`<button class="lnk" onclick="irAba('mutirao')">← Mutirão</button><h1 class="tit">${esc(g.nome)}</h1>`;
+  h+=`<div class="cartao"><div class="etq">Começar uma roda</div>
+    <label>Oficina</label><select id="ofSel">${todasOficinas().map(o=>`<option value="${o.id}">${esc(o.nome)} (${somaMin(o)} min)</option>`).join("")}</select>
+    <label>Quem está presente</label>${g.pessoas.length?g.pessoas.map((p,i)=>`<label class="marca" style="font-weight:400"><input type="checkbox" class="pres" value="${i}" checked> ${esc(p)}</label>`).join(""):`<p class="discreto">Cadastre as pessoas abaixo.</p>`}
+    <button class="bt" onclick="comecarRoda()">Começar</button></div>`;
+  h+=`<div class="etq" style="margin:16px 0 8px">Decisões em vigor</div>`+(vig.map(d=>{ const venc=d.revisao&&d.revisao<=h0;
+    return `<div class="cartao"><p><b>${esc(d.texto)}</b></p><p class="peq discreto">${d.resp?esc(d.resp)+" · ":""}${d.revisao?`revisar em ${dataBR(d.revisao)}`:""}${venc?` · <span style="color:var(--ocre)">hora de revisar</span>`:""}</p>
+      <button class="lnk" onclick="decisaoAcao('${d.id}','mantida')">mantida (+30 dias)</button> · <button class="lnk" onclick="decisaoAcao('${d.id}','revogada')">revogada</button></div>`; }).join("")||`<p class="discreto">Nenhuma.</p>`);
+  h+=`<div class="etq" style="margin:16px 0 8px">Mandatos</div>`+(man.map(m=>{ const venc=m.prazo&&m.prazo<=h0;
+    return `<div class="cartao"><p><b>${esc(m.quem)}</b>: ${esc(m.escopo)}</p><p class="peq discreto">${m.prazo?`até ${dataBR(m.prazo)}`:""}${m.contas?` · prestar contas em ${dataBR(m.contas)}`:""}${venc?` · <span style="color:var(--ocre)">venceu</span>`:""}</p>
+      <button class="lnk" onclick="mandatoAcao('${m.id}','encerrado')">encerrar</button> · <button class="lnk" onclick="mandatoAcao('${m.id}','revogado')">revogar</button></div>`; }).join("")||`<p class="discreto">Nenhum.</p>`);
+  h+=`<div class="etq" style="margin:16px 0 8px">Rodas</div>`+(g.rodas.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<div class="cartao"><div class="etq">${new Date(r.data).toLocaleDateString("pt-BR")}</div><b>${esc(r.oficina)}</b>
+    <p class="peq" style="white-space:pre-wrap">${esc(r.ata)}</p><button class="lnk" onclick="copiar(grupoPorId(GRUPO).rodas[${i}].ata)">copiar ata</button></div>`).join("")||`<p class="discreto">Nenhuma ainda.</p>`);
+  h+=`<div class="cartao"><div class="etq">Pessoas</div><p class="discreto peq">Um primeiro nome por linha. Fica só neste aparelho.</p>
+    <textarea id="pessoas" rows="5">${esc(g.pessoas.join("\n"))}</textarea><button class="bt sec" onclick="salvarPessoas()">Salvar pessoas</button>
+    <label>Quantos bloqueios param uma decisão por consenso</label><input type="text" inputmode="numeric" value="${g.bloqueios||1}" onchange="grupoPorId(GRUPO).bloqueios=Math.max(1,parseInt(this.value)||1);save()">
+    <p class="discreto peq">Padrão sugerido: um bloqueio justificado para a decisão e abre nova rodada.</p>
+    <div style="margin-top:12px"><button class="lnk" onclick="apagarNomes()">apagar os nomes deste grupo</button> · <button class="lnk" onclick="apagarGrupo()">apagar o grupo</button></div></div>`;
+  return h;
+}
+function salvarPessoas(){ const g=grupoPorId(GRUPO); g.pessoas=$("#pessoas").value.split("\n").map(s=>s.trim()).filter(Boolean); save(); render(); toast("Salvo."); }
+function decisaoAcao(id,a){ const d=grupoPorId(GRUPO).decisoes.find(x=>x.id===id); if(a==="mantida") d.revisao=maisDias(30); else { if(!confirm("Revogar esta decisão?")) return; d.estado="revogada"; } save(); render(); }
+function mandatoAcao(id,a){ const m=grupoPorId(GRUPO).mandatos.find(x=>x.id===id); if(a==="revogado"&&!confirm("Revogar este mandato?")) return; m.estado=a; save(); render(); }
+function apagarNomes(){
+  if(!confirm("Apagar os nomes das pessoas, o histórico de funções e as presenças das rodas deste grupo?")) return;
+  const g=grupoPorId(GRUPO); g.pessoas=[]; g.ultimaFuncoes={}; g.rodas.forEach(r=>{ r.presentes=[]; r.funcoes={}; }); save(); render(); toast("Nomes apagados.");
+}
+function apagarGrupo(){ if(!confirm("Apagar o grupo inteiro, com decisões e rodas?")||!confirm("Isso não pode ser desfeito. Apagar?")) return; MU().grupos=MU().grupos.filter(g=>g.id!==GRUPO); save(); irAba("mutirao"); }
+function apagarOficina(id){ if(!confirm("Apagar esta oficina?")) return; MU().oficinas=MU().oficinas.filter(o=>o.id!==id); save(); render(); }
+
+function telaGuia(){
+  let h=`<button class="lnk" onclick="irAba('mutirao')">← Mutirão</button><h1 class="tit">Princípios e práticas</h1>
+   <div class="cartao"><div class="etq">Princípios</div><ol style="padding-left:20px;margin:6px 0">${MUT_PRINC.map(([a,b])=>`<li><b>${esc(a)}</b> ${esc(b)}</li>`).join("")}</ol></div>
+   <div class="cartao"><div class="etq">As quatro funções</div>${FUNCOES.map(f=>`<p><b>${f.n}.</b> ${esc(f.faz)} <span class="discreto">${esc(f.nao)}</span></p>`).join("")}</div>`;
+  h+=Object.keys(MP).filter(k=>k.startsWith("M")).map(k=>{ const p=MP[k];
+    return `<div class="cartao" id="g_${k}" ${GUIA_FOCO===k?'style="border-color:var(--azul);border-width:2px"':""}><div class="etq">${k}</div><b>${esc(p.nome)}</b>
+      ${p.intro?`<p class="discreto">${esc(p.intro)}</p>`:""}${p.aviso?`<p style="color:var(--ocre)">${esc(p.aviso)}</p>`:""}
+      <ol style="padding-left:20px;margin:6px 0">${(p.etapas||p.passos).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`; }).join("");
+  return h;
+}
+function telaMontar(){
+  const o=MONTAR||(MONTAR={nome:"",blocos:[]});
+  return `<button class="lnk" onclick="irAba('mutirao')">← Mutirão</button><h1 class="tit">Montar a sua</h1>
+   <label>Nome da oficina</label><input type="text" id="mnome" value="${esc(o.nome)}" onchange="MONTAR.nome=this.value">
+   <div class="cartao">${o.blocos.length?o.blocos.map((b,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--linha);padding:6px 0">
+     <span>${i+1}. ${esc(MP[b[0]].nome)}</span><span style="white-space:nowrap"><input type="text" inputmode="numeric" value="${b[1]}" style="width:56px;margin:0" onchange="MONTAR.blocos[${i}][1]=parseInt(this.value)||5"> min
+     <button class="lnk" onclick="MONTAR.blocos.splice(${i},1);render()">tirar</button></span></div>`).join("")+`<p class="discreto peq">Total: ${somaMin(o)} min</p>`:`<p class="discreto">Acrescente blocos abaixo.</p>`}</div>
+   <label>Acrescentar bloco</label><select id="mbloco">${Object.keys(MP).map(k=>`<option value="${k}">${k.startsWith("M")?k+" · ":""}${esc(MP[k].nome)}</option>`).join("")}</select>
+   <button class="bt sec" onclick="MONTAR.nome=$('#mnome').value;MONTAR.blocos.push([$('#mbloco').value,10]);render()">Acrescentar</button>
+   <button class="bt grande" onclick="salvarMontar()">Salvar oficina</button>`;
+}
+function salvarMontar(){
+  MONTAR.nome=$("#mnome").value.trim(); if(!MONTAR.nome){ toast("Dê um nome à oficina."); return; } if(!MONTAR.blocos.length){ toast("Acrescente pelo menos um bloco."); return; }
+  MU().oficinas.push({id:uid(), nome:MONTAR.nome, blocos:MONTAR.blocos, propria:true, para:""}); MONTAR=null; save(); irAba("mutirao"); toast("Oficina salva.");
+}
+
+/* ---------- condução ---------- */
+const C = () => MU().ativa;
+function salvarC(){ save(); }
+function comecarRoda(){
+  const g=grupoPorId(GRUPO), of=todasOficinas().find(o=>o.id===$("#ofSel").value);
+  const pres=[...document.querySelectorAll(".pres:checked")].map(x=>g.pessoas[Number(x.value)]);
+  if(!pres.length){ toast("Marque quem está presente (cadastre as pessoas primeiro)."); return; }
+  if(MU().ativa && !confirm("Já há uma roda em andamento. Começar outra e descartar aquela?")) return;
+  MU().ativa={gid:g.id, oficina:{nome:of.nome, blocos:of.blocos}, i:0, inicio:Date.now(), termino:"", presentes:pres, funcoes:{},
+    fala:{modo:"fila", fila:[], falaram:[], atual:null, fim:0, seg:120, tocou:false}, etapa:0, posicoes:{}, reservas:{},
+    decisoes:[], mandatos:[], pendencias:[], pauta:[], tarefas:[], proximo:""};
+  save(); renderC();
+}
+function renderC(){
+  const c=C(); if(!c){ fecharFlow(); return; }
+  const g=grupoPorId(c.gid)||{nome:"",bloqueios:1}, [bk,bmin]=c.oficina.blocos[c.i], p=MP[bk];
+  const funcoes=FUNCOES.map(f=>`<span class="chip" onclick="trocarFuncao('${f.k}')" title="trocar">${f.n}: <b>${esc(c.funcoes[f.k]||"—")}</b></span>`).join("");
+  let blocoH=`<div class="etq">${esc(g.nome)} · bloco ${c.i+1} de ${c.oficina.blocos.length} · cerca de ${bmin} min</div><h1 class="tit" style="margin-bottom:.2em">${esc(p.nome)}</h1>
+    ${p.intro?`<p class="discreto">${esc(p.intro)}</p>`:""}${p.aviso?`<p style="color:var(--ocre)">${esc(p.aviso)}</p>`:""}`;
+  if(p.etapas){
+    blocoH+=`<ol style="padding-left:20px">${p.etapas.map((e,j)=>`<li style="${j===c.etapa?"font-weight:700;color:var(--azul)":"color:var(--suave)"}">${esc(e)}</li>`).join("")}</ol>
+      <button class="bt sec" onclick="etapa(-1)">← etapa</button><button class="bt sec" onclick="etapa(1)">etapa →</button>`;
+  } else blocoH+=`<ol style="padding-left:20px">${p.passos.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
+  if(p.termino) blocoH+=`<label>Hora de terminar</label><input type="time" value="${c.termino}" onchange="C().termino=this.value;salvarC();renderC()">`;
+  if(p.sorteio) blocoH+=`<button class="bt" onclick="sortear()">Sortear as funções</button>`;
+  if(p.pauta){
+    const soma=c.pauta.reduce((a,x)=>a+(x.min||0),0);
+    blocoH+=`<div class="cartao"><div class="etq">Pauta · ${soma} min${c.termino?` · restam ${Math.max(0,minutos(c.termino)-agoraMin())} min até o fim`:""}</div>
+      ${c.pauta.map((x,j)=>`<p class="peq">${j+1}. ${esc(x.txt)} <span class="discreto">(${esc(x.tipo)}, ${x.min} min${x.quem?", "+esc(x.quem):""})</span> ${j?`<button class="lnk" onclick="subirPauta(${j})">↑</button>`:""}</p>`).join("")}
+      <input type="text" id="pt" placeholder="Ponto"><div style="display:flex;gap:6px"><select id="ptt"><option>informe</option><option>discussão</option><option>decisão</option></select>
+      <input type="text" id="ptm" inputmode="numeric" placeholder="min" style="width:70px"><select id="ptq"><option value="">quem traz</option>${c.presentes.map(n=>`<option>${esc(n)}</option>`).join("")}</select></div>
+      <button class="bt sec" onclick="addPauta()">Acrescentar</button></div>`;
+  }
+  if(p.posicoes){
+    const cont={}; POSICOES.forEach(([k])=>cont[k]=0); Object.values(c.posicoes).forEach(v=>cont[v]=(cont[v]||0)+1);
+    const para=cont.bloqueio>=(g.bloqueios||1);
+    blocoH+=`<div class="cartao"><div class="etq">Posições</div>${c.presentes.map((n,i)=>`<div style="margin:6px 0"><b>${esc(n)}</b><div class="chips" style="margin:4px 0">${POSICOES.map(([k,l])=>`<span class="chip ${c.posicoes[n]===k?"on":""}" onclick="posicao(${i},'${k}')">${l}</span>`).join("")}</div>
+      ${c.posicoes[n]==="reservas"||c.posicoes[n]==="bloqueio"?`<input type="text" placeholder="${c.posicoes[n]==="bloqueio"?"Por quê? (o bloqueio precisa ser explicado)":"Qual reserva?"}" value="${esc(c.reservas[n]||"")}" onchange="C().reservas[C().presentes[${i}]]=this.value;salvarC()">`:""}</div>`).join("")}
+      <p class="peq">${POSICOES.map(([k,l])=>`${l}: ${cont[k]||0}`).join(" · ")}</p>
+      <p style="font-weight:700;color:${para?"var(--ocre)":"var(--ok)"}">${para?"O bloqueio para a decisão. Abram nova rodada ou uma das saídas.":Object.keys(c.posicoes).length?"Sem bloqueio suficiente para parar: há consenso. Registre a decisão e as reservas.":""}</p></div>`;
+  }
+  if(p.decisao) blocoH+=`<div class="cartao"><div class="etq">Registrar decisão</div><input type="text" id="dt" placeholder="O que foi decidido">
+      <select id="dr"><option value="">responsável</option>${c.presentes.map(n=>`<option>${esc(n)}</option>`).join("")}<option>o grupo</option></select>
+      <label class="peq">Revisar em</label><input type="date" id="dv" value="${maisDias(30)}"><button class="bt sec" onclick="addDecisao()">Registrar</button></div>`;
+  if(p.mandato) blocoH+=`<div class="cartao"><div class="etq">Registrar mandato</div><select id="mq"><option value="">quem</option>${c.presentes.map(n=>`<option>${esc(n)}</option>`).join("")}</select>
+      <input type="text" id="me" placeholder="Escopo: o que faz e o que pode decidir sozinho"><label class="peq">Prazo</label><input type="date" id="mp" value="${maisDias(14)}">
+      <label class="peq">Prestar contas em</label><input type="date" id="mc" value="${maisDias(14)}"><button class="bt sec" onclick="addMandato()">Registrar</button></div>`;
+  if(p.tarefas) blocoH+=`<div class="cartao"><div class="etq">Tarefas</div>${c.tarefas.map(t=>`<p class="peq">${esc(t.txt)} · <b>${esc(t.quem||"sem voluntário")}</b></p>`).join("")}
+      <input type="text" id="tt" placeholder="Tarefa"><select id="tq"><option value="">quem se oferece</option>${c.presentes.map(n=>`<option>${esc(n)}</option>`).join("")}</select><button class="bt sec" onclick="addTarefa()">Acrescentar</button></div>`;
+  if(p.pendencia) blocoH+=`<div class="cartao"><div class="etq">Pendências</div>${c.pendencias.map(x=>`<p class="peq">· ${esc(x)}</p>`).join("")}<input type="text" id="pd" placeholder="O que ficou pendente"><button class="bt sec" onclick="addPend()">Acrescentar</button></div>`;
+  const f=c.fala, filaOrd=f.fila;
+  const falaH=`<div class="cartao"><div class="etq">Fala</div>
+    <div class="chips">${[["fila","Fila"],["rodada","Rodada completa"]].map(([k,l])=>`<span class="chip ${f.modo===k?"on":""}" onclick="modoFala('${k}')">${l}</span>`).join("")}
+      ${[60,120,180].map(s=>`<span class="chip ${f.seg===s?"on":""}" onclick="C().fala.seg=${s};salvarC();renderC()">${s/60} min</span>`).join("")}</div>
+    ${f.atual?`<p style="font-size:1.2em"><b>${esc(f.atual)}</b> <span class="cron" id="falaT" style="font-size:1.2em;display:inline"></span></p>`:""}
+    <p class="peq">Fila: ${filaOrd.length?filaOrd.map(n=>`${esc(n)}${f.falaram.includes(n)?"":" ●"}`).join(" → "):"vazia"}</p>
+    <p class="discreto peq">● ainda não falou (passa à frente)</p>
+    ${f.modo==="fila"?`<div class="chips">${c.presentes.map((n,i)=>`<span class="chip" onclick="inscrever(${i})">+ ${esc(n)}</span>`).join("")}</div>`:""}
+    <button class="bt" onclick="proximaFala()">Próxima fala</button><button class="bt sec" onclick="replica()">Réplica 30 s</button>
+    ${f.atual?`<button class="bt sec" onclick="encerrarFala()">Encerrar fala</button>`:""}</div>`;
+  const regH=(c.decisoes.length||c.mandatos.length)?`<div class="cartao"><div class="etq">Registrado nesta roda</div>${c.decisoes.map(d=>`<p class="peq">✓ ${esc(d.texto)}${d.resp?` · ${esc(d.resp)}`:""} · revisar ${dataBR(d.revisao)}</p>`).join("")}${c.mandatos.map(m=>`<p class="peq">⚑ ${esc(m.quem)}: ${esc(m.escopo)} · até ${dataBR(m.prazo)}</p>`).join("")}</div>`:"";
+  const ultimo=c.i===c.oficina.blocos.length-1;
+  mostrarFlow(`<div class="topo"><button class="lnk" style="white-space:nowrap" onclick="pausarRoda()">✕ sair</button><span class="etq" style="flex:1;text-align:center;margin:0 8px">${esc(c.oficina.nome)}</span><span class="peq discreto" id="decorrido" style="white-space:nowrap"></span></div>
+    <div class="corpo"><div class="chips">${funcoes}</div>${blocoH}${falaH}${regH}
+    <div style="display:flex;gap:8px;margin-top:10px">${c.i>0?`<button class="bt sec" onclick="bloco(-1)">← bloco</button>`:""}${!ultimo?`<button class="bt" onclick="bloco(1)">Próximo bloco →</button>`:""}</div>
+    <button class="bt grande" style="${ultimo?"":"background:transparent;color:var(--azul);-webkit-text-fill-color:var(--azul);border:1.5px solid var(--azul)"}" onclick="fecharRoda()">Fechar a roda</button></div>`, "conducao");
+  F={tipo:"conducao", telas:[], i:0, data:{}};
+  clearInterval(TIMER);
+  const tick=()=>{ const cc=C(); if(!cc||!document.getElementById("decorrido")){ clearInterval(TIMER); return; }
+    const min=Math.floor((Date.now()-cc.inicio)/60000); document.getElementById("decorrido").textContent=`${min} min${cc.termino?" · fim "+cc.termino:""}`;
+    const el=document.getElementById("falaT"); if(el&&cc.fala.atual){ const r=Math.max(0,cc.fala.fim-Date.now()); el.textContent=fmt(Math.ceil(r/1000)); if(r===0&&!cc.fala.tocou){ cc.fala.tocou=true; sino(); } } };
+  tick(); TIMER=setInterval(tick,500);
+}
+function pausarRoda(){ fecharFlow(); ABA="mutirao"; render(); toast("A roda fica guardada; dá para continuar."); }
+function bloco(d){ const c=C(); c.i=Math.max(0,Math.min(c.oficina.blocos.length-1,c.i+d)); c.etapa=0; if(MP[c.oficina.blocos[c.i][0]].sorteio&&!Object.keys(c.funcoes).length) {} salvarC(); renderC(); window.scrollTo(0,0); $("#flow").scrollTop=0; }
+function etapa(d){ const c=C(), n=MP[c.oficina.blocos[c.i][0]].etapas.length; c.etapa=Math.max(0,Math.min(n-1,c.etapa+d)); salvarC(); renderC(); }
+function sortear(){
+  const c=C(), p=c.presentes, last=(grupoPorId(c.gid)||{}).ultimaFuncoes||{}, atual=c.funcoes; let best=null;
+  for(let t=0;t<80;t++){
+    const sh=[...p].sort(()=>Math.random()-.5), f={}; FUNCOES.forEach((fn,i)=>f[fn.k]=sh[i%sh.length]);
+    const conf=FUNCOES.filter(fn=>(last[fn.k]&&last[fn.k]===f[fn.k])||(atual[fn.k]&&atual[fn.k]===f[fn.k]&&p.length>1)).length;
+    if(!best||conf<best.c) best={f,c:conf}; if(conf===0) break;
+  }
+  c.funcoes=best.f; salvarC(); renderC(); if(p.length<4) toast("Menos de 4 pessoas: alguém fica com mais de uma função.");
+}
+function trocarFuncao(k){ const c=C(), outros=c.presentes.filter(x=>x!==c.funcoes[k]); if(!outros.length) return; c.funcoes[k]=outros[Math.floor(Math.random()*outros.length)]; salvarC(); renderC(); }
+function ordenarFila(){ const f=C().fala; f.fila=[...f.fila.filter(n=>!f.falaram.includes(n)), ...f.fila.filter(n=>f.falaram.includes(n))]; }
+function inscrever(i){ const n=C().presentes[i], f=C().fala; if(f.fila.includes(n)) return; f.fila.push(n); ordenarFila(); salvarC(); renderC(); }
+function modoFala(m){ const c=C(), f=c.fala; f.modo=m; if(m==="rodada") f.fila=[...c.presentes]; salvarC(); renderC(); }
+function proximaFala(){ const f=C().fala; ordenarFila(); const n=f.fila.shift(); if(!n){ toast("Fila vazia."); return; } f.atual=n; f.fim=Date.now()+f.seg*1000; f.tocou=false; if(!f.falaram.includes(n)) f.falaram.push(n); salvarC(); renderC(); }
+function replica(){ const f=C().fala; f.atual="Réplica"; f.fim=Date.now()+30000; f.tocou=false; salvarC(); renderC(); }
+function encerrarFala(){ C().fala.atual=null; salvarC(); renderC(); }
+function posicao(i,k){ const c=C(), n=c.presentes[i]; c.posicoes[n]=c.posicoes[n]===k?undefined:k; if(!c.posicoes[n]) delete c.posicoes[n]; salvarC(); renderC(); }
+function addPauta(){ const t=$("#pt").value.trim(); if(!t) return; C().pauta.push({txt:t, tipo:$("#ptt").value, min:parseInt($("#ptm").value)||5, quem:$("#ptq").value}); salvarC(); renderC(); }
+function subirPauta(j){ const a=C().pauta; [a[j-1],a[j]]=[a[j],a[j-1]]; salvarC(); renderC(); }
+function addDecisao(){ const t=$("#dt").value.trim(); if(!t){ toast("Escreva a decisão."); return; } C().decisoes.push({id:uid(), texto:t, resp:$("#dr").value, revisao:$("#dv").value||maisDias(30), estado:"vigente", data:hoje()}); salvarC(); renderC(); toast("Decisão registrada."); }
+function addMandato(){ const q=$("#mq").value, e=$("#me").value.trim(); if(!q||!e){ toast("Diga quem e o escopo."); return; } C().mandatos.push({id:uid(), quem:q, escopo:e, prazo:$("#mp").value, contas:$("#mc").value, estado:"ativo"}); salvarC(); renderC(); toast("Mandato registrado."); }
+function addTarefa(){ const t=$("#tt").value.trim(); if(!t) return; C().tarefas.push({txt:t, quem:$("#tq").value}); salvarC(); renderC(); }
+function addPend(){ const t=$("#pd").value.trim(); if(!t) return; C().pendencias.push(t); salvarC(); renderC(); }
+function gerarAta(){
+  const c=C();
+  const dec=c.decisoes.map(d=>d.texto).join("; ")||"—";
+  const quem=[...new Set([...c.decisoes.map(d=>d.resp), ...c.mandatos.map(m=>m.quem), ...c.tarefas.map(t=>t.quem)].filter(Boolean))].join(", ")||"—";
+  const ate=[...c.decisoes.map(d=>`revisar “${d.texto}” em ${dataBR(d.revisao)}`), ...c.mandatos.map(m=>`${m.quem} até ${dataBR(m.prazo)}`)].join("; ")||"—";
+  const pend=[...c.pendencias, ...c.tarefas.filter(t=>!t.quem).map(t=>t.txt+" (sem voluntário)")].join("; ")||"—";
+  return `Decidido: ${dec}\nQuem faz: ${quem}\nAté quando: ${ate}\nPendente: ${pend}\nPróximo encontro: ${c.proximo||"—"}`;
+}
+function fecharRoda(){
+  const c=C();
+  mostrarFlow(`<div class="topo"><button class="lnk" onclick="renderC()">← voltar à roda</button><span class="etq">Fechar a roda</span><span></span></div>
+   <div class="corpo"><h1 class="tit">Ata em cinco linhas</h1>
+   <label>Próximo encontro</label><input type="text" id="prox" value="${esc(c.proximo)}" placeholder="Ex.: terça, 18h, na sala 2" onchange="C().proximo=this.value;salvarC();document.getElementById('ata').value=gerarAta()">
+   <textarea id="ata" rows="8">${esc(gerarAta())}</textarea>
+   <button class="bt sec" onclick="copiar($('#ata').value)">Copiar</button><button class="bt sec" onclick="exportarRoda()">Exportar (.txt)</button>
+   <p class="discreto" style="margin-top:14px">E agora, a festa. Mesmo que seja um café.</p>
+   <button class="bt grande" onclick="concluirRoda()">Concluir a roda</button></div>`, "conducao");
+}
+function exportarRoda(){
+  const c=C(), g=grupoPorId(c.gid)||{nome:""};
+  const t=`${g.nome.toUpperCase()} · ${c.oficina.nome}\n${new Date(c.inicio).toLocaleString("pt-BR")}\n\nPresentes: ${c.presentes.join(", ")}\nFunções: ${FUNCOES.map(f=>`${f.n}: ${c.funcoes[f.k]||"—"}`).join("; ")}\n\n${$("#ata").value}\n\n`+
+    (c.pauta.length?`Pauta:\n${c.pauta.map((x,i)=>`${i+1}. ${x.txt} (${x.tipo})`).join("\n")}\n\n`:"")+
+    (c.tarefas.length?`Tarefas:\n${c.tarefas.map(x=>`- ${x.txt}: ${x.quem||"sem voluntário"}`).join("\n")}\n\n`:"")+
+    (Object.keys(c.reservas).length?`Reservas e bloqueios:\n${Object.entries(c.reservas).map(([n,r])=>`- ${n}: ${r}`).join("\n")}\n`:"");
+  baixar(`roda-${hoje()}.txt`, t);
+}
+function concluirRoda(){
+  const c=C(), g=grupoPorId(c.gid), ata=$("#ata").value;
+  if(g){ g.decisoes.push(...c.decisoes); g.mandatos.push(...c.mandatos); g.rodas.push({data:c.inicio, oficina:c.oficina.nome, presentes:c.presentes, funcoes:c.funcoes, ata});
+    if(Object.keys(c.funcoes).length) g.ultimaFuncoes=c.funcoes; }
+  MU().ativa=null; save(); fecharFlow(); GRUPO=c.gid; ABA="grupo"; render(); toast("Roda concluída. Boa festa.");
+}
 
 /* ================= CAIXA ================= */
 let subCaixa="todas";
@@ -1198,7 +1471,7 @@ function telaAjustes(){
     <button class="bt sec" onclick="exportarTudo()">Exportar tudo</button><button class="bt sec" onclick="document.getElementById('imp').click()">Importar</button>
     <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importar(this)">
     <div style="margin-top:14px"><button class="lnk" onclick="apagarTudo()">apagar tudo</button></div></div>
-   <p class="discreto peq">Oficina · versão de teste (Etapa 2). Tudo fica guardado só neste aparelho.</p>`;
+   <p class="discreto peq">Oficina · versão de teste (Etapas 1, 2 e 4). Tudo fica guardado só neste aparelho.</p>`;
 }
 function toggleDia(i){ const d=S.ajustes.dias; S.ajustes.dias = d.includes(i)?d.filter(x=>x!==i):[...d,i].sort(); save(); render(); }
 function exportarTudo(){ baixar("oficina-"+hoje()+".json", JSON.stringify(S,null,1)); }
