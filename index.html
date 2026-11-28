@@ -115,48 +115,252 @@ hr{border:0;border-top:1px solid var(--linha);margin:16px 0}
 
 <script>
 /* ================= CONTEÚDO ================= */
+/*DADOS-INICIO*/
 const TEXTOS = {
-  aristoteles:{ref:"Aristóteles, Ética a Nicômaco II.1, 1103a31–b2",
-    tr:"O que precisamos aprender para fazer, aprendemos fazendo. Construindo, a pessoa se torna construtora; tocando cítara, citarista. Assim também, fazendo coisas justas nos tornamos justos.",
-    or:"ἃ γὰρ δεῖ μαθόντας ποιεῖν, ταῦτα ποιοῦντες μανθάνομεν, οἷον οἰκοδομοῦντες οἰκοδόμοι γίνονται καὶ κιθαρίζοντες κιθαρισταί· οὕτω δὴ καὶ τὰ μὲν δίκαια πράττοντες δίκαιοι γινόμεθα."},
-  xenofonte:{ref:"Xenofonte, Econômico 8.10",
-    tr:"Assim saberemos o que está inteiro e o que não está: o próprio lugar sentirá falta do que não está nele, e saber onde fica cada coisa a põe logo à mão.",
-    or:"καὶ οὕτως εἰσόμεθα τά τε σῶα ὄντα καὶ τὰ μή· ἡ γὰρ χώρα αὐτὴ τὸ μὴ ὂν ποθήσει […] καὶ τὸ εἰδέναι ὅπου ἕκαστόν ἐστι ταχὺ ἐγχειριεῖ."},
-  plinio:{ref:"Plínio, História Natural XXXV.84",
-    tr:"Apeles tinha o costume de nunca passar um dia, por mais ocupado que fosse, sem exercitar a arte traçando uma linha, e daí veio o provérbio.",
-    or:"Apelli fuit alioqui perpetua consuetudo numquam tam occupatum diem agendi, ut non lineam ducendo exerceret artem, quod ab eo in proverbium venit."},
-  morris:{ref:"William Morris, “Trabalho útil versus labuta inútil” (1884)",
-    tr:"Qual é a esperança que, quando está presente no trabalho, faz que ele valha a pena? É tríplice, penso: esperança de descanso, esperança de produto, esperança de prazer no próprio trabalho.",
-    or:"What is the nature of the hope which, when it is present in work, makes it worth doing? It is threefold, I think — hope of rest, hope of product, hope of pleasure in the work itself."},
-  rb35:{ref:"Regra de São Bento, cap. 35",
-    tr:"Quem termina a sua semana devolve, limpos e inteiros, os utensílios do seu serviço, e eles são entregues a quem começa, para saber o que dá e o que recebe.",
-    or:"Vasa ministerii sui munda et sana cellarario reconsignet; qui cellararius item intranti consignet, ut sciat quod dat aut quod recipit."},
-  verba:{ref:"Provérbio latino",
-    tr:"As palavras voam; o escrito permanece.", or:"Verba volant, scripta manent."},
-  epicteto4:{ref:"Epicteto, Manual 4",
-    tr:"Quando estiveres para começar uma tarefa, lembra-te de que tipo de tarefa ela é. Se vais ao banho público, imagina o que acontece lá: gente que espirra água, que empurra, que xinga. Assim começarás com mais firmeza. E o mesmo em cada tarefa.",
-    or:"ὅταν ἅπτεσθαί τινος ἔργου μέλλῃς, ὑπομίμνῃσκε σεαυτόν, ὁποῖόν ἐστι τὸ ἔργον. […] καὶ ὡσαύτως ἐφʼ ἑκάστου ἔργου."},
-  ira:{ref:"Sêneca, Sobre a ira III.12.4",
-    tr:"O maior remédio da ira é o adiamento: que o primeiro fervor esmoreça e a névoa que pesa na mente baixe. Algumas coisas, uma hora amansa; outras desaparecem por completo.",
-    or:"maximum remedium irae dilatio est, ut primus eius feruor relanguescat et caligo quae premit mentem aut residat aut minus densa sit."},
-  avot:{ref:"Pirkei Avot 2:16 (Rabi Tarfon)",
-    tr:"Não cabe a ti terminar a obra, e não és livre para te dispensar dela.",
-    or:"לֹא עָלֶיךָ הַמְּלָאכָה לִגְמֹר, וְלֹא אַתָּה בֶן חוֹרִין לִבָּטֵל מִמֶּנָּה."},
-  horacio:{ref:"Horácio, Arte poética 389–390",
-    tr:"O que não publicaste, podes apagar; a palavra que saiu não sabe voltar.",
-    or:"delere licebit quod non edideris; nescit uox missa reuerti."},
-  epicteto20:{ref:"Epicteto, Manual 20",
-    tr:"Tenta não ser arrastado pela primeira impressão: se ganhares tempo e um intervalo, mais facilmente te dominarás.",
-    or:"ἐν πρώτοις πειρῶ ὑπὸ τῆς φαντασίας μὴ συναρπασθῆναι· ἂν γὰρ ἅπαξ χρόνου καὶ διατριβῆς τύχῃς, ῥᾷον κρατήσεις σεαυτοῦ."},
-  analectos:{ref:"Confúcio, Analectos 15.29",
-    tr:"O Mestre disse: errar e não corrigir, isso sim é errar.", or:"子曰：「過而不改，是謂過矣。」"},
-  deut:{ref:"Deuteronômio 5:14–15",
-    tr:"Para que teu servo e tua serva descansem como tu. Lembra-te de que foste servo.",
-    or:"לְמַעַן יָנוּחַ עַבְדְּךָ וַאֲמָתְךָ כָּמוֹךָ׃ וְזָכַרְתָּ כִּי־עֶבֶד הָיִיתָ"},
-  tranq:{ref:"Sêneca, Sobre a tranquilidade da alma 17.5",
-    tr:"É preciso dar descanso ao espírito: descansado, ele se levanta melhor e mais vivo.",
-    or:"Danda est animis remissio: meliores acrioresque requieti surgent."}
+"aristoteles": {
+"ref": "Aristóteles, Ética a Nicômaco II.1, 1103a31–b2",
+"tr": "As virtudes, nós as adquirimos exercendo-as primeiro, como acontece com as outras artes: o que precisamos aprender para fazer, aprendemos fazendo. Construindo, a pessoa se torna construtora; tocando cítara, citarista. Assim também, fazendo coisas justas nos tornamos justos; moderadas, moderados; corajosas, corajosos.",
+"or": "τὰς δʼ ἀρετὰς λαμβάνομεν ἐνεργήσαντες πρότερον, ὥσπερ καὶ ἐπὶ τῶν ἄλλων τεχνῶν· ἃ γὰρ δεῖ μαθόντας ποιεῖν, ταῦτα ποιοῦντες μανθάνομεν, οἷον οἰκοδομοῦντες οἰκοδόμοι γίνονται καὶ κιθαρίζοντες κιθαρισταί· οὕτω δὴ καὶ τὰ μὲν δίκαια πράττοντες δίκαιοι γινόμεθα, τὰ δὲ σώφρονα σώφρονες, τὰ δʼ ἀνδρεῖα ἀνδρεῖοι.",
+"st": "ok"
+},
+"plinio": {
+"ref": "Plínio, História Natural XXXV.84–85",
+"tr": "Apeles tinha o costume constante de nunca passar um dia, por mais ocupado que fosse, sem exercitar a arte traçando uma linha, e daí veio o provérbio. Ele também expunha as obras acabadas numa varanda, para quem passava, e escondido atrás do quadro escutava os defeitos que apontavam, porque achava o povo um juiz mais atento do que ele mesmo. Conta-se que um sapateiro criticou uma sandália pintada por ter uma alça a menos do lado de dentro. No dia seguinte, orgulhoso de ver sua crítica atendida, o sapateiro começou a implicar com a perna. Apeles, indignado, pôs a cabeça para fora e avisou: que o sapateiro não julgasse acima da sandália. Isso também virou provérbio. […] A Alexandre, que dentro da oficina falava de muita coisa sem entender, aconselhava gentilmente que ficasse calado, dizendo que os meninos que moíam as cores riam dele.",
+"or": "Apelli fuit alioqui perpetua consuetudo numquam tam occupatum diem agendi, ut non lineam ducendo exerceret artem, quod ab eo in proverbium venit. idem perfecta opera proponebat in pergula transeuntibus atque, ipse post tabulam latens, vitia quae notarentur auscultabat, vulgum diligentiorem iudicem quam se praeferens; feruntque reprehensum a sutore, quod in crepidis una pauciores intus fecisset ansas, eodem postero die superbo emendatione pristinae admonitionis cavillante circa crus, indignatum prospexisse denuntiantem, ne supra crepidam sutor iudicaret, quod et ipsum in proverbium abiit. […] sed in officina imperite multa disserenti silentium comiter suadebat, rideri eum dicens a pueris, qui colores tererent.",
+"st": "ok"
+},
+"zhuangzi": {
+"ref": "Zhuangzi, cap. 3 (\"Cuidar do principal da vida\"), o cozinheiro Ding",
+"tr": "O cozinheiro Ding destrinchava um boi para o senhor Wenhui. […] \"O que eu amo é o caminho, que vai além da técnica. Quando comecei, eu só via o boi inteiro. Depois de três anos, já não via o boi inteiro. Agora eu o encontro com o espírito, e não com os olhos. Sigo a estrutura natural, entro pelas fendas grandes, conduzo a faca pelos vãos, acompanho o que já é assim. […] Um bom cozinheiro troca de faca todo ano, porque corta. Um cozinheiro comum troca todo mês, porque quebra. A minha faca tem dezenove anos e já destrinchou milhares de bois, e o fio está como se tivesse saído agora da pedra. As juntas têm intervalos e o fio da faca não tem espessura: o que não tem espessura, entrando onde há intervalo, tem espaço de sobra para se mover.\"",
+"or": "庖丁爲文惠君解牛……「臣之所好者，道也，進乎技矣。始臣之解牛之時，所見无非牛者。三年之後，未嘗見全牛也。方今之時，臣以神遇而不以目視，官知止而神欲行，依乎天理，批大郤，導大窾，因其固然……良庖歲更刀，割也。族庖月更刀，折也。今臣之刀，十九年矣，所解數千牛矣，而刀刃若新發於硎。彼節者有間，而刀刃者无厚，以无厚入有間，恢恢乎其於遊刃必有餘地矣……」",
+"st": "ok"
+},
+"avot": {
+"ref": "Pirkei Avot 2:16 (Rabi Tarfon)",
+"tr": "Não cabe a ti terminar a obra, e não és livre para te dispensar dela.",
+"or": "לֹא עָלֶיךָ הַמְּלָאכָה לִגְמֹר, וְלֹא אַתָּה בֶן חוֹרִין לִבָּטֵל מִמֶּנָּה.",
+"st": "ok"
+},
+"xenofonte": {
+"ref": "Xenofonte, Econômico 8.10–11",
+"tr": "Assim saberemos o que está inteiro e o que não está. O próprio lugar sentirá falta do que não está nele, o olhar vai notar o que precisa de conserto, e saber onde fica cada coisa a põe logo à mão, para não ficarmos sem saber como usá-la. A arrumação mais bela e precisa que já vi foi quando subi a bordo do grande navio fenício: uma quantidade enorme de utensílios, cada um separado, no menor dos espaços.",
+"or": "καὶ οὕτως εἰσόμεθα τά τε σῶα ὄντα καὶ τὰ μή· ἡ γὰρ χώρα αὐτὴ τὸ μὴ ὂν ποθήσει, καὶ τὸ δεόμενον θεραπείας ἐξετάσει ἡ ὄψις, καὶ τὸ εἰδέναι ὅπου ἕκαστόν ἐστι ταχὺ ἐγχειριεῖ, ὥστε μὴ ἀπορεῖν χρῆσθαι. καλλίστην δέ ποτε καὶ ἀκριβεστάτην ἔδοξα σκευῶν τάξιν ἰδεῖν […] εἰς τὸ μέγα πλοῖον τὸ Φοινικικόν. πλεῖστα γὰρ σκεύη ἐν σμικροτάτῳ ἀγγείῳ διακεχωρισμένα ἐθεασάμην.",
+"st": "ok"
+},
+"rep": {
+"ref": "Platão, República II, 370b–c",
+"tr": "Se alguém deixa passar a hora certa de um trabalho, o trabalho se perde. […] O trabalho não espera a folga de quem o faz: quem faz é que precisa acompanhar o trabalho, e não como coisa de segunda.",
+"or": "ἐάν τίς τινος παρῇ ἔργου καιρόν, διόλλυται. […] οὐ γὰρ οἶμαι ἐθέλει τὸ πραττόμενον τὴν τοῦ πράττοντος σχολὴν περιμένειν, ἀλλʼ ἀνάγκη τὸν πράττοντα τῷ πραττομένῳ ἐπακολουθεῖν μὴ ἐν παρέργου μέρει.",
+"st": "ok"
+},
+"rb48": {
+"ref": "Regra de São Bento, cap. 48.1",
+"tr": "A ociosidade é inimiga da alma. Por isso, em horas certas os irmãos devem ocupar-se do trabalho das mãos e, em outras horas certas, da leitura.",
+"or": "Otiositas inimica est animæ, et ideo certis temporibus occupari debent fratres in labore manuum, certis iterum horis in lectione divina.",
+"st": "ok"
+},
+"epicteto4": {
+"ref": "Epicteto, Manual 4",
+"tr": "Quando estiveres para começar uma tarefa, lembra-te de que tipo de tarefa ela é. Se vais ao banho público, imagina o que acontece lá: gente que espirra água, que empurra, que xinga, que rouba. Assim começarás com mais firmeza. […] E o mesmo em cada tarefa.",
+"or": "ὅταν ἅπτεσθαί τινος ἔργου μέλλῃς, ὑπομίμνῃσκε σεαυτόν, ὁποῖόν ἐστι τὸ ἔργον. ἐὰν λουσόμενος ἀπίῃς, πρόβαλλε σεαυτῷ τὰ γινόμενα ἐν βαλανείῳ, τοὺς ἀπορραίνοντας, τοὺς ἐγκρουομένους, τοὺς λοιδοροῦντας, τοὺς κλέπτοντας. καὶ οὕτως ἀσφαλέστερον ἅψῃ τοῦ ἔργου […] καὶ ὡσαύτως ἐφʼ ἑκάστου ἔργου.",
+"st": "ok"
+},
+"epicteto5": {
+"ref": "Epicteto, Manual 5",
+"tr": "O que perturba as pessoas não são as coisas, mas as opiniões sobre as coisas.",
+"or": "ταράσσει τοὺς ἀνθρώπους οὐ τὰ πράγματα, ἀλλὰ τὰ περὶ τῶν πραγμάτων δόγματα.",
+"st": "ok"
+},
+"epicteto20": {
+"ref": "Epicteto, Manual 20",
+"tr": "Lembra-te: não é quem te xinga ou te bate que te ofende, mas a tua opinião de que estão te ofendendo. Quando alguém te irritar, sabe que foi o teu juízo que te irritou. Por isso, antes de tudo, tenta não ser arrastado pela primeira impressão: se ganhares tempo e um intervalo, mais facilmente te dominarás.",
+"or": "μέμνησο, ὅτι οὐχ ὁ λοιδορῶν ἢ ὁ τύπτων ὑβρίζει, ἀλλὰ τὸ δόγμα τὸ περὶ τούτων ὡς ὑβριζόντων. ὅταν οὖν ἐρεθίσῃ σέ τις, ἴσθι, ὅτι ἡ σή σε ὑπόληψις ἠρέθικε. τοιγαροῦν ἐν πρώτοις πειρῶ ὑπὸ τῆς φαντασίας μὴ συναρπασθῆναι· ἂν γὰρ ἅπαξ χρόνου καὶ διατριβῆς τύχῃς, ῥᾷον κρατήσεις σεαυτοῦ.",
+"st": "ok"
+},
+"ira": {
+"ref": "Sêneca, Sobre a ira III.12.4",
+"tr": "Ninguém adia a si mesmo, e no entanto o maior remédio da ira é o adiamento: que o primeiro fervor esmoreça e a névoa que pesa na mente baixe ou fique menos densa. Das coisas que te arrastavam de cabeça, algumas uma hora amansa, nem é preciso um dia; outras desaparecem por completo.",
+"or": "Nemo se differt; atqui maximum remedium irae dilatio est, ut primus eius feruor relanguescat et caligo quae premit mentem aut residat aut minus densa sit. Quaedam ex his quae te praecipitem ferebant hora, non tantum dies molliet, quaedam ex toto euanescent.",
+"st": "ok"
+},
+"horacio": {
+"ref": "Horácio, Arte poética 386–390",
+"tr": "Se um dia escreveres alguma coisa, que ela passe pelos ouvidos de um juiz como Mécio, pelos do teu pai e pelos meus, e fique guardada até o nono ano, com os pergaminhos dentro de casa: o que não publicaste, podes apagar; a palavra que saiu não sabe voltar.",
+"or": "Siquid tamen olim scripseris, in Maeci descendat iudicis auris et patris et nostras, nonumque prematur in annum membranis intus positis; delere licebit quod non edideris; nescit uox missa reuerti.",
+"st": "ok"
+},
+"marco2": {
+"ref": "Marco Aurélio, Meditações II.1",
+"tr": "Logo de manhã, dizer a si mesmo: vou encontrar um intrometido, um ingrato, um insolente, um trapaceiro, um invejoso, um egoísta. […] Não posso me irritar com quem é meu parente nem odiá-lo. Nascemos para trabalhar juntos, como os pés, as mãos, as pálpebras, as fileiras de dentes de cima e de baixo.",
+"or": "Ἕωθεν προλέγειν ἑαυτῷ· συντεύξομαι περιέργῳ, ἀχαρίστῳ, ὑβριστῇ, δολερῷ, βασκάνῳ, ἀκοινωνήτῳ […] οὔτε ὀργίζεσθαι τῷ συγγενεῖ δύναμαι οὔτε ἀπέχθεσθαι αὐτῷ. γεγόναμεν γὰρ πρὸς συνεργίαν ὡς πόδες, ὡς χεῖρες, ὡς βλέφαρα, ὡς οἱ στοῖχοι τῶν ἄνω καὶ κάτω ὀδόντων.",
+"st": "ok"
+},
+"quint8": {
+"ref": "Quintiliano, Instituição Oratória VIII.2.24",
+"tr": "Por isso, é preciso cuidar não de que o ouvinte possa entender, mas de que não possa de jeito nenhum deixar de entender.",
+"or": "Quare non ut intellegere possit sed ne omnino possit non intellegere curandum.",
+"st": "ok"
+},
+"ep75": {
+"ref": "Sêneca, Cartas 75.1",
+"tr": "Quero que minhas cartas sejam como seria a nossa conversa se estivéssemos sentados ou caminhando juntos: sem esforço e fáceis, sem nada de rebuscado nem de fingido.",
+"or": "Qualis sermo meus esset si una desideremus aut ambularemus, inlaboratus et facilis, tales esse epistulas meas volo, quae nihil habent accersitum nec fictum.",
+"st": "ok"
+},
+"ep2": {
+"ref": "Sêneca, Cartas 2.2",
+"tr": "Quem está em toda parte não está em lugar nenhum.",
+"or": "Nusquam est qui ubique est.",
+"st": "ok"
+},
+"ep56": {
+"ref": "Sêneca, Cartas 56.1",
+"tr": "Que eu morra se o silêncio é tão necessário para estudar quanto parece. Olha: um barulho de todo tipo ressoa à minha volta. Moro bem em cima de um banho público.",
+"or": "Peream si est tam necessarium quam videtur silentium in studia seposito. Ecce undique me varius clamor circumsonat: supra ipsum balneum habito.",
+"st": "ok"
+},
+"quint11": {
+"ref": "Quintiliano XI.3.19–20",
+"tr": "Os bens da voz, como os de tudo, crescem com o cuidado e diminuem com o descuido ou a ignorância. […] Firmeza do corpo, que a caminhada, as massagens e a digestão fácil, isto é, comer com moderação, garantem; além disso, a garganta sã, isto é, macia e lisa.",
+"or": "Augentur autem sicut omnium, ita vocis quoque bona cura, neglegentia vel inscitia minuuntur. […] firmitas corporis […] quod ambulatio, unctio, […] facilis ciborum digestio, id est frugalitas, praestat: praeterea ut sint fauces integrae, id est molles ac leves.",
+"st": "ok"
+},
+"tranq": {
+"ref": "Sêneca, Sobre a tranquilidade da alma 17.4–5",
+"tr": "A mente não deve ficar sempre na mesma tensão; é preciso chamá-la para a brincadeira. Sócrates não tinha vergonha de brincar com as crianças. […] É preciso dar descanso ao espírito: descansado, ele se levanta melhor e mais vivo. Assim como não se deve forçar os campos férteis, porque uma fecundidade nunca interrompida logo os esgota, o trabalho sem pausa quebra o ímpeto do espírito.",
+"or": "Nec in eadem intentione aequaliter retinenda mens est, sed ad iocos deuocanda. Cum puerulis Socrates ludere non erubescebat […] Danda est animis remissio: meliores acrioresque requieti surgent. Vt fertilibus agris non est imperandum (cito enim illos exhauriet numquam intermissa fecunditas), ita animorum impetus assiduus labor franget.",
+"st": "ok"
+},
+"exodo": {
+"ref": "Êxodo 20:9–10 e Deuteronômio 5:14–15",
+"tr": "Seis dias trabalharás e farás toda a tua obra, mas o sétimo dia é de descanso: não farás trabalho nenhum, nem tu, nem teu filho, nem tua filha, nem teu servo, nem tua serva, nem teu animal, nem o estrangeiro que mora contigo. (Deuteronômio:) Para que teu servo e tua serva descansem como tu. Lembra-te de que foste servo na terra do Egito.",
+"or": "שֵׁשֶׁת יָמִים תַּעֲבֹד וְעָשִׂיתָ כׇּל־מְלַאכְתֶּךָ … לְמַעַן יָנוּחַ עַבְדְּךָ וַאֲמָתְךָ כָּמוֹךָ׃ וְזָכַרְתָּ כִּי־עֶבֶד הָיִיתָ בְּאֶרֶץ מִצְרַיִם",
+"st": "ok"
+},
+"brev": {
+"ref": "Sêneca, Sobre a brevidade da vida 2.4",
+"tr": "Ninguém se reclama para si; um se gasta no outro.",
+"or": "nemo se sibi uindicat, alius in alium consumitur.",
+"st": "ok"
+},
+"lafargue": {
+"ref": "Lafargue, O direito à preguiça, cap. I",
+"tr": "Uma estranha loucura domina as classes trabalhadoras […]: o amor ao trabalho, a paixão furiosa pelo trabalho.",
+"or": "",
+"st": "tr"
+},
+"ep7": {
+"ref": "Sêneca, Cartas 7.8",
+"tr": "Isso é recíproco: as pessoas aprendem enquanto ensinam.",
+"or": "Mutuo ista fiunt, et homines dum docent discunt.",
+"st": "ok"
+},
+"analectos": {
+"ref": "Confúcio, Analectos 15.29",
+"tr": "O Mestre disse: errar e não corrigir, isso sim é errar.",
+"or": "子曰：「過而不改，是謂過矣。」",
+"st": "ok"
+},
+"epicteto17": {
+"ref": "Epicteto, Manual 17",
+"tr": "Lembra-te de que és ator de uma peça como o autor a quiser. […] O que é teu é isto: representar bem o papel que te foi dado; escolhê-lo cabe a outro.",
+"or": "μέμνησο, ὅτι ὑποκριτὴς εἶ δράματος, οἵου ἂν θέλῃ ὁ διδάσκαλος […] σὸν γὰρ τοῦτʼ ἔστι, τὸ δοθὲν ὑποκρίνασθαι πρόσωπον καλῶς· ἐκλέξασθαι δʼ αὐτὸ ἄλλου.",
+"st": "ok"
+},
+"ecl9": {
+"ref": "Eclesiastes 9:10",
+"tr": "Tudo o que a tua mão encontrar para fazer, faze-o com a tua força.",
+"or": "כֹּל אֲשֶׁר תִּמְצָא יָדְךָ לַעֲשׂוֹת בְּכֹחֲךָ עֲשֵׂה",
+"st": "ok"
+},
+"rb35": {
+"ref": "Regra de São Bento, cap. 35.1–2 e 35.7–11",
+"tr": "Os irmãos sirvam uns aos outros, e ninguém seja dispensado da cozinha, a não ser por doença ou por estar ocupado com algo de grande utilidade. […] Aos mais fracos se dê ajuda, para que não façam isso com tristeza. […] Quem termina a sua semana faz a limpeza no sábado. […] Devolve ao celeireiro, limpos e inteiros, os utensílios do seu serviço, e o celeireiro os entrega a quem começa, para saber o que dá e o que recebe.",
+"or": "Fratres sibi invicem serviant, ut nullus excusetur a coquinæ officio, nisi aut ægritudo aut in causa gravis utilitatis quis occupatus fuerit […] Inbecillibus autem procurentur solacia, ut non cum tristitia hoc faciant […] Egressurus de septimana, sabbato munditias faciat. […] Vasa ministerii sui munda et sana cellarario reconsignet; qui cellararius item intranti consignet, ut sciat quod dat aut quod recipit.",
+"st": "ok"
+},
+"ecl4": {
+"ref": "Eclesiastes 4:9–10",
+"tr": "Melhor dois que um, porque o trabalho deles rende mais. Se um cair, o outro levanta o companheiro; mas ai de quem está sozinho e cai, sem ninguém para levantá-lo.",
+"or": "טוֹבִים הַשְּׁנַיִם מִן־הָאֶחָד אֲשֶׁר יֵשׁ־לָהֶם שָׂכָר טוֹב בַּעֲמָלָם׃ כִּי אִם־יִפֹּלוּ הָאֶחָד יָקִים אֶת־חֲבֵרוֹ וְאִילוֹ הָאֶחָד שֶׁיִּפּוֹל וְאֵין שֵׁנִי לַהֲקִימוֹ׃",
+"st": "ok"
+},
+"kropotkin": {
+"ref": "Kropotkin, Ajuda mútua (1902), cap. I",
+"tr": "A ajuda mútua é uma lei da natureza tanto quanto a luta.",
+"or": "Mutual aid is as much a law of nature as mutual struggle […]",
+"st": "ok"
+},
+"rb53": {
+"ref": "Regra de São Bento, cap. 53.1–2",
+"tr": "Todos os hóspedes que chegam sejam recebidos como o próprio Cristo […], e a todos se dê a honra devida, sobretudo aos de casa e aos peregrinos. Na versão leiga do app: quem chega é alguém que importa.",
+"or": "Omnes supervenientes hospites tamquam Christus suscipiantur […] Et omnibus congruus honor exhibeatur, maxime domesticis fidei et peregrinis.",
+"st": "ok"
+},
+"marco5": {
+"ref": "Marco Aurélio V.6",
+"tr": "O cavalo que correu, o cão que farejou, a abelha que fez mel: e quem fez o bem não sai anunciando, passa para a próxima coisa, como a videira que na estação volta a dar uva.",
+"or": "ἵππος δραμών, κύων ἰχνεύσας, μέλισσα μέλι ποιήσασα, ἄνθρωπος δ’ εὖ ποιήσας οὐκ ἐπιβοᾶται, ἀλλὰ μεταβαίνει ἐφ’ ἕτερον, ὡς ἄμπελος ἐπὶ τὸ πάλιν ἐν τῇ ὥρᾳ τὸν βότρυν ἐνεγκεῖν.",
+"st": "ok"
+},
+"rb31": {
+"ref": "Regra de São Bento, cap. 31.10–11",
+"tr": "Olhe para todos os utensílios e bens da casa como se fossem os vasos sagrados do altar. Não considere nada sem importância.",
+"or": "Omnia vasa monasterii cunctamque substantiam ac si altaris vasa sacrata conspiciat. Nihil ducat neglegendum.",
+"st": "ok"
+},
+"rb32": {
+"ref": "Regra de São Bento, cap. 32.1–3",
+"tr": "Para as ferramentas, as roupas e as demais coisas da casa, o abade escolha irmãos de confiança e entregue a cada um o que for útil, para guardar e recolher. Que ele tenha uma lista dessas coisas, para que, quando os irmãos se revezam nessas tarefas, saiba o que entrega e o que recebe.",
+"or": "Substantia monasterii in ferramentis vel vestibus seu quibuslibet rebus prævideat abbas fratres de quorum vita et moribus securus sit; et eis singula, ut utile iudicaverit, consignet custodienda atque recolligenda. Ex quibus abbas brevem teneat, ut dum sibi in ipsa adsignata fratres vicissim succedunt, sciat quid dat aut quid recipit.",
+"st": "ok"
+},
+"rb57": {
+"ref": "Regra de São Bento, cap. 57.1–3",
+"tr": "Se houver artesãos na casa, que exerçam seus ofícios com toda a humildade. Se algum deles se envaidecer do que sabe do ofício, achando que com isso traz proveito à casa, seja afastado do ofício e não volte a ele, a não ser que, depois de se humilhar, o abade o mande de volta.",
+"or": "Artifices si sunt in monasterio cum omni humilitate faciant ipsas artes […] Quod si aliquis ex eis extollitur pro scientiæ artis suæ, eo quod videatur aliquid conferre monasterio, hic talis erigatur ab ipsa arte et denuo per eam non transeat, nisi forte humiliato ei iterum abbas iubeat.",
+"st": "ok"
+},
+"rb3": {
+"ref": "Regra de São Bento, cap. 3.1–3",
+"tr": "Sempre que houver algo importante na casa, o abade convoque toda a comunidade e diga ele mesmo do que se trata. Ouvindo o conselho dos irmãos, pondere consigo e faça o que julgar mais útil. Mandamos chamar todos ao conselho porque muitas vezes o Senhor revela ao mais jovem o que é melhor.",
+"or": "Quotiens aliqua præcipua sunt in monasterio, convocet abbas omnem congregationem et dicat ipse unde agitur. Et audiens consilium fratrum tractet apud se et quod utilius iudicaverit faciat. Ideo autem omnes ad consilium vocari diximus, quia sæpe iuniori Dominus revelat quod melius est.",
+"st": "ok"
+},
+"bakunin": {
+"ref": "Bakunin, Deus e o Estado (1882)",
+"tr": "Quer dizer que rejeito toda autoridade? Longe de mim. Em matéria de botas, recorro à autoridade do sapateiro; para casas, canais ou ferrovias, consulto a do arquiteto ou do engenheiro. […] Mas não deixo que o sapateiro, o arquiteto ou o sábio me imponham sua autoridade. Eu os escuto livremente, com todo o respeito que merecem sua inteligência, seu caráter e seu saber, reservando sempre o meu direito incontestável de crítica e de censura.",
+"or": "Does it follow that I reject all authority? Far from me such a thought. In the matter of boots, I refer to the authority of the bootmaker; concerning houses, canals, or railroads, I consult that of the architect or engineer. […] But I allow neither the bootmaker nor the architect nor the savant to impose his authority upon me. I listen to them freely and with all the respect merited by their intelligence, their character, their knowledge, reserving always my incontestable right of criticism and censure.",
+"st": "tr"
+},
+"morris": {
+"ref": "Morris, \"Trabalho útil versus labuta inútil\" (1884)",
+"tr": "Qual é a esperança que, quando está presente no trabalho, faz que ele valha a pena? É tríplice, penso: esperança de descanso, esperança de produto, esperança de prazer no próprio trabalho.",
+"or": "What is the nature of the hope which, when it is present in work, makes it worth doing? It is threefold, I think — hope of rest, hope of product, hope of pleasure in the work itself.",
+"st": "ok"
+},
+"ddj17": {
+"ref": "Daodejing 17",
+"tr": "O melhor dirigente é aquele de quem os de baixo só sabem que existe. Abaixo dele, o que é amado e elogiado; abaixo, o que é temido; abaixo, o que é desprezado. Quem não confia o bastante não recebe confiança. Sem pressa, ele poupa as palavras: feita a obra, cumprida a tarefa, todos dizem: \"fomos nós mesmos\".",
+"or": "太上，下知有之；其次，親而譽之；其次，畏之；其次，侮之。信不足焉，有不信焉。悠兮其貴言，功成事遂，百姓皆謂：我自然。",
+"st": "ok"
+},
+"montaigne": {
+"ref": "Montaigne, Ensaios I.26",
+"tr": "Eu queria que se tivesse cuidado em escolher para ele um guia que tivesse a cabeça mais bem-feita do que bem cheia; que se exigisse as duas coisas, mas mais os costumes e o entendimento do que a ciência.",
+"or": "je voudrois aussi qu'on fut soigneux de luy choisir un conducteur qui eust plustost la teste bien faicte que bien pleine, et qu'on y requit tous les deux, mais plus les meurs et l'entendement que la science",
+"st": "ok"
+},
+"verba": {
+"ref": "Provérbio latino",
+"tr": "As palavras voam; o escrito permanece.",
+"or": "Verba volant, scripta manent.",
+"st": "ok"
+}
 };
+const TRILHAS = [{"id": "T01", "nome": "Organizar o dia", "aviso": null, "fichas": [{"id": "T01-A1", "trilha": "T01", "degrau": "A", "nome": "Três coisas", "resumo": "Escreva no máximo três coisas que, feitas, tornam o dia bem trabalhado", "dia": "Fazer a primeira antes de abrir as mensagens.", "noite": ["Quantas saíram?", "O que atrapalhou?"], "peca": {"tipo": "lista", "nome": "Três coisas"}, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Três coisas", "corpo": "Escreva no máximo três coisas que, feitas, tornam o dia bem trabalhado.", "itens": []}, {"t": "campos", "titulo": "Três coisas", "campos": [{"k": "c0", "r": "A primeira"}, {"k": "c1", "r": "A segunda"}, {"k": "c2", "r": "A terceira"}]}]}, {"id": "T01-A2", "trilha": "T01", "degrau": "A", "nome": "A hora certa", "resumo": "Qual tarefa só cabe hoje, ou só cabe num certo momento (antes de alguém sair, enquanto a máquina está livre, com a cabeça fresca)?", "dia": "Fazê-la naquele momento.", "noite": ["Se tivesse deixado passar, o que teria se perdido?"], "peca": null, "texto": "rep", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "A hora certa", "corpo": "Qual tarefa só cabe hoje, ou só cabe num certo momento (antes de alguém sair, enquanto a máquina está livre, com a cabeça fresca)?", "itens": []}]}, {"id": "T01-O1", "trilha": "T01", "degrau": "O", "nome": "Blocos", "resumo": "Divida o dia em dois ou três blocos de trabalho concentrado e, entre eles, janelas para mensagens e pedidos", "dia": "Cumprir pelo menos um bloco de 45 a 90 minutos.", "noite": ["O bloco resistiu?", "Quem o interrompeu?"], "peca": {"tipo": "lista", "nome": "Meu dia em blocos"}, "texto": "rb48", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Blocos", "corpo": "Divida o dia em dois ou três blocos de trabalho concentrado e, entre eles, janelas para mensagens e pedidos.", "itens": []}, {"t": "campos", "titulo": "Meus blocos", "campos": [{"k": "c0", "r": "Blocos e janelas de hoje", "linhas": 4}]}]}, {"id": "T01-O2", "trilha": "T01", "degrau": "O", "nome": "A semana numa folha", "resumo": "Despeje tudo o que há para a semana", "dia": "A cada fim de dia, riscar e mover o que sobrou.", "noite": ["O que ficou para a outra semana, e por quê?"], "peca": {"tipo": "lista", "nome": "Minha semana"}, "texto": "xenofonte", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "A semana numa folha", "corpo": "Despeje tudo o que há para a semana. Separe por dia e marque o que alguém está esperando.", "itens": []}, {"t": "triagem", "k": "tri", "titulo": "A semana", "intro": "Tudo o que há para a semana, um item por linha.", "cols": ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Depois"]}]}, {"id": "T01-M1", "trilha": "T01", "degrau": "M", "nome": "Planejar junto", "resumo": "Ofereça a um colega que está atolado dez minutos para montar com ele as três coisas do dia dele", "dia": "Fazer e não assumir o trabalho dele.", "noite": ["O que você aprendeu vendo o dia de outra pessoa?"], "peca": null, "texto": "ep7", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Planejar junto", "corpo": "Ofereça a um colega que está atolado dez minutos para montar com ele as três coisas do dia dele.", "itens": []}]}, {"id": "T01-M2", "trilha": "T01", "degrau": "M", "nome": "Entregar o dia", "resumo": "Prepare uma passagem para que alguém possa cobrir você por um dia", "dia": "Pedir que a pessoa leia e pergunte o que não entendeu.", "noite": ["O que só estava na sua cabeça?"], "peca": {"tipo": "modelo", "nome": "Passagem"}, "texto": "rb35", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Entregar o dia", "corpo": "Prepare uma passagem para que alguém possa cobrir você por um dia: o que está em andamento, onde está cada coisa, o que não pode esperar, a quem perguntar.", "itens": []}, {"t": "campos", "titulo": "Passagem", "campos": [{"k": "c0", "r": "Escreva aqui", "linhas": 4}]}]}]}, {"id": "T02", "nome": "Conversas difíceis", "aviso": null, "fichas": [{"id": "T02-A1", "trilha": "T02", "degrau": "A", "nome": "Uma frase", "resumo": "Escolha um incômodo pequeno", "dia": "Dizer a frase numa conversa pequena.", "noite": ["A frase coube?", "O que você acrescentou sem precisar?"], "peca": null, "texto": "epicteto4", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Uma frase", "corpo": "Escolha um incômodo pequeno. Transforme-o num pedido de uma frase só: \"Preciso que…\" ou \"Você pode…?\"", "itens": []}, {"t": "campos", "titulo": "Uma frase", "campos": [{"k": "c0", "r": "O incômodo"}, {"k": "c1", "r": "O pedido, em uma frase"}]}]}, {"id": "T02-A2", "trilha": "T02", "degrau": "A", "nome": "Dizer não", "resumo": "Ensaie em voz alta três formas", "dia": "Usar uma delas.", "noite": ["Qual foi a mais difícil de dizer?"], "peca": {"tipo": "roteiro", "nome": "Meus nãos"}, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Dizer não", "corpo": "Ensaie em voz alta três formas.", "itens": ["\"Não.\"", "\"Agora não; posso em tal dia.\"", "\"Posso, se tirarmos tal coisa.\""]}, {"t": "campos", "titulo": "Meus nãos", "campos": [{"k": "c0", "r": "\"Não.\""}, {"k": "c1", "r": "\"Agora não; posso em tal dia.\""}, {"k": "c2", "r": "\"Posso, se tirarmos tal coisa.\""}]}, {"t": "ensaio", "titulo": "Ensaio em voz alta", "seg": 120, "frase": "Diga em voz alta o que você preparou. Depois, de novo, mais curto."}]}, {"id": "T02-O1", "trilha": "T02", "degrau": "O", "nome": "Pedir", "resumo": "Prepare um pedido maior (prazo, ajuda, reconhecimento, aumento) em quatro campos", "dia": "Marcar a conversa (não precisa ser hoje).", "noite": ["O que ainda falta no roteiro?"], "peca": {"tipo": "roteiro", "nome": "Pedido"}, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Pedir", "corpo": "Prepare um pedido maior (prazo, ajuda, reconhecimento, aumento) em quatro campos. Ensaie duas vezes, a segunda mais curta.", "itens": ["O que peço", "Por que é justo (só fatos)", "O que ofereço", "O mínimo que aceito"]}, {"t": "campos", "titulo": "Pedido", "campos": [{"k": "c0", "r": "O que peço"}, {"k": "c1", "r": "Por que é justo (só fatos)"}, {"k": "c2", "r": "O que ofereço"}, {"k": "c3", "r": "O mínimo que aceito"}]}, {"t": "ensaio", "titulo": "Ensaio em voz alta", "seg": 120, "frase": "Diga em voz alta o que você preparou. Depois, de novo, mais curto."}]}, {"id": "T02-O2", "trilha": "T02", "degrau": "O", "nome": "Receber crítica", "resumo": "Combine consigo", "dia": "Pedir uma crítica a alguém que entende do seu trabalho.", "noite": ["O que serviu?", "Até onde aquela pessoa sabia do assunto?"], "peca": null, "texto": "plinio", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Receber crítica", "corpo": "Combine consigo.", "itens": ["Escutar até o fim", "Pedir um exemplo concreto", "Separar o que é do ofício do que não é", "Agradecer o que serve"]}]}, {"id": "T02-M1", "trilha": "T02", "degrau": "M", "nome": "Dar crítica", "resumo": "Prepare uma crítica em três partes", "dia": "Dar a crítica a quem pediu ou precisa.", "noite": ["A pessoa saiu sabendo o que fazer?"], "peca": null, "texto": "marco2", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Dar crítica", "corpo": "Prepare uma crítica em três partes: o fato, o efeito, o pedido. Nada sobre a pessoa, só sobre o que foi feito.", "itens": []}, {"t": "campos", "titulo": "Dar crítica", "campos": [{"k": "c0", "r": "O fato"}, {"k": "c1", "r": "O efeito"}, {"k": "c2", "r": "O pedido"}]}, {"t": "ensaio", "titulo": "Ensaio em voz alta", "seg": 120, "frase": "Diga em voz alta o que você preparou. Depois, de novo, mais curto."}]}, {"id": "T02-M2", "trilha": "T02", "degrau": "M", "nome": "Mediar", "resumo": "Se duas pessoas estão travadas numa conversa, ofereça-se para conduzir", "dia": "Fazer, se aceitarem.", "noite": ["Você conseguiu não tomar partido?"], "peca": null, "texto": null, "mutirao": "M9", "liga": null, "telas": [{"t": "texto", "titulo": "Mediar", "corpo": "Se duas pessoas estão travadas numa conversa, ofereça-se para conduzir. Cada uma diz o que viu e o que precisa; você só repete e organiza.", "itens": []}]}]}, {"id": "T03", "nome": "Escrita de trabalho", "aviso": null, "fichas": [{"id": "T03-A1", "trilha": "T03", "degrau": "A", "nome": "Uma coisa por mensagem", "resumo": "Reescreva uma mensagem recente com assunto claro, um pedido só e prazo", "dia": "Mandar as mensagens do dia assim.", "noite": ["Alguma voltou com dúvida?"], "peca": {"tipo": "modelo", "nome": "Pedido por escrito"}, "texto": "quint8", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Uma coisa por mensagem", "corpo": "Reescreva uma mensagem recente com assunto claro, um pedido só e prazo.", "itens": []}, {"t": "campos", "titulo": "Pedido por escrito", "campos": [{"k": "c0", "r": "Assunto"}, {"k": "c1", "r": "O pedido"}, {"k": "c2", "r": "Prazo"}]}]}, {"id": "T03-A2", "trilha": "T03", "degrau": "A", "nome": "A primeira linha diz tudo", "resumo": "Pegue um texto seu e ponha a conclusão ou o pedido na primeira linha", "dia": "Escrever assim tudo o que for mandar.", "noite": ["Quem leu só a primeira linha entendeu?"], "peca": null, "texto": "ep75", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "A primeira linha diz tudo", "corpo": "Pegue um texto seu e ponha a conclusão ou o pedido na primeira linha.", "itens": []}]}, {"id": "T03-O1", "trilha": "T03", "degrau": "O", "nome": "Encurtar", "resumo": "Corte um texto seu pela metade sem perder nada necessário", "dia": "Mandar a versão curta.", "noite": ["O que você cortou e ninguém sentiu falta?"], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Encurtar", "corpo": "Corte um texto seu pela metade sem perder nada necessário.", "itens": []}]}, {"id": "T03-O2", "trilha": "T03", "degrau": "O", "nome": "Ata em cinco linhas", "resumo": "Prepare o modelo", "dia": "Fazer a ata de uma reunião e mandar no mesmo dia.", "noite": ["Alguém corrigiu alguma linha?"], "peca": {"tipo": "modelo", "nome": "Ata"}, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Ata em cinco linhas", "corpo": "Prepare o modelo: o que foi decidido · quem faz · até quando · o que ficou pendente · próximo encontro.", "itens": []}, {"t": "campos", "titulo": "Ata", "campos": [{"k": "c0", "r": "O que foi decidido"}, {"k": "c1", "r": "Quem faz"}, {"k": "c2", "r": "Até quando"}, {"k": "c3", "r": "O que ficou pendente"}, {"k": "c4", "r": "Próximo encontro"}]}]}, {"id": "T03-M1", "trilha": "T03", "degrau": "M", "nome": "Revisar o texto de alguém", "resumo": "Ofereça revisão a quem pediu", "dia": "Devolver.", "noite": ["Você resistiu a reescrever do seu jeito?"], "peca": null, "texto": "horacio", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Revisar o texto de alguém", "corpo": "Ofereça revisão a quem pediu. Faça três marcações: o que está claro, onde você tropeçou, um corte possível.", "itens": []}]}, {"id": "T03-M2", "trilha": "T03", "degrau": "M", "nome": "Escrever o manual", "resumo": "Escreva as instruções de uma tarefa sua para que outra pessoa consiga fazê-la sozinha", "dia": "Testar: a pessoa segue o manual e você só observa.", "noite": ["Onde ela parou?"], "peca": {"tipo": "modelo", "nome": "Manual de…"}, "texto": "rb32", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Escrever o manual", "corpo": "Escreva as instruções de uma tarefa sua para que outra pessoa consiga fazê-la sozinha.", "itens": []}, {"t": "campos", "titulo": "Manual de…", "campos": [{"k": "c0", "r": "Escreva aqui", "linhas": 4}]}]}]}, {"id": "T04", "nome": "Atenção", "aviso": null, "fichas": [{"id": "T04-A1", "trilha": "T04", "degrau": "A", "nome": "Um lugar só", "resumo": "Escolha uma tarefa", "dia": "Fazer um bloco.", "noite": ["Quantas vezes a mão foi procurar outra coisa?"], "peca": null, "texto": "ep2", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Um lugar só", "corpo": "Escolha uma tarefa. Feche o resto (abas, telefone virado, porta) por 25 minutos.", "itens": []}, {"t": "bloco", "min": 25, "titulo": "Vinte e cinco minutos"}]}, {"id": "T04-A2", "trilha": "T04", "degrau": "A", "nome": "A lista das interrupções", "resumo": "Deixe um papel ao lado", "dia": "Anotar cada interrupção (de fora ou de dentro) em vez de atendê-la na hora, quando der.", "noite": ["Contar.", "Quantas eram urgentes de verdade?"], "peca": null, "texto": "ep56", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "A lista das interrupções", "corpo": "Deixe um papel ao lado.", "itens": []}]}, {"id": "T04-O1", "trilha": "T04", "degrau": "O", "nome": "Janelas de mensagem", "resumo": "Escolha horários fixos para ver mensagens (por exemplo 10h, 13h, 16h) e avise quem precisa saber", "dia": "Cumprir.", "noite": ["Algo se perdeu por esperar?"], "peca": {"tipo": "acordo", "nome": "Minhas janelas"}, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Janelas de mensagem", "corpo": "Escolha horários fixos para ver mensagens (por exemplo 10h, 13h, 16h) e avise quem precisa saber.", "itens": []}, {"t": "campos", "titulo": "Minhas janelas", "campos": [{"k": "c0", "r": "Minhas janelas", "linhas": 4}]}]}, {"id": "T04-O2", "trilha": "T04", "degrau": "O", "nome": "Atenção sem força", "resumo": "Quando travar num problema, passe três minutos só olhando para ele, sem tentar resolver, sem apertar a testa", "dia": "Usar uma vez.", "noite": ["Apareceu algo que o esforço não tinha dado?"], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Atenção sem força", "corpo": "Quando travar num problema, passe três minutos só olhando para ele, sem tentar resolver, sem apertar a testa. Depois anote o que apareceu.", "itens": []}]}, {"id": "T04-M1", "trilha": "T04", "degrau": "M", "nome": "Reunião com fim", "resumo": "Proponha uma reunião com pauta, hora para terminar e decisão escrita", "dia": "Conduzir.", "noite": ["Terminou na hora?", "Saiu decisão?"], "peca": null, "texto": null, "mutirao": "M3", "liga": null, "telas": [{"t": "texto", "titulo": "Reunião com fim", "corpo": "Proponha uma reunião com pauta, hora para terminar e decisão escrita.", "itens": []}]}, {"id": "T04-M2", "trilha": "T04", "degrau": "M", "nome": "Proteger a atenção do outro", "resumo": "Combine com um colega um horário em que um não interrompe o outro", "dia": "Cumprir dos dois lados.", "noite": ["Valeu?"], "peca": null, "texto": "ecl4", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Proteger a atenção do outro", "corpo": "Combine com um colega um horário em que um não interrompe o outro.", "itens": []}]}]}, {"id": "T05", "nome": "Corpo e voz", "aviso": "São cuidados gerais; dor que persiste é assunto para um profissional de saúde.", "fichas": [{"id": "T05-A1", "trilha": "T05", "degrau": "A", "nome": "Pausa de dois minutos", "resumo": "Combine uma pausa a cada bloco", "dia": "Fazer as pausas (o app pode dar um sinal discreto).", "noite": ["Como o corpo chegou ao fim do dia?"], "peca": null, "texto": "tranq", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Pausa de dois minutos", "corpo": "Combine uma pausa a cada bloco: levantar, olhar longe por 20 segundos, soltar os ombros, beber água.", "itens": []}, {"t": "guiada", "rotina": "pausa"}]}, {"id": "T05-A2", "trilha": "T05", "degrau": "A", "nome": "Aquecer a voz", "resumo": "Respiração baixa, bocejos, lábios vibrando, uma sirene suave do grave ao agudo, uma frase dita devagar", "dia": "Antes da primeira fala longa.", "noite": ["Como está a garganta?"], "peca": null, "texto": "quint11", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Aquecer a voz", "corpo": "Respiração baixa, bocejos, lábios vibrando, uma sirene suave do grave ao agudo, uma frase dita devagar.", "itens": []}, {"t": "ensaio", "titulo": "Ensaio em voz alta", "seg": 120, "frase": "Diga em voz alta o que você preparou. Depois, de novo, mais curto."}, {"t": "guiada", "rotina": "voz"}]}, {"id": "T05-O1", "trilha": "T05", "degrau": "O", "nome": "O posto de trabalho", "resumo": "Confira altura, luz, alcance e o que você segura mais", "dia": "Ajustar uma coisa.", "noite": ["Onde dói no fim do dia?", "Anotar por uma semana."], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "O posto de trabalho", "corpo": "Confira altura, luz, alcance e o que você segura mais.", "itens": []}, {"t": "triagem", "k": "tri", "titulo": "Inventário", "intro": "Um item por linha.", "cols": ["ok", "consertar", "falta"]}]}, {"id": "T05-O2", "trilha": "T05", "degrau": "O", "nome": "A voz que dura", "resumo": "Num dia de muita fala, planeje água à mão, pausas, falar mais baixo e usar o silêncio para chamar atenção", "dia": "Cumprir.", "noite": ["A voz chegou inteira?"], "peca": null, "texto": "quint11", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "A voz que dura", "corpo": "Num dia de muita fala, planeje água à mão, pausas, falar mais baixo e usar o silêncio para chamar atenção.", "itens": []}]}, {"id": "T05-M1", "trilha": "T05", "degrau": "M", "nome": "Pausa coletiva", "resumo": "Proponha a colegas uma pausa de três minutos juntos", "dia": "Puxar a pausa.", "noite": ["Alguém pediu para repetir?"], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Pausa coletiva", "corpo": "Proponha a colegas uma pausa de três minutos juntos.", "itens": []}]}, {"id": "T05-M2", "trilha": "T05", "degrau": "M", "nome": "Ensinar um cuidado", "resumo": "Escolha um cuidado que funciona para você (postura, voz, pausa)", "dia": "Mostrar a alguém que precisa, sem sermão.", "noite": ["A pessoa usou?"], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Ensinar um cuidado", "corpo": "Escolha um cuidado que funciona para você (postura, voz, pausa).", "itens": []}]}]}, {"id": "T06", "nome": "Limites e descanso", "aviso": null, "fichas": [{"id": "T06-A1", "trilha": "T06", "degrau": "A", "nome": "Hora de parar", "resumo": "Defina a hora de terminar hoje", "dia": "Fechar a oficina (P7) nessa hora.", "noite": ["O que tentou te segurar?"], "peca": null, "texto": "exodo", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Hora de parar", "corpo": "Defina a hora de terminar hoje.", "itens": []}]}, {"id": "T06-A2", "trilha": "T06", "degrau": "A", "nome": "O mapa da disponibilidade", "resumo": "Anote em que horários você responde trabalho fora do expediente", "dia": "Escolher uma faixa sem resposta.", "noite": ["Alguém precisou mesmo?"], "peca": {"tipo": "mapa", "nome": "Quando estou disponível"}, "texto": "brev", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "O mapa da disponibilidade", "corpo": "Anote em que horários você responde trabalho fora do expediente.", "itens": []}, {"t": "campos", "titulo": "O mapa da disponibilidade", "campos": [{"k": "c0", "r": "Horários em que respondo fora do expediente", "linhas": 3}, {"k": "c1", "r": "A faixa em que não vou responder"}]}]}, {"id": "T06-O1", "trilha": "T06", "degrau": "O", "nome": "O extra", "resumo": "Prepare como recusar ou negociar um trabalho extra", "dia": "Usar quando vier.", "noite": ["O que aconteceu?"], "peca": null, "texto": null, "mutirao": null, "liga": "T02-A2", "telas": [{"t": "texto", "titulo": "O extra", "corpo": "Prepare como recusar ou negociar um trabalho extra: o que já está na mesa, o que sairia para caber o novo, a contraproposta.", "itens": []}, {"t": "campos", "titulo": "O extra", "campos": [{"k": "c0", "r": "O que já está na mesa"}, {"k": "c1", "r": "O que sairia para caber o novo"}, {"k": "c2", "r": "A contraproposta"}]}, {"t": "ensaio", "titulo": "Ensaio em voz alta", "seg": 120, "frase": "Diga em voz alta o que você preparou. Depois, de novo, mais curto."}]}, {"id": "T06-O2", "trilha": "T06", "degrau": "O", "nome": "A folga de verdade", "resumo": "Planeje um dia sem trabalho", "dia": "A folga.", "noite": ["Você checou o trabalho?", "Quantas vezes?"], "peca": null, "texto": "exodo", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "A folga de verdade", "corpo": "Planeje um dia sem trabalho: o aviso prévio, a mensagem automática, quem cobre o quê e o que você vai fazer em vez de trabalhar.", "itens": []}]}, {"id": "T06-M1", "trilha": "T06", "degrau": "M", "nome": "O descanso do outro", "resumo": "Não mande mensagem de trabalho fora do horário de ninguém; agende o envio", "dia": "Cumprir.", "noite": ["Quantas mensagens você segurou?"], "peca": null, "texto": "exodo", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "O descanso do outro", "corpo": "Não mande mensagem de trabalho fora do horário de ninguém; agende o envio.", "itens": []}]}, {"id": "T06-M2", "trilha": "T06", "degrau": "M", "nome": "O acordo de horários", "resumo": "Proponha à equipe um combinado sobre horários de resposta", "dia": "Levar à conversa.", "noite": ["O que ficou combinado?"], "peca": null, "texto": "lafargue", "mutirao": "M5", "liga": null, "telas": [{"t": "texto", "titulo": "O acordo de horários", "corpo": "Proponha à equipe um combinado sobre horários de resposta.", "itens": []}]}]}, {"id": "T07", "nome": "Aprender e mudar", "aviso": null, "fichas": [{"id": "T07-A1", "trilha": "T07", "degrau": "A", "nome": "Copiar um bom", "resumo": "Escolha um trabalho bem-feito de outra pessoa do seu ofício e estude um detalhe dele", "dia": "Reproduzir esse detalhe no seu trabalho.", "noite": ["O que você só entendeu ao copiar?"], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Copiar um bom", "corpo": "Escolha um trabalho bem-feito de outra pessoa do seu ofício e estude um detalhe dele.", "itens": []}]}, {"id": "T07-A2", "trilha": "T07", "degrau": "A", "nome": "Uma pergunta por dia", "resumo": "Anote uma dúvida do ofício", "dia": "Perguntar a quem sabe.", "noite": ["A resposta, em uma linha."], "peca": {"tipo": "lista", "nome": "Perguntas e respostas"}, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Uma pergunta por dia", "corpo": "Anote uma dúvida do ofício.", "itens": []}, {"t": "campos", "titulo": "Perguntas e respostas", "campos": [{"k": "c0", "r": "Perguntas e respostas", "linhas": 4}]}]}, {"id": "T07-O1", "trilha": "T07", "degrau": "O", "nome": "Quatro semanas para uma ferramenta nova", "resumo": "Escolha uma ferramenta ou técnica nova e escreva uma linha por dia de prática, durante quatro semanas", "dia": "A linha.", "noite": ["O que já dá para usar no trabalho?"], "peca": null, "texto": "plinio", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Quatro semanas para uma ferramenta nova", "corpo": "Escolha uma ferramenta ou técnica nova e escreva uma linha por dia de prática, durante quatro semanas.", "itens": []}]}, {"id": "T07-O2", "trilha": "T07", "degrau": "O", "nome": "O inventário dos saberes", "resumo": "Três colunas", "dia": "Completar uma linha de \"quem sabe\".", "noite": [], "peca": {"tipo": "mapa", "nome": "Meus saberes"}, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "O inventário dos saberes", "corpo": "Três colunas: o que sei fazer · o que quero aprender · quem sabe.", "itens": []}, {"t": "campos", "titulo": "Meus saberes", "campos": [{"k": "c0", "r": "O que sei fazer", "linhas": 3}, {"k": "c1", "r": "O que quero aprender", "linhas": 3}, {"k": "c2", "r": "Quem sabe", "linhas": 3}]}]}, {"id": "T07-M1", "trilha": "T07", "degrau": "M", "nome": "Ensinar o que acabou de aprender", "resumo": "Escolha algo que você aprendeu há pouco", "dia": "Ensinar a alguém em dez minutos.", "noite": ["O que você descobriu que ainda não sabia?"], "peca": null, "texto": "ep7", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Ensinar o que acabou de aprender", "corpo": "Escolha algo que você aprendeu há pouco.", "itens": []}]}, {"id": "T07-M2", "trilha": "T07", "degrau": "M", "nome": "Um aprendiz", "resumo": "Ofereça-se para acompanhar alguém novo por um mês", "dia": "Um encontro curto por semana.", "noite": ["O que a pessoa já faz sozinha?"], "peca": null, "texto": null, "mutirao": "M10", "liga": null, "telas": [{"t": "texto", "titulo": "Um aprendiz", "corpo": "Ofereça-se para acompanhar alguém novo por um mês.", "itens": []}]}]}, {"id": "T08", "nome": "Princípios do ofício", "aviso": null, "fichas": [{"id": "T08-A1", "trilha": "T08", "degrau": "A", "nome": "Combinado se escreve · Registre o que você faz", "resumo": "Comece um registro de três linhas por dia", "dia": "Preencher.", "noite": ["Algo que você teria esquecido?"], "peca": {"tipo": "acordo", "nome": "Acordo: Combinado se escreve / Registre o que você faz"}, "texto": "verba", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Combinado se escreve · Registre o que você faz", "corpo": "Comece um registro de três linhas por dia: o que fiz, o que combinei, o que ficou.", "itens": []}, {"t": "campos", "titulo": "Acordo", "campos": [{"k": "acordo", "r": "O princípio, nas suas palavras", "linhas": 3}]}]}, {"id": "T08-A2", "trilha": "T08", "degrau": "A", "nome": "Pergunte antes de supor · Saiba onde termina o seu trabalho", "resumo": "Anote uma suposição que você está fazendo sobre um pedido", "dia": "Perguntar.", "noite": ["A suposição estava certa?"], "peca": {"tipo": "acordo", "nome": "Acordo: Pergunte antes de supor / Saiba onde termina o seu trabalho"}, "texto": null, "mutirao": null, "liga": "P4", "telas": [{"t": "texto", "titulo": "Pergunte antes de supor · Saiba onde termina o seu trabalho", "corpo": "Anote uma suposição que você está fazendo sobre um pedido.", "itens": []}, {"t": "campos", "titulo": "Acordo", "campos": [{"k": "acordo", "r": "O princípio, nas suas palavras", "linhas": 3}]}]}, {"id": "T08-O1", "trilha": "T08", "degrau": "O", "nome": "Erro se conta cedo · Feito vem antes de perfeito", "resumo": "Escolha uma entrega e decida de antemão o que é \"bom o bastante\"", "dia": "Entregar no ponto combinado e, se errar, avisar no mesmo dia.", "noite": ["O perfeito teria mudado alguma coisa para quem recebeu?"], "peca": {"tipo": "acordo", "nome": "Acordo: Erro se conta cedo / Feito vem antes de perfeito"}, "texto": "analectos", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Erro se conta cedo · Feito vem antes de perfeito", "corpo": "Escolha uma entrega e decida de antemão o que é \"bom o bastante\".", "itens": []}, {"t": "campos", "titulo": "Acordo", "campos": [{"k": "acordo", "r": "O princípio, nas suas palavras", "linhas": 3}]}]}, {"id": "T08-O2", "trilha": "T08", "degrau": "O", "nome": "Uma coisa de cada vez · Disponibilidade também é trabalho", "resumo": "Some quanto tempo do dia você passou \"à disposição\" sem fazer nada específico", "dia": "Contar.", "noite": ["Isso aparece em algum lugar como trabalho?"], "peca": {"tipo": "acordo", "nome": "Acordo: Uma coisa de cada vez / Disponibilidade também é trabalho"}, "texto": "ep2", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Uma coisa de cada vez · Disponibilidade também é trabalho", "corpo": "Some quanto tempo do dia você passou \"à disposição\" sem fazer nada específico.", "itens": []}, {"t": "campos", "titulo": "Acordo", "campos": [{"k": "acordo", "r": "O princípio, nas suas palavras", "linhas": 3}]}]}, {"id": "T08-M1", "trilha": "T08", "degrau": "M", "nome": "Você não é o seu cargo · Aprender faz parte", "resumo": "Pergunte a alguém com muitos anos de ofício", "dia": "A conversa.", "noite": ["Anotar a resposta; ela vira um Acordo, se servir."], "peca": {"tipo": "acordo", "nome": "Acordo: Você não é o seu cargo / Aprender faz parte"}, "texto": "epicteto17", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Você não é o seu cargo · Aprender faz parte", "corpo": "Pergunte a alguém com muitos anos de ofício: que princípio você seguiu a vida toda?", "itens": []}, {"t": "campos", "titulo": "Acordo", "campos": [{"k": "acordo", "r": "O princípio, nas suas palavras", "linhas": 3}]}]}, {"id": "T08-M2", "trilha": "T08", "degrau": "M", "nome": "Ninguém trabalha sozinho · O descanso faz parte", "resumo": "Escolha alguém de quem seu trabalho depende e que raramente é lembrado (limpeza, manutenção, suporte, quem preparou o que você usa)", "dia": "Agradecer de forma concreta, dizendo o que aquele trabalho tornou possível.", "noite": [], "peca": {"tipo": "acordo", "nome": "Acordo: Ninguém trabalha sozinho / O descanso faz parte"}, "texto": "marco2", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Ninguém trabalha sozinho · O descanso faz parte", "corpo": "Escolha alguém de quem seu trabalho depende e que raramente é lembrado (limpeza, manutenção, suporte, quem preparou o que você usa).", "itens": []}, {"t": "campos", "titulo": "Acordo", "campos": [{"k": "acordo", "r": "O princípio, nas suas palavras", "linhas": 3}]}]}]}, {"id": "T09", "nome": "Colegas", "aviso": null, "fichas": [{"id": "T09-A1", "trilha": "T09", "degrau": "A", "nome": "Pedir ajuda", "resumo": "Prepare o pedido", "dia": "Pedir.", "noite": ["Demorou mais para pedir ou para resolver?"], "peca": {"tipo": "modelo", "nome": "Pedir ajuda"}, "texto": "ecl4", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Pedir ajuda", "corpo": "Prepare o pedido: o que tentei · onde travei · o que preciso · quanto tempo vai levar.", "itens": []}, {"t": "campos", "titulo": "Pedir ajuda", "campos": [{"k": "c0", "r": "O que tentei"}, {"k": "c1", "r": "Onde travei"}, {"k": "c2", "r": "O que preciso"}, {"k": "c3", "r": "Quanto tempo vai levar"}]}]}, {"id": "T09-A2", "trilha": "T09", "degrau": "A", "nome": "Oferecer a ajuda certa", "resumo": "Combine consigo", "dia": "Oferecer uma vez.", "noite": ["A pessoa pediu algo diferente do que você faria?"], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Oferecer a ajuda certa", "corpo": "Combine consigo: em vez de ajudar do seu jeito, perguntar \"como posso ajudar?\" e aceitar um \"não\".", "itens": []}]}, {"id": "T09-O1", "trilha": "T09", "degrau": "O", "nome": "Passar a tarefa", "resumo": "A passagem tem quatro campos", "dia": "Passar uma tarefa assim.", "noite": ["Voltou alguma pergunta?"], "peca": {"tipo": "modelo", "nome": "Passagem"}, "texto": "rb35", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Passar a tarefa", "corpo": "A passagem tem quatro campos: o estado atual · onde está cada coisa · o próximo passo · os riscos.", "itens": []}, {"t": "campos", "titulo": "Passagem", "campos": [{"k": "c0", "r": "O estado atual"}, {"k": "c1", "r": "Onde está cada coisa"}, {"k": "c2", "r": "O próximo passo"}, {"k": "c3", "r": "Os riscos"}]}]}, {"id": "T09-O2", "trilha": "T09", "degrau": "O", "nome": "Atrito com colega", "resumo": "Use o formato fato · efeito · pedido, e prepare uma pergunta sobre o lado dele", "dia": "Conversar.", "noite": ["Você ouviu o lado dele antes de pedir?"], "peca": null, "texto": "marco2", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Atrito com colega", "corpo": "Use o formato fato · efeito · pedido, e prepare uma pergunta sobre o lado dele.", "itens": []}, {"t": "campos", "titulo": "Atrito com colega", "campos": [{"k": "c0", "r": "O fato"}, {"k": "c1", "r": "O efeito"}, {"k": "c2", "r": "O pedido"}, {"k": "c3", "r": "Uma pergunta sobre o lado dele"}]}, {"t": "ensaio", "titulo": "Ensaio em voz alta", "seg": 120, "frase": "Diga em voz alta o que você preparou. Depois, de novo, mais curto."}]}, {"id": "T09-M1", "trilha": "T09", "degrau": "M", "nome": "Reconhecer o trabalho de outro", "resumo": "Escolha uma coisa bem-feita por um colega", "dia": "Dizer a ele, e se fizer sentido também a quem coordena, o que foi bem-feito (o ato, não elogio à pessoa).", "noite": [], "peca": null, "texto": "marco5", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Reconhecer o trabalho de outro", "corpo": "Escolha uma coisa bem-feita por um colega.", "itens": []}]}, {"id": "T09-M2", "trilha": "T09", "degrau": "M", "nome": "Acolher quem chega", "resumo": "Prepare para um recém-chegado", "dia": "Passar meia hora com ele.", "noite": ["Que combinado não escrito você descobriu ao explicar?"], "peca": null, "texto": "rb53", "mutirao": "M10", "liga": null, "telas": [{"t": "texto", "titulo": "Acolher quem chega", "corpo": "Prepare para um recém-chegado: onde ficam as coisas, a quem perguntar o quê, os combinados não escritos.", "itens": []}]}]}, {"id": "T10", "nome": "Atender gente", "aviso": "Ser maltratado não faz parte do atendimento. Se acontecer, use o Plantão “Depois de bronca”; se se repetir, “Assédio”.", "fichas": [{"id": "T10-A1", "trilha": "T10", "degrau": "A", "nome": "Quem chega importa", "resumo": "Combine os primeiros dez segundos", "dia": "Fazer com todos.", "noite": ["Com quem foi mais difícil?"], "peca": null, "texto": "rb53", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Quem chega importa", "corpo": "Combine os primeiros dez segundos: olhar, cumprimento, perguntar o que a pessoa precisa.", "itens": []}]}, {"id": "T10-A2", "trilha": "T10", "degrau": "A", "nome": "Escutar até o fim", "resumo": "Antes de responder, repetir em uma frase o que a pessoa pediu", "dia": "Fazer.", "noite": ["Quantas vezes você tinha entendido errado?"], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Escutar até o fim", "corpo": "Antes de responder, repetir em uma frase o que a pessoa pediu.", "itens": []}]}, {"id": "T10-O1", "trilha": "T10", "degrau": "O", "nome": "Gente irritada", "resumo": "Prepare quatro passos", "dia": "Usar.", "noite": ["Você ganhou tempo antes de reagir?"], "peca": {"tipo": "roteiro", "nome": "Atendimento difícil"}, "texto": "epicteto20", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Gente irritada", "corpo": "Prepare quatro passos.", "itens": ["Não discutir o tom", "Dizer qual é o problema em uma frase", "Dizer o que dá para fazer agora", "Dar um prazo para o resto"]}, {"t": "campos", "titulo": "Atendimento difícil", "campos": [{"k": "c0", "r": "Não discutir o tom"}, {"k": "c1", "r": "Dizer qual é o problema em uma frase"}, {"k": "c2", "r": "Dizer o que dá para fazer agora"}, {"k": "c3", "r": "Dar um prazo para o resto"}]}, {"t": "ensaio", "titulo": "Ensaio em voz alta", "seg": 120, "frase": "Diga em voz alta o que você preparou. Depois, de novo, mais curto."}]}, {"id": "T10-O2", "trilha": "T10", "degrau": "O", "nome": "Dizer que não dá", "resumo": "Prepare como dizer \"isso eu não consigo\" sem prometer o que não pode, oferecendo uma alternativa real", "dia": "Usar.", "noite": ["A pessoa saiu com algum caminho?"], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Dizer que não dá", "corpo": "Prepare como dizer \"isso eu não consigo\" sem prometer o que não pode, oferecendo uma alternativa real.", "itens": []}]}, {"id": "T10-M1", "trilha": "T10", "degrau": "M", "nome": "Atender sem plateia", "resumo": "Escolha atender alguém que não vai agradecer nem avaliar com o mesmo cuidado que daria a quem avalia", "dia": "Fazer.", "noite": [], "peca": null, "texto": "marco5", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Atender sem plateia", "corpo": "Escolha atender alguém que não vai agradecer nem avaliar com o mesmo cuidado que daria a quem avalia.", "itens": []}]}, {"id": "T10-M2", "trilha": "T10", "degrau": "M", "nome": "Ensaiar com um colega", "resumo": "Proponha a um colega ensaiar um caso difícil", "dia": "Dez minutos.", "noite": ["O que você viu do outro lado do balcão?"], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Ensaiar com um colega", "corpo": "Proponha a um colega ensaiar um caso difícil: um faz o atendido, o outro atende, depois trocam.", "itens": []}]}]}, {"id": "T11", "nome": "Ferramentas e lugar", "aviso": null, "fichas": [{"id": "T11-A1", "trilha": "T11", "degrau": "A", "nome": "Inventário", "resumo": "Liste suas ferramentas de trabalho, físicas e digitais, com estado", "dia": "Resolver um \"consertar\".", "noite": [], "peca": {"tipo": "lista", "nome": "Inventário"}, "texto": "rb32", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Inventário", "corpo": "Liste suas ferramentas de trabalho, físicas e digitais, com estado: ok · consertar · falta.", "itens": []}, {"t": "triagem", "k": "tri", "titulo": "Inventário", "intro": "Um item por linha.", "cols": ["ok", "consertar", "falta"]}]}, {"id": "T11-A2", "trilha": "T11", "degrau": "A", "nome": "Um lugar para cada coisa", "resumo": "Defina o lugar de cinco itens que vivem sumindo", "dia": "Devolver cada um ao lugar.", "noite": ["Algum sumiu mesmo assim?"], "peca": null, "texto": "xenofonte", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Um lugar para cada coisa", "corpo": "Defina o lugar de cinco itens que vivem sumindo.", "itens": []}]}, {"id": "T11-O1", "trilha": "T11", "degrau": "O", "nome": "Manutenção", "resumo": "Escolha uma ferramenta para afiar esta semana (limpar, atualizar, consertar, aprender um recurso dela)", "dia": "Fazer.", "noite": ["Ela trabalha melhor?"], "peca": null, "texto": "rb31", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Manutenção", "corpo": "Escolha uma ferramenta para afiar esta semana (limpar, atualizar, consertar, aprender um recurso dela).", "itens": []}]}, {"id": "T11-O2", "trilha": "T11", "degrau": "O", "nome": "O arquivo que se acha", "resumo": "Combine um jeito de nomear arquivos e pastas (data, assunto, versão)", "dia": "Renomear o que usar hoje.", "noite": ["Você achou algo mais rápido?"], "peca": {"tipo": "acordo", "nome": "Como nomeio"}, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "O arquivo que se acha", "corpo": "Combine um jeito de nomear arquivos e pastas (data, assunto, versão).", "itens": []}, {"t": "campos", "titulo": "Como nomeio", "campos": [{"k": "c0", "r": "Como nomeio", "linhas": 4}]}]}, {"id": "T11-M1", "trilha": "T11", "degrau": "M", "nome": "A ferramenta de todos", "resumo": "Escolha algo de uso comum (impressora, cozinha, pasta do grupo, carro da firma)", "dia": "Deixá-lo melhor do que encontrou, sem anunciar.", "noite": [], "peca": null, "texto": "rb35", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "A ferramenta de todos", "corpo": "Escolha algo de uso comum (impressora, cozinha, pasta do grupo, carro da firma).", "itens": []}]}, {"id": "T11-M2", "trilha": "T11", "degrau": "M", "nome": "Emprestar e devolver", "resumo": "Proponha ao grupo um jeito simples de emprestar ferramentas", "dia": "Começar.", "noite": [], "peca": null, "texto": "rb32", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Emprestar e devolver", "corpo": "Proponha ao grupo um jeito simples de emprestar ferramentas: uma lista de quem pegou e quando devolve.", "itens": []}]}]}, {"id": "T12", "nome": "Bem-feito", "aviso": null, "fichas": [{"id": "T12-A1", "trilha": "T12", "degrau": "A", "nome": "O acabamento", "resumo": "Numa entrega, reserve os últimos cinco por cento para bordas, nomes, revisão e limpeza", "dia": "Fazer.", "noite": ["O que o acabamento pegou?"], "peca": null, "texto": "zhuangzi", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "O acabamento", "corpo": "Numa entrega, reserve os últimos cinco por cento para bordas, nomes, revisão e limpeza.", "itens": []}]}, {"id": "T12-A2", "trilha": "T12", "degrau": "A", "nome": "O que é \"pronto\"", "resumo": "Antes de começar uma tarefa, escreva em duas linhas o que conta como pronto", "dia": "Usar como critério de parada.", "noite": ["Você parou no pronto, antes ou depois?"], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "O que é \"pronto\"", "corpo": "Antes de começar uma tarefa, escreva em duas linhas o que conta como pronto.", "itens": []}]}, {"id": "T12-O1", "trilha": "T12", "degrau": "O", "nome": "Bom o bastante", "resumo": "Decida conscientemente o nível de uma entrega (rascunho, bom, excelente) conforme o que ela pede", "dia": "Entregar nesse nível e no prazo.", "noite": ["O nível foi o certo?"], "peca": null, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Bom o bastante", "corpo": "Decida conscientemente o nível de uma entrega (rascunho, bom, excelente) conforme o que ela pede.", "itens": []}]}, {"id": "T12-O2", "trilha": "T12", "degrau": "O", "nome": "Deixar descansar", "resumo": "Termine algo e não entregue hoje", "dia": "Amanhã, reler com olhos frescos antes de entregar.", "noite": ["O que você viu no dia seguinte?"], "peca": null, "texto": "horacio", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Deixar descansar", "corpo": "Termine algo e não entregue hoje.", "itens": []}]}, {"id": "T12-M1", "trilha": "T12", "degrau": "M", "nome": "Pedir crítica a quem sabe", "resumo": "Escolha alguém que entende do seu ofício", "dia": "Mostrar um trabalho e pedir os defeitos.", "noite": ["O que foi crítica do ofício e o que foi gosto (a sandália e a perna)?"], "peca": null, "texto": "plinio", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Pedir crítica a quem sabe", "corpo": "Escolha alguém que entende do seu ofício.", "itens": []}]}, {"id": "T12-M2", "trilha": "T12", "degrau": "M", "nome": "Sem segredo", "resumo": "Escolha um truque do ofício que você guarda para si", "dia": "Ensinar a alguém.", "noite": [], "peca": null, "texto": "rb57", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Sem segredo", "corpo": "Escolha um truque do ofício que você guarda para si.", "itens": []}]}]}, {"id": "T13", "nome": "Coordenar", "aviso": "Para quem organiza o trabalho de outras pessoas, com ou sem cargo. Ponte para o Mutirão.", "fichas": [{"id": "T13-A1", "trilha": "T13", "degrau": "A", "nome": "O mais novo primeiro", "resumo": "Numa decisão do grupo, combine ouvir primeiro quem tem menos tempo de casa", "dia": "Fazer.", "noite": ["O que você não teria ouvido de outro jeito?"], "peca": null, "texto": "rb3", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "O mais novo primeiro", "corpo": "Numa decisão do grupo, combine ouvir primeiro quem tem menos tempo de casa.", "itens": []}]}, {"id": "T13-A2", "trilha": "T13", "degrau": "A", "nome": "O quê e por quê, não o como", "resumo": "Ao passar uma tarefa, diga o resultado esperado e o motivo, e deixe o como com quem faz", "dia": "Passar uma tarefa assim.", "noite": ["O jeito dela foi diferente do seu?", "Melhor ou pior?"], "peca": null, "texto": "ddj17", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "O quê e por quê, não o como", "corpo": "Ao passar uma tarefa, diga o resultado esperado e o motivo, e deixe o como com quem faz.", "itens": []}]}, {"id": "T13-O1", "trilha": "T13", "degrau": "O", "nome": "Combinados claros", "resumo": "Prepare o modelo", "dia": "Fechar um combinado assim.", "noite": [], "peca": {"tipo": "modelo", "nome": "Combinado de equipe"}, "texto": null, "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Combinados claros", "corpo": "Prepare o modelo: quem · o quê · até quando · como avisar se atrasar.", "itens": []}, {"t": "campos", "titulo": "Combinado de equipe", "campos": [{"k": "c0", "r": "Quem"}, {"k": "c1", "r": "O quê"}, {"k": "c2", "r": "Até quando"}, {"k": "c3", "r": "Como avisar se atrasar"}]}]}, {"id": "T13-O2", "trilha": "T13", "degrau": "O", "nome": "A autoridade do saber", "resumo": "Numa tarefa do grupo, pergunte quem sabe mais daquela parte", "dia": "Deixar essa pessoa conduzir aquela parte, inclusive sobre você.", "noite": ["Você conseguiu ficar calado na oficina dela?"], "peca": null, "texto": "plinio", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "A autoridade do saber", "corpo": "Numa tarefa do grupo, pergunte quem sabe mais daquela parte.", "itens": []}]}, {"id": "T13-M1", "trilha": "T13", "degrau": "M", "nome": "Sair do centro", "resumo": "Passe a condução de uma reunião ou de uma frente de trabalho para outra pessoa, em rodízio", "dia": "Participar sem retomar o comando.", "noite": ["O que mudou?"], "peca": null, "texto": null, "mutirao": "M2", "liga": null, "telas": [{"t": "texto", "titulo": "Sair do centro", "corpo": "Passe a condução de uma reunião ou de uma frente de trabalho para outra pessoa, em rodízio.", "itens": []}]}, {"id": "T13-M2", "trilha": "T13", "degrau": "M", "nome": "Desfazer-se", "resumo": "Liste o que o grupo só consegue fazer com você presente", "dia": "Começar a passar uma dessas coisas.", "noite": ["Em quanto tempo o grupo funciona uma semana sem você?"], "peca": null, "texto": "ddj17", "mutirao": null, "liga": null, "telas": [{"t": "texto", "titulo": "Desfazer-se", "corpo": "Liste o que o grupo só consegue fazer com você presente.", "itens": []}]}]}];
+const GUIADAS = {"pausa": {"nome": "Pausa guiada", "fases": [[20, "Levante-se. Pés no chão, o peso nos dois pés."], [25, "Olhe para longe, o ponto mais distante que você consegue ver. Deixe os olhos descansarem lá."], [25, "Ombros: suba até perto das orelhas, segure um pouco e solte. Devagar, algumas vezes."], [25, "Pescoço: incline a cabeça para um lado, depois para o outro. Sem forçar."], [25, "Mãos: abra e feche. Depois gire os punhos."], [30, "Respire: inspire contando quatro, solte contando seis."], [30, "Ande alguns passos e beba água."]], "fim": ""}, "voz": {"nome": "Aquecimento de voz", "fases": [[40, "Mão na barriga. Inspire pelo nariz, enchendo a barriga, e solte num s longo."], [40, "Boceje de verdade, deixando a garganta abrir."], [40, "Lábios vibrando, como um motor, subindo e descendo o tom."], [40, "Sirene suave: um u do grave ao agudo e de volta, sem forçar no alto."], [40, "Mastigue o som: m, sentindo vibrar nos lábios e no nariz."], [40, "Articule devagar, exagerando: pa, ta, ca. Depois mais rápido."], [40, "Diga uma frase da sua fala de hoje, devagar, projetando sem gritar."], [20, "Silêncio. Beba água."]], "fim": "Rouquidão que dura mais de duas semanas é assunto para um profissional de saúde."}};
+/*DADOS-FIM*/
 
 const AJUDA = [
   {nome:"CVV — Centro de Valorização da Vida", contato:"Ligue 188 (gratuito, 24 horas, todo o Brasil). Também há chat em cvv.org.br.", quando:"Para conversar quando a coisa pesa demais.", conf:"2026-11-28"},
@@ -272,7 +476,7 @@ const PLANTAO = [
      {k:"data", r:"Data e hora", ex:""},{k:"oque", r:"O que aconteceu", ex:"", linhas:4},{k:"quem", r:"Quem fez", ex:""},{k:"viu", r:"Quem viu", ex:""}]},
    {t:"texto", titulo:"Apoio", corpo:"Conte a alguém de confiança. Procure os canais da empresa, o sindicato ou os órgãos públicos (veja Ajuda). Se houver risco à sua segurança, ela vem antes de tudo."}],
   ato:"A quem você vai contar?"},
- {id:"PL9", nome:"Domingo à noite", min:5, texto:"deut", telas:[
+ {id:"PL9", nome:"Domingo à noite", min:5, texto:"exodo", telas:[
    {t:"triagem", k:"tri", titulo:"O que pesa", intro:"O que está pesando para a semana, um item por linha.", cols:["Primeiro passo na segunda","Não é para agora"]},
    {t:"campos", titulo:"Segunda", campos:[{k:"passo", r:"O primeiro passo de segunda", ex:""}]},
    {t:"texto", titulo:"Feche a lista", corpo:"O resto da noite é descanso."}],
@@ -290,7 +494,9 @@ const TIPOS = {roteiro:"Roteiros", modelo:"Modelos", lista:"Listas", mapa:"Mapas
 /* ================= ESTADO ================= */
 const KEY = "oficina-v1";
 const VAZIO = () => ({ajustes:{inicio:"08:00", fecho:"17:00", dias:[1,2,3,4,5], variam:false, letra:"normal", tema:"auto", som:true},
-  boasVindas:false, dias:{}, progresso:{}, pecas:[], casos:[], plantao:[], rascunhos:[]});
+  boasVindas:false, dias:{}, progresso:{}, pecas:[], casos:[], plantao:[], rascunhos:[], jaSei:{}, sabados:[]});
+const FICHAS = TRILHAS.flatMap(t=>t.fichas);
+const DEGRAUS = {A:"Aprendiz", O:"Oficial", M:"Mestre"};
 let S;
 try{ S = Object.assign(VAZIO(), JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ S = VAZIO(); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
@@ -313,7 +519,24 @@ function quando(ts){
 }
 const uid = () =>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function dia(k=hoje()){ return S.dias[k] || (S.dias[k] = {}); }
-function diasBancada(){ return Object.keys(S.dias).filter(k => { const d=S.dias[k]; return d.manha||d.fechado||d.linha; }).length; }
+function diasBancada(){ return Object.keys(S.dias).filter(k => { const d=S.dias[k]; return d.manha||d.fechado||d.linha||d.sabado; }).length; }
+const fmt = s => `${Math.floor(s/60)}:${pad(s%60)}`;
+function trilhaPorId(id){ return TRILHAS.find(t=>t.id===id); }
+function tarefasOk(id){ return ((S.progresso[id]||{}).tarefas||0) > 0; }
+function degrauAberto(tid, deg){
+  if(portaFeitas()<5) return false;
+  if(deg==="A") return true;
+  if(S.jaSei[tid+"-"+deg]) return true;
+  const ant = deg==="O" ? "A" : "O";
+  if(deg==="M" && !degrauAberto(tid,"O")) return false;
+  return trilhaPorId(tid).fichas.filter(f=>f.degrau===ant).every(f=>tarefasOk(f.id));
+}
+function ultimaTrilha(){
+  const ks=Object.keys(S.dias).sort().reverse();
+  for(const k of ks){ const m=S.dias[k].manha; if(m && m.startsWith("T")) return m.slice(0,3); }
+  return null;
+}
+function ehFolga(){ return S.ajustes.variam || !(S.ajustes.dias||[]).includes(new Date().getDay()); }
 function feitas(id){ return (S.progresso[id]||{}).vezes||0; }
 function portaFeitas(){ return PORTA.filter(p=>feitas(p.id)>0).length; }
 function pecaPor(nome){ return S.pecas.find(p=>p.nome===nome); }
@@ -349,7 +572,7 @@ function aplicarAjustes(){
 function fonteHTML(id){
   const t=TEXTOS[id]; if(!t) return "";
   return `<div class="fonte" onclick="this.classList.toggle('ver')"><div>${esc(t.tr)}</div>
-    <div class="discreto peq" style="margin-top:6px">${esc(t.ref)} · <span style="text-decoration:underline">original</span></div>
+    <div class="discreto peq" style="margin-top:6px">${esc(t.ref)}${t.st==="tr"?" · conferido em tradução":""} · <span style="text-decoration:underline">${t.st==="tr"?"texto usado":"original"}</span></div>
     <div class="orig">${esc(t.or)}</div></div>`;
 }
 
@@ -358,8 +581,8 @@ let ABA = "bancada";
 const ABAS = [["bancada","Bancada"],["ferramentas","Ferramentas"],["caixa","Caixa"],["caderno","Caderno"],["estante","Estante"]];
 function render(){
   aplicarAjustes();
-  $("#nav").innerHTML = ABAS.map(([k,n])=>`<button class="${ABA===k?"on":""}" onclick="irAba('${k}')">${n}</button>`).join("");
-  const f = {bancada:telaBancada, ferramentas:telaFerramentas, caixa:telaCaixa, caderno:telaCaderno, estante:telaEstante, ajustes:telaAjustes, ajuda:telaAjuda}[ABA];
+  $("#nav").innerHTML = ABAS.map(([k,n])=>`<button class="${ABA===k||(k==="ferramentas"&&ABA==="trilha")?"on":""}" onclick="irAba('${k}')">${n}</button>`).join("");
+  const f = {bancada:telaBancada, ferramentas:telaFerramentas, caixa:telaCaixa, caderno:telaCaderno, estante:telaEstante, trilha:telaTrilha, ajustes:telaAjustes, ajuda:telaAjuda}[ABA];
   $("#main").innerHTML = f();
   window.scrollTo(0,0);
 }
@@ -369,11 +592,17 @@ $("#faixa").onclick = abrirPlantao;
 /* ================= BANCADA ================= */
 function sugestao(){
   const nao = PORTA.find(p=>feitas(p.id)===0);
-  if(nao) return {p:nao, porta:true};
-  const menos = [...PORTA].sort((a,b)=>feitas(a.id)-feitas(b.id))[0];
-  return {p:menos, porta:false};
+  if(portaFeitas()<5) return {p:nao, rot:"Primeira semana"};
+  const tid = S.ajustes.semana || ultimaTrilha();
+  if(tid){
+    const t=trilhaPorId(tid), abertas=t.fichas.filter(f=>degrauAberto(tid,f.degrau));
+    const p = abertas.find(f=>feitas(f.id)===0) || [...abertas].sort((a,b)=>feitas(a.id)-feitas(b.id))[0];
+    return {p, rot:(S.ajustes.semana?"Ferramenta da semana · ":"")+t.nome};
+  }
+  if(nao) return {p:nao, rot:"Primeira semana"};
+  return {p:FICHAS[0], rot:trilhaPorId("T01").nome, escolher:true};
 }
-function praticaPorId(id){ return PORTA.find(p=>p.id===id); }
+function praticaPorId(id){ return PORTA.find(p=>p.id===id) || FICHAS.find(f=>f.id===id); }
 function telaBancada(){
   if(!S.boasVindas){ setTimeout(boasVindas,0); return ""; }
   const d=dia(), a=S.ajustes, noite = agoraMin() >= minutos(a.fecho)-30;
@@ -387,9 +616,9 @@ function telaBancada(){
   } else {
     if(!d.manha){
       const sg=sugestao(), p=sg.p;
-      h += `<div class="cartao"><div class="etq">Hoje · ${sg.porta?"Primeira semana":"Porta (repetir)"}</div>
+      h += `<div class="cartao"><div class="etq">Hoje · ${esc(sg.rot)}${p.degrau?" · "+DEGRAUS[p.degrau]:""}</div>
         <h2 class="tit">${esc(p.nome)}</h2><p class="discreto">${esc(p.resumo)}</p>
-        ${!sg.porta?`<p class="peq discreto">A Porta está concluída. As trilhas chegam na próxima versão; por enquanto, repita uma prática da Porta.</p>`:""}
+        ${sg.escolher?`<p class="peq discreto">Escolha uma ferramenta da semana nas Ferramentas, ou comece por aqui.</p>`:""}
         <button class="bt" onclick="comecarPratica('${p.id}')">Começar · 5 min</button>
         <button class="lnk" onclick="irAba('ferramentas')">escolher outra</button></div>`;
     } else if(!d.tarefa || d.tarefa.estado==null){
@@ -403,12 +632,20 @@ function telaBancada(){
     const linha = S.pecas.find(p=>p.tipo==="linha");
     if(linha) h += `<div class="cartao"><label class="marca" style="margin:0;font-weight:400"><input type="checkbox" ${d.linha?"checked":""} onchange="marcarLinha(this.checked)"><span><span class="etq">Linha</span><br>${esc(linha.conteudo.split("\n").pop().replace(/^.*?:\s*/,""))}</span></label></div>`;
     if(d.manha && (noite || (d.tarefa&&d.tarefa.estado))){
-      const p=praticaPorId(d.manha); const qs=(p?p.noite:[]); const resp=d.noite||{};
+      const p=praticaPorId(d.manha); const qs=(p&&p.noite&&p.noite.length?p.noite:["Como foi?"]); const resp=d.noite||{};
+      const pa=d.passou||{};
       h += `<div class="cartao"><div class="etq">Noite</div>${qs.map((q,i)=>`<label>${esc(q)}</label><textarea rows="2" onchange="salvarNoite(${i},this.value)">${esc(resp[i]||"")}</textarea>`).join("")}
+        ${p&&p.degrau==="M"?`<div class="etq" style="margin-top:10px">Passar adiante</div><label>O que ensinei ou entreguei</label><input type="text" value="${esc(pa.oque||"")}" onchange="salvarPassou('oque',this.value)">
+          <label>A quem (só as iniciais)</label><input type="text" value="${esc(pa.quem||"")}" maxlength="6" onchange="salvarPassou('quem',this.value)">`:""}
         <button class="lnk" onclick="virarCaso()">virar caso no Caderno</button></div>`;
     }
     h += `<button class="bt grande" onclick="fecharOficina()">Fechar a oficina</button>`;
   }
+  if(portaFeitas()>=5 && ehFolga() && !d.sabado){
+    h += `<div class="cartao madeira" style="margin-top:14px"><div class="etq">Sábado de oficina</div><p>Uma sessão longa e tranquila: rever a semana, afiar as ferramentas, uma peça grande, um texto, e fechar.</p>
+      ${[30,45,60].map(m=>`<button class="bt sec" onclick="comecarSabado(${m})">${m} min</button>`).join("")}</div>`;
+  }
+  if(S.ajustes.semana) h += `<p class="discreto peq" style="margin-top:10px">Ferramenta da semana: <b>${esc(trilhaPorId(S.ajustes.semana).nome)}</b> · <button class="lnk" onclick="abrirTrilha('${S.ajustes.semana}')">ver</button></p>`;
   h += `<hr><div style="display:flex;justify-content:space-between;align-items:center"><span class="discreto">Dias de bancada: <b>${diasBancada()}</b></span><button class="lnk" onclick="irAba('ajustes')">ajustes</button></div>`;
   return h;
 }
@@ -417,6 +654,7 @@ function tarefa(estado){ const d=dia(); d.tarefa=d.tarefa||{}; d.tarefa.estado=e
   save(); render(); }
 function marcarLinha(v){ dia().linha=v; save(); }
 function salvarNoite(i,v){ const d=dia(); d.noite=d.noite||{}; d.noite[i]=v; save(); }
+function salvarPassou(k,v){ const d=dia(); d.passou=d.passou||{}; d.passou[k]=v.trim(); save(); }
 function virarCaso(){
   const d=dia(), p=praticaPorId(d.manha); const r=Object.values(d.noite||{}).filter(Boolean).join("\n");
   ABA="caderno"; subCaderno="casos"; render(); novoCaso({aconteceu:(p?p.nome+": ":"")+r});
@@ -432,17 +670,30 @@ function comecarPratica(id){
 }
 function abrirFlow(cfg){ F = Object.assign({i:0, data:{}}, cfg); desenharFlow(); $("#flow").classList.add("on"); document.body.style.overflow="hidden"; }
 function mostrarFlow(html, tipo){ F={tipo, telas:[], i:0, data:{}}; $("#flow").innerHTML=html; $("#flow").classList.add("on"); $("#flow").scrollTop=0; document.body.style.overflow="hidden"; }
-function fecharFlow(){ clearTimeout(TIMER); clearInterval(TIMER); TIMER=null; F=null; $("#flow").classList.remove("on"); document.body.style.overflow=""; render(); }
+function fecharFlow(){ clearTimeout(TIMER); clearInterval(TIMER); TIMER=null; F=null;
+  try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){} try{ WAKE&&WAKE.release(); }catch(e){} WAKE=null; $("#flow").classList.remove("on"); document.body.style.overflow=""; render(); }
 function sairFlow(){
   if(F && F.tipo==="boas"){ S.boasVindas=true; save(); fecharFlow(); return; }
   if(!F||F.i===0||confirm("Sair? O que foi preenchido aqui se perde.")) fecharFlow();
 }
 function desenharFlow(){
   clearTimeout(TIMER); clearInterval(TIMER); TIMER=null;
+  try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){} try{ WAKE&&WAKE.release(); }catch(e){} WAKE=null;
   const tela = F.telas[F.i], pct = Math.round(100*F.i/F.telas.length);
   let corpo = "", proximo = "Feito";
   const T = tela.t;
-  if(T==="texto"){ corpo = `<h1 class="tit">${esc(tela.titulo)}</h1>${tela.corpo?`<p>${esc(tela.corpo)}</p>`:""}`; proximo="Seguir"; }
+  const camposHTML = cs => (cs||[]).map(c=>`<label for="c_${c.k}">${esc(c.r)}</label><textarea id="c_${c.k}" rows="${c.linhas||2}" placeholder="${esc(c.ex||"")}">${esc(F.data[c.k]??c.val??"")}</textarea>`).join("");
+  if(T==="texto"){ corpo = `<h1 class="tit">${esc(tela.titulo)}</h1>${tela.corpo?`<p>${esc(tela.corpo)}</p>`:""}${tela.itens&&tela.itens.length?`<ul>${tela.itens.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}`; proximo="Seguir"; }
+  else if(T==="ensaio"){ corpo = telaEnsaio(tela); proximo="Seguir"; }
+  else if(T==="guiada"){ corpo = telaGuiada(tela); proximo="Seguir"; }
+  else if(T==="escolha"){
+    corpo = `<h1 class="tit">${esc(tela.titulo)}</h1>${tela.intro?`<p class="discreto">${esc(tela.intro)}</p>`:""}<div class="chips">${tela.opcoes.map((o,j)=>`<span class="chip ${F.data[tela.k]===o?"on":""}" onclick="escolher(${j})">${esc(o)}</span>`).join("")}</div>`;
+    proximo="Seguir";
+  }
+  else if(T==="html"){
+    corpo = `${tela.min?`<div class="etq">cerca de ${tela.min} min</div>`:""}<h1 class="tit">${esc(tela.titulo)}</h1>${window[tela.fn]()}${camposHTML(tela.campos)}`;
+    proximo="Seguir";
+  }
   else if(T==="campos"){
     corpo = `<h1 class="tit">${esc(tela.titulo)}</h1>${tela.intro?`<p class="discreto">${esc(tela.intro)}</p>`:""}` +
       tela.campos.map(c=>`<label for="c_${c.k}">${esc(c.r)}</label><textarea id="c_${c.k}" rows="${c.linhas||2}" placeholder="${esc(c.ex||"")}">${esc(F.data[c.k]??c.val??"")}</textarea>`).join("");
@@ -514,7 +765,7 @@ function desenharFlow(){
 }
 function colher(){
   const tela=F.telas[F.i], T=tela.t;
-  if(T==="campos") tela.campos.forEach(c=>{ const el=document.getElementById("c_"+c.k); if(el) F.data[c.k]=el.value.trim(); });
+  if(tela.campos) tela.campos.forEach(c=>{ const el=document.getElementById("c_"+c.k); if(el) F.data[c.k]=el.value.trim(); });
   if(T==="modelo"){ const el=$("#modelo"); if(el) F.data.__modelo=el.value; }
   if(T==="nota"){ F.data[tela.k]=Number($("#nota").value); }
   if(T==="marca"){ F.data[tela.k]=$("#mk").checked; }
@@ -541,6 +792,51 @@ function avancar(){
 }
 function voltar(){ colher(); if(F.i>0){ F.i--; desenharFlow(); } }
 function triCol(i,j){ const tela=F.telas[F.i]; F.data[tela.k][i].col=tela.cols[j]; desenharFlow(); }
+function escolher(j){ const tela=F.telas[F.i]; F.data[tela.k]=tela.opcoes[j]; desenharFlow(); }
+
+/* ensaio: cronômetro com "de novo, mais curto" */
+function telaEnsaio(tela){
+  const seg=F.data.__ens||tela.seg;
+  return `<h1 class="tit">${esc(tela.titulo)}</h1><p>${esc(tela.frase)}</p><p class="discreto peq">O app não grava nada.</p>
+    <div class="cron" id="cron">${fmt(seg)}</div>
+    <button class="bt sec" onclick="ensaiar()">Começar</button><button class="bt sec" onclick="maisCurto()">De novo, mais curto</button>`;
+}
+function ensaiar(){
+  const tela=F.telas[F.i], fim=Date.now()+(F.data.__ens||tela.seg)*1000;
+  clearInterval(TIMER);
+  TIMER=setInterval(()=>{ const el=$("#cron"); if(!el){ clearInterval(TIMER); return; }
+    const r=Math.max(0,fim-Date.now()); el.textContent=fmt(Math.ceil(r/1000));
+    if(r<=0){ clearInterval(TIMER); el.textContent="tempo"; sino(); } },250);
+}
+function maisCurto(){ const tela=F.telas[F.i]; F.data.__ens=Math.max(20,Math.round((F.data.__ens||tela.seg)*0.75/5)*5); desenharFlow(); setTimeout(ensaiar,50); }
+
+/* rotinas guiadas: sinal a cada troca, voz opcional, tela acesa */
+let WAKE=null;
+function telaGuiada(tela){
+  const g=GUIADAS[tela.rotina], tot=g.fases.reduce((a,f)=>a+f[0],0);
+  return `<h1 class="tit">${esc(g.nome)}</h1><p class="discreto">${Math.round(tot/60)} minutos. Um sinal marca cada troca${S.ajustes.voz!==false?" e a voz do celular diz o que fazer":""}. Não precisa olhar a tela.</p>
+    <div id="guia" class="cartao" style="min-height:110px;font-size:1.25em;display:flex;align-items:center"><span class="discreto">Toque em começar.</span></div>
+    <div class="cron" id="cron"></div><button class="bt sec" id="gbt" onclick="iniciarGuiada('${tela.rotina}')">Começar</button>`;
+}
+async function iniciarGuiada(id){
+  const g=GUIADAS[id]; $("#gbt").style.display="none";
+  try{ if(navigator.wakeLock) WAKE=await navigator.wakeLock.request("screen"); }catch(e){}
+  let i=-1, fimFase=0;
+  const soltar=()=>{ clearInterval(TIMER); try{ WAKE&&WAKE.release(); }catch(e){} WAKE=null; };
+  const prox=()=>{
+    i++; const el=$("#guia"); if(!el){ soltar(); return; }
+    if(i>=g.fases.length){ el.textContent="Pronto."+(g.fim?" "+g.fim:""); $("#cron").textContent=""; sino(); setTimeout(sino,800); falar("Pronto."); soltar(); return; }
+    const [t,txt]=g.fases[i]; el.textContent=txt; sino(); falar(txt); fimFase=Date.now()+t*1000;
+  };
+  prox(); clearInterval(TIMER);
+  TIMER=setInterval(()=>{ const el=$("#cron"); if(!el){ soltar(); return; }
+    const r=Math.max(0,fimFase-Date.now()); el.textContent=fmt(Math.ceil(r/1000)); if(r<=0) prox(); },250);
+}
+function falar(t){
+  if(S.ajustes.voz===false || !S.ajustes.som || !window.speechSynthesis) return;
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="pt-BR";
+    const v=speechSynthesis.getVoices().find(v=>/^pt/i.test(v.lang)); if(v) u.voice=v; u.rate=0.95; speechSynthesis.speak(u); }catch(e){}
+}
 function respirar(){
   const bola=$("#bola"), rc=$("#rc"); if(!bola||!F) return;
   let ciclo=0, fase=0; const total=F.telas[F.i].ciclos||6;
@@ -611,6 +907,11 @@ function concluirFlow(){
     const m=F.data.__modelo;
     if(m){ S.pecas.unshift({id:uid(), tipo:"modelo", nome:"Mensagem reescrita "+dataBR(hoje()), conteudo:m, criada:Date.now(), origem:"PL5", usos:[]}); save(); toast("Guardada na Caixa."); }
     fecharFlow();
+  } else if(tipo==="sabado"){
+    const D=F.data, d=dia(); d.sabado=true;
+    S.sabados.unshift({data:Date.now(), dur:F.dur, peca:D.peca||"", pecaTxt:D.pecaTxt||"", afiar:D.afiar||"", linha:D.linha||"", m1:D.m1||"", m2:D.m2||"", m3:D.m3||""});
+    if(D.caso) S.casos.unshift({id:uid(), data:Date.now(), aconteceu:D.caso, fiz:"", faria:""});
+    save(); fecharFlow(); toast("O resto do dia não é trabalho.");
   } else if(tipo==="boas"){
     S.boasVindas=true; save(); fecharFlow();
   } else fecharFlow();
@@ -618,7 +919,7 @@ function concluirFlow(){
 function limpar(data){ const o={}; for(const k in data){ if(!k.startsWith("__")&&k!=="antes"&&k!=="depois") o[k]=data[k]; } if(data.__modelo) o.mensagem=data.__modelo; return o; }
 function montarPeca(p){
   const D=F.data;
-  if(p.peca.tipo==="modelo") return D.__modelo||"";
+  if(p.peca.tipo==="modelo" && D.__modelo) return D.__modelo;
   if(p.id==="P7") return (D.passos||"")+(D.frase?`\nFrase de saída: ${D.frase}`:"");
   const linhas=[];
   p.telas.forEach(t=>{
@@ -628,6 +929,39 @@ function montarPeca(p){
   });
   return linhas.join("\n");
 }
+
+/* ================= SÁBADO DE OFICINA ================= */
+const SAB_TEMPOS = {30:[5,5,15,0,5], 45:[8,10,20,4,3], 60:[10,12,25,8,5]};
+function comecarSabado(dur){
+  const m=SAB_TEMPOS[dur], telas=[
+    {t:"html", fn:"semanaHTML", titulo:"Varrer a oficina", min:m[0], campos:[{k:"caso", r:"Um caso da semana que ensinou algo (vai para o Caderno)", linhas:3}]},
+    {t:"html", fn:"caixaHTML", titulo:"Afiar as ferramentas", min:m[1], campos:[{k:"afiar", r:"Qual peça melhorar, e como", linhas:3}]},
+    {t:"escolha", k:"peca", titulo:"Peça grande", intro:`Cerca de ${m[2]} minutos para uma prática longa. Escolha uma.`,
+      opcoes:["Ensaiar uma conversa inteira","Escrever com calma um texto de trabalho","Planejar a semana","Fazer o inventário das ferramentas"]},
+    {t:"campos", titulo:"Peça grande", intro:"Faça e anote aqui o que sair.", campos:[{k:"pecaTxt", r:"Anotações", linhas:8}]}];
+  if(m[3]) telas.push({t:"html", fn:"textoDiaHTML", titulo:"Estante", min:m[3], campos:[{k:"linha", r:"Uma linha sobre o texto"}]});
+  telas.push({t:"html", fn:"vazioHTML", titulo:"Fechar a oficina", min:m[4], campos:[
+    {k:"m1", r:"Houve descanso nesta semana?"},{k:"m2", r:"O que você fez valeu?"},{k:"m3", r:"Houve prazer em fazer?"}]});
+  telas.push({t:"texto", titulo:"O resto do dia não é trabalho.", corpo:""});
+  abrirFlow({tipo:"sabado", titulo:`Sábado de oficina · ${dur} min`, telas, dur});
+}
+function semanaHTML(){
+  const lim=Date.now()-7*864e5, ks=Object.keys(S.dias).sort().reverse().filter(k=>new Date(k+"T12:00").getTime()>=lim);
+  const itens=ks.map(k=>{ const d=S.dias[k], p=praticaPorId(d.manha); if(!p&&!d.noite) return "";
+    const r=Object.values(d.noite||{}).filter(Boolean).join(" · ");
+    return `<li><b>${dataBR(k).slice(0,5)}</b> ${p?esc(p.nome):""}${d.tarefa&&d.tarefa.estado==="feita"?" · tarefa feita":""}${r?`<br><span class="discreto">${esc(r)}</span>`:""}</li>`; }).join("");
+  const casos=S.casos.filter(c=>c.data>=lim).map(c=>`<li>${esc(c.aconteceu)}</li>`).join("");
+  return `<p class="discreto">Releia a semana. Marque um caso que ensinou algo.</p>${itens?`<ul class="lista">${itens}</ul>`:`<p class="discreto">Nada registrado nos últimos 7 dias.</p>`}${casos?`<div class="etq">Casos</div><ul>${casos}</ul>`:""}`;
+}
+function caixaHTML(){
+  if(!S.pecas.length) return `<p class="discreto">A Caixa ainda está vazia.</p>`;
+  return `<p class="discreto">Alguma peça ficou velha? Escolha uma para melhorar. Você pode editá-la depois, na Caixa.</p><ul class="lista">${S.pecas.map(p=>`<li><b>${esc(p.nome)}</b> <span class="discreto peq">· ${TIPOS[p.tipo]||""}${(p.usos||[]).length?` · usada ${p.usos.length}×`:""}</span></li>`).join("")}</ul>`;
+}
+function textoDiaHTML(){
+  const ks=Object.keys(TEXTOS), n=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+  return `<p class="discreto">Leia devagar. Toque para ver o original.</p>`+fonteHTML(ks[n%ks.length]);
+}
+function vazioHTML(){ return `<p class="discreto">As três perguntas de William Morris, sobre a semana.</p>`; }
 
 /* ================= FECHAR A OFICINA ================= */
 function fecharOficina(){
@@ -702,17 +1036,60 @@ function destinoRascunho(id, d){
 }
 
 /* ================= FERRAMENTAS ================= */
+let TRILHA=null;
+function abrirTrilha(id){ TRILHA=id; ABA="trilha"; render(); }
+function pontos(t){
+  return t.fichas.map(f=>{ const c = tarefasOk(f.id) ? "var(--azul)" : feitas(f.id) ? "var(--azul-claro)" : "transparent";
+    return `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--azul);background:${c};margin-right:3px"></span>`; }).join("");
+}
 function telaFerramentas(){
-  const n=portaFeitas();
-  let h = `<h1 class="tit">Ferramentas</h1><div class="cartao"><div class="etq">Porta · Primeira semana</div>
-    <p class="discreto">${n<5?`${n} de 7 feitas. As trilhas abrem com 5.`:`Porta concluída (${n} de 7).`}</p>
-    <div class="porta">${PORTA.map((p,i)=>`<div class="casa ${feitas(p.id)?"feita":""}" title="${esc(p.nome)}">${i+1}</div>`).join("")}</div>
-    <ul class="lista">${PORTA.map(p=>`<li style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${esc(p.nome)}</b><br><span class="discreto peq">${esc(p.resumo)}</span></span>
-      <button class="bt sec" style="white-space:nowrap;margin:0" onclick="comecarPratica('${p.id}')">${feitas(p.id)?"de novo":"fazer"}</button></li>`).join("")}</ul></div>`;
-  const trilhas=["Organizar o dia","Conversas difíceis","Escrita de trabalho","Atenção","Corpo e voz","Limites e descanso","Aprender e mudar","Princípios do ofício","Colegas","Atender gente","Ferramentas e lugar","Bem-feito","Coordenar"];
-  h += `<div class="etq" style="margin:18px 0 8px">Trilhas · chegam na próxima versão</div><div class="grade">${trilhas.map(t=>`<div class="cartao trilha" style="margin:0"><b>${t}</b><br><span class="discreto peq">Aprendiz · Oficial · Mestre</span></div>`).join("")}</div>`;
+  const n=portaFeitas(), aberta=n>=5;
+  let h = `<h1 class="tit">Ferramentas</h1>`;
+  {
+    h += `<div class="cartao"><div class="etq">Porta · Primeira semana</div>
+    <p class="discreto">${!aberta?`${n} de 7 feitas. As trilhas abrem com 5.`:`Porta concluída (${n} de 7). Pode repetir qualquer uma.`}</p>
+    <div class="porta">${PORTA.map((p,i)=>`<div class="casa ${feitas(p.id)?"feita":""}" title="${esc(p.nome)}" onclick="comecarPratica('${p.id}')">${i+1}</div>`).join("")}</div>
+    ${!aberta?`<ul class="lista">${PORTA.map(p=>`<li style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${esc(p.nome)}</b><br><span class="discreto peq">${esc(p.resumo)}</span></span>
+      <button class="bt sec" style="white-space:nowrap;margin:0" onclick="comecarPratica('${p.id}')">${feitas(p.id)?"de novo":"fazer"}</button></li>`).join("")}</ul>`:""}</div>`;
+  }
+  h += `<div class="etq" style="margin:18px 0 8px">Trilhas${aberta?"":" · abrem com a Porta"}</div><div class="grade">${TRILHAS.map(t=>`
+    <div class="cartao ${aberta?"":"trilha"}" style="margin:0;cursor:${aberta?"pointer":"default"}" ${aberta?`onclick="abrirTrilha('${t.id}')"`:""}>
+      ${S.ajustes.semana===t.id?`<div class="etq" style="color:var(--azul)">da semana</div>`:""}<b>${esc(t.nome)}</b><div style="margin-top:6px">${pontos(t)}</div></div>`).join("")}</div>
+    <p class="discreto peq" style="margin-top:10px">Cada bolinha é uma prática: vazia, feita, ou feita com a tarefa cumprida.</p>`;
+  if(aberta) h += `<div class="cartao madeira" style="margin-top:14px"><div class="etq">Sábado de oficina</div><p class="discreto">Sessão longa, quando quiser.</p>${[30,45,60].map(m=>`<button class="bt sec" onclick="comecarSabado(${m})">${m} min</button>`).join("")}</div>`;
   return h;
 }
+function telaTrilha(){
+  const t=trilhaPorId(TRILHA); if(!t){ ABA="ferramentas"; return telaFerramentas(); }
+  const semana=S.ajustes.semana===t.id;
+  let h = `<button class="lnk" onclick="irAba('ferramentas')">← Ferramentas</button><h1 class="tit">${esc(t.nome)}</h1>`;
+  if(t.aviso) h += `<p class="discreto">${esc(t.aviso)}</p>`;
+  h += `<button class="bt ${semana?"":"sec"}" onclick="marcarSemana('${t.id}')">${semana?"Ferramenta da semana ✓":"Fazer desta a ferramenta da semana"}</button>`;
+  for(const deg of ["A","O","M"]){
+    const ab=degrauAberto(t.id,deg), fs=t.fichas.filter(f=>f.degrau===deg);
+    h += `<div class="etq" style="margin:20px 0 8px">${DEGRAUS[deg]}${deg==="M"?" · sempre com outra pessoa":""}</div>`;
+    if(!ab){
+      const ant=deg==="O"?"Aprendiz":"Oficial";
+      h += `<div class="cartao" style="opacity:.75"><p class="discreto">Abre quando as 2 práticas de ${ant} tiverem a tarefa cumprida pelo menos uma vez.</p>
+        <p class="peq">${fs.map(f=>esc(f.nome)).join(" · ")}</p><button class="lnk" onclick="jaSei('${t.id}','${deg}')">já sei fazer isso</button></div>`;
+      continue;
+    }
+    h += fs.map(f=>{
+      const n=feitas(f.id), ok=tarefasOk(f.id);
+      return `<div class="cartao"><b>${esc(f.nome)}</b><p class="discreto">${esc(f.resumo)}</p>
+        <p class="peq"><b>No trabalho:</b> ${esc(f.dia)}</p>
+        ${f.peca?`<p class="peq discreto">Gera: ${esc(f.peca.nome)}</p>`:""}
+        ${f.liga?`<p class="peq discreto">Liga a: ${esc(f.liga)}</p>`:""}
+        ${n?`<p class="peq ${ok?"feito":"discreto"}">Feita ${n}×${ok?" · tarefa cumprida":""}</p>`:""}
+        <button class="bt ${n?"sec":""}" onclick="comecarPratica('${f.id}')">${n?"de novo":"fazer"}</button>
+        ${f.mutirao?`<button class="bt sec" onclick="abrirMutirao('${f.mutirao}')">abrir no Mutirão</button>`:""}</div>`;
+    }).join("");
+  }
+  return h;
+}
+function marcarSemana(id){ S.ajustes.semana = S.ajustes.semana===id ? null : id; save(); render(); toast(S.ajustes.semana?"Ferramenta da semana escolhida.":"Sem ferramenta da semana."); }
+function jaSei(tid,deg){ if(!confirm(`Abrir o degrau ${DEGRAUS[deg]} de “${trilhaPorId(tid).nome}”?`)) return; S.jaSei[tid+"-"+deg]=true; save(); render(); }
+function abrirMutirao(m){ toast(`O Mutirão (${m}) chega na próxima etapa.`); }
 
 /* ================= CAIXA ================= */
 let subCaixa="todas";
@@ -756,6 +1133,8 @@ function telaCaderno(){
       return `<div class="cartao"><div class="etq">${dataBR(k)}</div>${p?`<b>${esc(p.nome)}</b>`:""}
        ${d.tarefa?`<p class="peq">Tarefa: ${esc(d.tarefa.texto)} · <span class="${d.tarefa.estado==="feita"?"feito":"discreto"}">${d.tarefa.estado==="feita"?"feita":d.tarefa.estado==="naodeu"?"não deu":"em aberto"}</span></p>`:""}
        ${p&&d.noite?p.noite.map((q,i)=>d.noite[i]?`<p class="peq"><i>${esc(q)}</i> ${esc(d.noite[i])}</p>`:"").join(""):""}
+       ${d.passou&&d.passou.oque?`<p class="peq">Passei adiante: ${esc(d.passou.oque)}${d.passou.quem?` (${esc(d.passou.quem)})`:""}</p>`:""}
+       ${d.sabado?`<p class="peq discreto">Sábado de oficina feito.</p>`:""}
        ${d.parei||d.amanha?`<p class="peq discreto">Parei em: ${esc(d.parei||"–")} · Amanhã: ${esc(d.amanha||"–")}</p>`:""}</div>`; }).join("");
   }
   if(subCaderno==="casos"){
@@ -797,8 +1176,9 @@ function exportarPlantao(){
 
 /* ================= ESTANTE ================= */
 function telaEstante(){
-  return `<h1 class="tit">Estante</h1><p class="discreto">Textos conferidos no original, com tradução própria. Toque num texto para ver o original. A Estante completa chega numa próxima versão.</p>`+
-    Object.keys(TEXTOS).map(fonteHTML).join("");
+  const usos={}; [...PORTA,...FICHAS,...PLANTAO].forEach(p=>{ if(p.texto){ (usos[p.texto]=usos[p.texto]||[]).push(p.nome); } });
+  return `<h1 class="tit">Estante</h1><p class="discreto">${Object.keys(TEXTOS).length} textos conferidos, com tradução própria. Toque num texto para ver o original.</p>`+
+    Object.keys(TEXTOS).map(id=>fonteHTML(id)+(usos[id]?`<p class="discreto peq" style="margin:-8px 0 16px 17px">Em: ${usos[id].map(esc).join(" · ")}</p>`:"")).join("");
 }
 
 /* ================= AJUSTES ================= */
@@ -811,12 +1191,14 @@ function telaAjustes(){
     <label class="marca" style="font-weight:400"><input type="checkbox" ${a.variam?"checked":""} onchange="S.ajustes.variam=this.checked;save()"> Meus dias variam (turno ou escala)</label></div>
    <div class="cartao"><label>Letra</label><div class="chips">${[["normal","Normal"],["grande","Grande"]].map(([k,n])=>`<span class="chip ${a.letra===k?"on":""}" onclick="S.ajustes.letra='${k}';save();render()">${n}</span>`).join("")}</div>
     <label>Aparência</label><div class="chips">${[["auto","Automática"],["light","Clara"],["dark","Escura"]].map(([k,n])=>`<span class="chip ${a.tema===k?"on":""}" onclick="S.ajustes.tema='${k}';save();render()">${n}</span>`).join("")}</div>
-    <label class="marca" style="font-weight:400"><input type="checkbox" ${a.som?"checked":""} onchange="S.ajustes.som=this.checked;save()"> Sinal sonoro no fim dos blocos</label></div>
+    <label class="marca" style="font-weight:400"><input type="checkbox" ${a.som?"checked":""} onchange="S.ajustes.som=this.checked;save()"> Sinais sonoros (blocos e rotinas guiadas)</label>
+    <label class="marca" style="font-weight:400"><input type="checkbox" ${a.voz!==false?"checked":""} onchange="S.ajustes.voz=this.checked;save()"> Voz do celular nas rotinas guiadas</label>
+    <label>Ferramenta da semana</label><select onchange="S.ajustes.semana=this.value||null;save()"><option value="">nenhuma</option>${TRILHAS.map(t=>`<option value="${t.id}" ${a.semana===t.id?"selected":""}>${esc(t.nome)}</option>`).join("")}</select></div>
    <div class="cartao"><button class="bt sec" onclick="irAba('ajuda')">Ajuda</button>
     <button class="bt sec" onclick="exportarTudo()">Exportar tudo</button><button class="bt sec" onclick="document.getElementById('imp').click()">Importar</button>
     <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importar(this)">
     <div style="margin-top:14px"><button class="lnk" onclick="apagarTudo()">apagar tudo</button></div></div>
-   <p class="discreto peq">Oficina · versão de teste (Etapa 1). Tudo fica guardado só neste aparelho.</p>`;
+   <p class="discreto peq">Oficina · versão de teste (Etapa 2). Tudo fica guardado só neste aparelho.</p>`;
 }
 function toggleDia(i){ const d=S.ajustes.dias; S.ajustes.dias = d.includes(i)?d.filter(x=>x!==i):[...d,i].sort(); save(); render(); }
 function exportarTudo(){ baixar("oficina-"+hoje()+".json", JSON.stringify(S,null,1)); }
