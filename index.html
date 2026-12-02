@@ -400,6 +400,9 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-02", titulo:"Nasce o Largo, a praça de todos os apps", itens:[
+    "O Largo reúne todos os apps num lugar só: Clareira, Mirante, Coxia, Oficina, Varanda, Claraboia e Galpão, com uma pergunta rápida para ajudar a escolher por onde começar e as novidades de todos juntas. Fica em nelsonsntn.github.io/largo.",
+    "Nos ajustes (⚙) há agora um item para voltar ao Largo."]},
   {"id": "2026-12-01", "titulo": "Nova seção: Notícias", "itens": ["Nova seção Notícias nos ajustes (⚙), com o que mudou em cada atualização.", "Quando houver novidade, aparece um ponto no ⚙ e, uma vez, um aviso discreto no pé da tela."]},
   {"id": "2026-11-28-d", "titulo": "Visual da família", "itens": ["Abas no alto e práticas em cartas.", "As 13 trilhas agrupadas em 5 famílias: Tempo, Gente, Corpo, Fazer e Aprender.", "A Estante foi para os Ajustes."]},
   {"id": "2026-11-28-c", "titulo": "Mutirão", "itens": ["Modo para conduzir grupos: 12 práticas, 7 oficinas prontas e montar as suas.", "Grupos, decisões, mandatos e funções em rodízio.", "Ata da reunião em arquivo de texto; os nomes ficam só no aparelho."]},
@@ -1784,6 +1787,7 @@ function telaAjustes(){
   const a=S.ajustes, nomes=["dom","seg","ter","qua","qui","sex","sáb"];
   return `<h1 class="tit">Ajustes</h1>
    <div class="cartao" style="cursor:pointer" onclick="fNoticias()"><div class="etq">Notícias</div><b>O que mudou em cada atualização <span class="fni-ponto"></span></b><p class="discreto peq fni-sub">${fNotiResumo()}</p></div>
+    <div class="cartao" style="cursor:pointer" role="link" onclick="location.href='https://nelsonsntn.github.io/largo/'"><div class="etq">Largo</div><b>← Voltar ao Largo</b><p class="discreto peq">Todos os apps num lugar só</p></div>
    <div class="cartao" style="cursor:pointer" onclick="irAba('estante')"><div class="etq">Estante</div><b>${Object.keys(TEXTOS).length} textos da tradição do trabalho</b><p class="discreto peq">Com tradução própria e o original. ›</p></div>
    <div class="cartao"><label>Começo do trabalho</label><input type="time" value="${a.inicio}" onchange="S.ajustes.inicio=this.value;save()">
     <label>Hora de fechar a oficina</label><input type="time" value="${a.fecho}" onchange="S.ajustes.fecho=this.value;save()">
