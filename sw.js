@@ -1,6 +1,6 @@
 /* Service worker da Oficina: guarda o aplicativo para funcionar sem internet.
    A versão muda a cada atualização (atualizar.sh), e o cache antigo é descartado. */
-const VERSAO="oficina-20261202-015051";
+const VERSAO="oficina-20261203-010744";
 const ESSENCIAIS=["./","./index.html","./manifest.webmanifest","./icone.svg","./icone-180.png","./icone-192.png","./icone-512.png","./icone-mascara-512.png"];
 
 self.addEventListener("install",e=>{
