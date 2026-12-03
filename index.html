@@ -70,6 +70,8 @@ nav button{flex:1;background:none;border:0;padding:12px 2px;font-size:.78em;colo
 nav button.on{color:var(--azul);font-weight:700}
 .cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;margin:0 0 14px}
 .cartao.madeira{background:var(--madeira)}
+.cartao.mais-dia{display:block;width:100%;text-align:left;border-style:dashed;margin-top:18px;cursor:pointer;font:inherit;color:inherit}
+.cartao.mais-dia .tit{display:block;font-weight:600;font-size:1.1em;margin-bottom:2px}
 .cartao h2{margin:.1em 0 .3em;font-size:1.25em}
 .cartao p{margin:.3em 0}
 .bt{display:inline-block;background:var(--acao);color:var(--acao-texto);-webkit-text-fill-color:var(--acao-texto);
@@ -623,6 +625,10 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-03-enxuta", titulo:"Bancada mais limpa", itens:[
+    "A Bancada agora mostra só o que é do dia: a prática, a tarefa, a noite e fechar a oficina.",
+    "O resto foi para “＋ Acrescentar ao dia”, no fim da Bancada: o Sábado de oficina, a ferramenta da semana, outra prática e o Mutirão. Tudo continua também nas Ferramentas."
+  ]},
   {id:"2026-12-03-endereco", titulo:"Endereço novo: clarejo.com.br", itens:[
     "Os apps da família ganharam casa própria. Agora a Oficina fica em clarejo.com.br/oficina, e o endereço antigo continua funcionando: ele traz você para cá.",
     "Por ser um endereço novo, o navegador o trata como outro site: o que você tinha salvo no endereço antigo não veio junto, e o percurso recomeça aqui.",
@@ -1144,7 +1150,7 @@ function fichaPratica(id){
     botoes:(p.mutirao?`<button class="bt sec" onclick="fFechar();abrirMutirao('${p.mutirao}')">Mutirão</button>`:"")+`<button class="bt" onclick="fFechar();comecarPratica('${p.id}')">${k?"Fazer de novo":"Começar"}</button>`});
 }
 function topoHTML(){
-  const sub = ["trilha","mutirao","grupo","guia","montar"].includes(ABA) ? "ferramentas" : ABA;
+  const sub = ["trilha","mutirao","grupo","guia","montar"].includes(ABA) ? "ferramentas" : ABA==="mais" ? "bancada" : ABA;
   return `<div class="f-cab"><h1>Oficina</h1><p>Ferramentas do ofício para o dia de trabalho</p>
     <button class="f-cfg f-noti-ponto" aria-label="Ajustes" title="Ajustes"${["ajustes","estante","ajuda"].includes(ABA)?' aria-current="page"':""} onclick="irAba('ajustes')">⚙</button></div>
     <div class="f-abas" role="tablist">${ABAS.map(([k,n])=>`<button role="tab" aria-selected="${sub===k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>
@@ -1153,7 +1159,7 @@ function topoHTML(){
 function render(){
   aplicarAjustes();
   $("#topo").innerHTML = topoHTML();
-  const f = {bancada:telaBancada, ferramentas:telaFerramentas, caixa:telaCaixa, caderno:telaCaderno, estante:telaEstante, trilha:telaTrilha, mutirao:telaMutirao, grupo:telaGrupo, guia:telaGuia, montar:telaMontar, ajustes:telaAjustes, ajuda:telaAjuda}[ABA];
+  const f = {bancada:telaBancada, ferramentas:telaFerramentas, caixa:telaCaixa, caderno:telaCaderno, estante:telaEstante, trilha:telaTrilha, mutirao:telaMutirao, mais:telaMais, grupo:telaGrupo, guia:telaGuia, montar:telaMontar, ajustes:telaAjustes, ajuda:telaAjuda}[ABA];
   $("#main").innerHTML = f();
   window.scrollTo(0,0);
 }
@@ -1190,7 +1196,7 @@ function telaBancada(){
         <h2 class="tit">${esc(p.nome)}</h2><p class="discreto">${esc(p.resumo)}</p>
         ${sg.escolher?`<p class="peq discreto">Escolha uma ferramenta da semana nas Ferramentas, ou comece por aqui.</p>`:""}
         <button class="bt" onclick="comecarPratica('${p.id}')">▶ Começar</button>
-        <button class="lnk" onclick="irAba('ferramentas')">escolher outra</button></div></div>`;
+        <button class="lnk" onclick="irAba('mais')">escolher outra</button></div></div>`;
     } else if(!d.tarefa || d.tarefa.estado==null){
       const p=praticaPorId(d.manha), pk=p&&p.peca?pecaPor(p.peca.nome):null;
       h += `<div class="cartao"><div class="etq">Tarefa do dia · ${esc(p?p.nome:"")}</div><p style="font-size:1.1em"><b>${esc(d.tarefa?d.tarefa.texto:"")}</b></p>
@@ -1211,14 +1217,23 @@ function telaBancada(){
     }
     h += `<button class="bt grande" onclick="fecharOficina()">Fechar a oficina</button>`;
   }
-  if(portaFeitas()>=5 && ehFolga() && !d.sabado){
-    h += `<div class="cartao madeira" style="margin-top:14px"><div class="etq">Sábado de oficina</div><p>Uma sessão longa e tranquila: rever a semana, afiar as ferramentas, uma peça grande, um texto, e fechar.</p>
-      ${[30,45,60].map(m=>`<button class="bt sec" onclick="comecarSabado(${m})">${m} min</button>`).join("")}</div>`;
-  }
-  if(S.ajustes.semana) h += `<p class="discreto peq" style="margin-top:10px">Ferramenta da semana: <b>${esc(trilhaPorId(S.ajustes.semana).nome)}</b> · <button class="lnk" onclick="abrirTrilha('${S.ajustes.semana}')">ver</button></p>`;
   if(MU().ativa) h += `<div class="cartao madeira" style="margin-top:14px"><div class="etq">Mutirão · roda em andamento</div><p>${esc(MU().ativa.oficina.nome)}</p><button class="bt" onclick="renderC()">Continuar a roda</button></div>`;
-  h += `<p style="margin-top:12px"><button class="lnk" onclick="abrirMutirao()">Mutirão · conduzir um grupo</button></p>`;
+  const sab = portaFeitas()>=5 && ehFolga() && !d.sabado;
+  h += `<button class="cartao mais-dia" onclick="irAba('mais')"><span class="tit">＋ Acrescentar ao dia</span><span class="discreto">${sab?"hoje é folga: sábado de oficina · ":""}outra prática, a ferramenta da semana, o Mutirão</span></button>`;
 
+  return h;
+}
+/* Acrescentar ao dia: o que não é do dia sai da Bancada e fica aqui */
+function telaMais(){
+  const d=dia(), sem=S.ajustes.semana, sg=sugestao();
+  let h = `<button class="lnk" onclick="irAba('bancada')">← Bancada</button><h2 class="tit" style="margin:.4em 0 .2em">Acrescentar ao dia</h2>
+    <p class="discreto">A Bancada já basta. Isto é para quando quiser mais: outra prática, uma sessão longa, ou conduzir um grupo.</p>`;
+  if(portaFeitas()>=5 && !d.sabado) h += `<div class="cartao madeira"><div class="etq">Sábado de oficina${ehFolga()?" · hoje é folga":""}</div><p>Uma sessão longa e tranquila: rever a semana, afiar as ferramentas, uma peça grande, um texto, e fechar.</p>
+      ${[30,45,60].map(m=>`<button class="bt sec" onclick="comecarSabado(${m})">${m} min</button>`).join("")}</div>`;
+  h += `<div class="cartao"><div class="etq">Ferramenta da semana</div>${sem?`<p><b>${esc(trilhaPorId(sem).nome)}</b></p><button class="bt sec" onclick="abrirTrilha('${sem}')">Ver a trilha</button>`:`<p class="discreto">Nenhuma escolhida. Ela guia a sugestão de cada dia.</p>`}<button class="bt sec" onclick="irAba('ferramentas')">${sem?"Trocar":"Escolher"} nas Ferramentas</button></div>`;
+  if(portaFeitas()<PORTA.length) h += `<div class="cartao"><div class="etq">Primeira semana</div><p class="discreto">${portaFeitas()} de ${PORTA.length} práticas feitas.</p><div class="mao">${PORTA.map(p=>`<button class="lnk" style="display:block" onclick="fichaPratica('${p.id}')">${feitas(p.id)?"✓ ":""}${esc(p.nome)}</button>`).join("")}</div></div>`;
+  h += `<div class="cartao"><div class="etq">Outra prática</div><p class="discreto">Todas as trilhas, degraus e fichas ficam nas Ferramentas.</p><button class="bt sec" onclick="irAba('ferramentas')">Abrir as Ferramentas</button></div>`;
+  h += `<div class="cartao"><div class="etq">Mutirão</div><p class="discreto">Conduzir um grupo: rodízio, consentimento, decisões e mandatos.</p><button class="bt sec" onclick="abrirMutirao()">Abrir o Mutirão</button></div>`;
   return h;
 }
 function tarefa(estado){ const d=dia(); d.tarefa=d.tarefa||{}; d.tarefa.estado=estado;
