@@ -321,7 +321,7 @@ function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open
      toca ao trocar de aba (.f-abas button, .tabs [role=tab]) ou com fSomTransicao().
      Ajustes: fSomAlternar() liga/desliga; fSomEstado() devolve "Ligado"/"Desligado";
      elementos .fsom-estado recebem o texto. A escolha vale para todos os apps
-     (localStorage "familia-som", mesmo endereço nelsonsntn.github.io).
+     (localStorage "familia-som", mesmo endereço clarejo.com.br).
    ===================================================================== */
 (function(){
 const N={D3:146.83,E3:164.81,A3:220,D4:293.66,E4:329.63,Fs4:369.99,A4:440,B4:493.88,D5:587.33,Fs5:739.99,A5:880,D6:1174.66,A6:1760};
@@ -623,6 +623,11 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-03-endereco", titulo:"Endereço novo: clarejo.com.br", itens:[
+    "Os apps da família ganharam casa própria. Agora a Oficina fica em clarejo.com.br/oficina, e o endereço antigo continua funcionando: ele traz você para cá.",
+    "Por ser um endereço novo, o navegador o trata como outro site: o que você tinha salvo no endereço antigo não veio junto, e o percurso recomeça aqui.",
+    "Se você tinha instalado o app no celular, abra clarejo.com.br/oficina e instale de novo. Depois pode apagar o ícone antigo."
+  ]},
   {id:"2026-12-03-sons", titulo:"Um som para abrir", itens:[
     "Agora a Oficina tem som próprio ao abrir: toc-toc de madeira e uma peça encaixando. Ao trocar de aba, uma gaveta fechando.",
     "Cada app da família tem a sua nota, e todas formam um mesmo acorde. No Largo, elas tocam juntas.",
@@ -2016,7 +2021,7 @@ function telaAjustes(){
   return `<h1 class="tit">Ajustes</h1>
    <div class="cartao" style="cursor:pointer" onclick="fSomAlternar()"><div class="etq">Sons</div><b>Abertura e troca de aba: <span class="fsom-estado">${fSomEstado()}</span></b><p class="discreto peq" style="margin:2px 0 0">Toque para ligar ou desligar. Vale para todos os apps.</p></div>
    <div class="cartao" style="cursor:pointer" onclick="fNoticias()"><div class="etq">Notícias</div><b>O que mudou em cada atualização <span class="fni-ponto"></span></b><p class="discreto peq fni-sub">${fNotiResumo()}</p></div>
-    <div class="cartao" style="cursor:pointer" role="link" onclick="location.href='https://nelsonsntn.github.io/largo/'"><div class="etq">Largo</div><b>← Voltar ao Largo</b><p class="discreto peq">Todos os apps num lugar só</p></div>
+    <div class="cartao" style="cursor:pointer" role="link" onclick="location.href='https://clarejo.com.br/largo/'"><div class="etq">Largo</div><b>← Voltar ao Largo</b><p class="discreto peq">Todos os apps num lugar só</p></div>
    <div class="cartao" style="cursor:pointer" onclick="irAba('estante')"><div class="etq">Estante</div><b>${Object.keys(TEXTOS).length} textos da tradição do trabalho</b><p class="discreto peq">Com tradução própria e o original. ›</p></div>
    <div class="cartao"><label>Começo do trabalho</label><input type="time" value="${a.inicio}" onchange="S.ajustes.inicio=this.value;save()">
     <label>Hora de fechar a oficina</label><input type="time" value="${a.fecho}" onchange="S.ajustes.fecho=this.value;save()">
