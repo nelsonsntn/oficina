@@ -629,6 +629,9 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-05-largo", titulo:"Direto pelo Largo", itens:[
+    "Os caminhos do “Como está hoje?”, no Largo, agora abrem este app direto na prática certa, sem precisar procurar."
+  ]},
   {id:"2026-12-03-enxuta", titulo:"Bancada mais limpa", itens:[
     "A Bancada agora mostra só o que é do dia: a prática, a tarefa, a noite e fechar a oficina.",
     "O resto foi para “＋ Acrescentar ao dia”, no fim da Bancada: o Sábado de oficina, a ferramenta da semana, outra prática e o Mutirão. Tudo continua também nas Ferramentas."
@@ -2077,6 +2080,15 @@ function boasVindas(){
 /* ================= INÍCIO ================= */
 fNotiIniciar({lista:NOTICIAS, chave:"oficina-noticias", app:"Oficina", artigo:"na", jaUsava:localStorage.getItem(KEY)!=null});
 render();
+/* ?abrir= (vindo do Largo): plantao, PL1…PL10 (uma situação do Plantão) ou tres-coisas (ficha T01-A1).
+   O Plantão abre sempre, até antes das boas-vindas. Id desconhecido: abre normalmente. */
+function pedidoAbrir(){ try{ const u=new URL(location.href), a=u.searchParams.get("abrir"); if(!a) return null; u.searchParams.delete("abrir"); history.replaceState(history.state,"",u.pathname+u.search+u.hash); return a; }catch(e){ return null; } }
+(function(){
+  const a=pedidoAbrir(); if(!a) return;
+  if(a==="plantao") return abrirPlantao();
+  const pl=PLANTAO.find(p=>p.id===a.toUpperCase()); if(pl) return comecarPlantao(pl.id);
+  if(a==="tres-coisas" && S.boasVindas) fichaPratica("T01-A1");
+})();
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && !$("#flow").classList.contains("on")) render(); });
 </script>
